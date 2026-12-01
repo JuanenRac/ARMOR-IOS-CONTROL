@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The solar screen says how long a battery has left, what the dongle reader does and how the cells were at the last full charges:** the time until full or empty at the current of now (marked as an estimate, not said while it rests or when the battery does not give its charge), the state of the reader of an inverter's Wi-Fi dongle (listening, connected, or why it does not listen) and the mean gap between cells at each battery's last full charges. Read only; an older server shows nothing of the last two. In the eight languages. Built and tested by the CI only; not run on an iPhone.
+
 - **The long balancing warning labels its minutes:** the detail of the alarm of a cell balanced for too long says how many minutes, in the eight languages.
 
 - **The solar screen says when the server is refusing a battery stack's readings:** it names the node and the equipment and gives the server's reason. An older server, or an account that may not ask, shows nothing. Not tried on an iPhone against a refusing server.
