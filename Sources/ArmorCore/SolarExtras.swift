@@ -22,7 +22,11 @@ public struct DongleStatus: Equatable, Sendable {
     public let refusedAddress: String?
 }
 
+/// A battery stack (`node/device`) or one module of it (`node/device/module`) that a person silenced, since when and who.
+public struct SilencedBattery: Equatable, Sendable { public let id: String, since: String, by: String }
+
 public struct SolarExtras: Equatable, Sendable {
+    public var silenced: [SilencedBattery] = []
     public var fullCharges: [String: [FullCharge]] = [:]
     public var dongle: DongleStatus?
     public init(fullCharges: [String: [FullCharge]] = [:], dongle: DongleStatus? = nil) {
@@ -44,6 +48,11 @@ public enum SolarExtraParser {
             if !id.isEmpty && !parsed.isEmpty { out[id] = parsed }
         }
         return out
+    }
+
+    /// The silenced batteries of GET /api/v1/solar/battery-notices; an entry without an id is left out.
+    public static func silenced(_ root: JSON) -> [SilencedBattery] {
+        root.objects("silenced").compactMap { item in item.str("id").isEmpty ? nil : SilencedBattery(id: item.str("id"), since: item.str("since"), by: item.str("by")) }
     }
 
     public static func dongle(_ root: JSON) -> DongleStatus? {

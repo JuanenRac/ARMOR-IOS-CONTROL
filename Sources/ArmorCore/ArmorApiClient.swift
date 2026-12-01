@@ -77,6 +77,14 @@ public final class ArmorApiClient: ArmorApi, @unchecked Sendable {
 
     public func solar(_ origin: String) async throws -> SolarOverview { SolarParser.overview(try await getJson(origin, "/api/v1/solar")) }
     public func refusedBatteries(_ origin: String) async throws -> [RefusedBattery] { RefusedBattery.fromIngest(try await getJson(origin, "/api/v1/system/ingest")) }
+    public func energyTopology(_ origin: String) async throws -> EnergyTopologyView {
+        guard let view = EnergyTopologyParser.view(try await getJson(origin, "/api/v1/energy/topology")) else { throw ArmorApiError(message: "The energy installation answered something else", status: 200) }
+        return view
+    }
+    public func energyCheck(_ origin: String) async throws -> EnergyCheckAnswer {
+        guard let answer = EnergyTopologyParser.check(try await getJson(origin, "/api/v1/energy/topology/check")) else { throw ArmorApiError(message: "The energy comparison answered something else", status: 200) }
+        return answer
+    }
     public func energySubjects(_ origin: String) async throws -> [EnergySubject] { EnergyParser.subjects(try await getJson(origin, "/api/v1/energy/subjects")) }
     public func energyHistory(_ origin: String, query: EnergyQuery) async throws -> EnergyAnswer {
         let path = "/api/v1/energy/history?kind=" + Self.part(query.kind) + "&subject=" + Self.part(query.subject) + "&step=" + Self.part(query.step) + "&from=\(query.fromMs)&to=\(query.toMs)" + (query.compare ? "&compare=1" : "")
@@ -87,6 +95,7 @@ public final class ArmorApiClient: ArmorApi, @unchecked Sendable {
         var out = SolarExtras()
         if let root = try? await getJson(origin, "/api/v1/solar/full-charges") { out.fullCharges = SolarExtraParser.fullCharges(root) }
         if let root = try? await getJson(origin, "/api/v1/solar/dongle") { out.dongle = SolarExtraParser.dongle(root) }
+        if let root = try? await getJson(origin, "/api/v1/solar/battery-notices") { out.silenced = SolarExtraParser.silenced(root) }
         return out
     }
     public func solarHistory(_ origin: String, request: HistoryRequest) async throws -> SolarHistory {

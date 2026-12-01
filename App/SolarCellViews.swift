@@ -146,6 +146,7 @@ struct ModuleSection: View {
     let device: SolarDevice
     let view: ModuleView
     let settings: SolarViewSettings
+    var silenced: Bool = false
 
     var body: some View {
         let module = view.module
@@ -156,6 +157,7 @@ struct ModuleSection: View {
                 Spacer()
                 LevelChip(level: view.level, stale: device.stale, settings: settings)
             }
+            if silenced { Text(model.tr("Batería silenciada")).font(.caption2).foregroundColor(Theme.amber) }
             Text(summary).font(.caption).foregroundColor(Theme.muted)
             if let soc = module.socPercent { ProgressView(value: Double(min(100, max(0, soc))), total: 100).tint(device.stale ? Theme.muted : socColor(soc)) }
             ForEach(troubleLines, id: \.self) { line in
