@@ -118,6 +118,6 @@ struct AssistantView: View {
             lines.append((false, model.tr("No se ha confirmado con el bloqueo del teléfono: no se ha hecho nada.")))
         } catch let error as ArmorApiError {
             lines.append((false, error.detail.isEmpty ? model.describe(error) : error.detail))
-        } catch { lines.append((false, error.localizedDescription)) }
+        } catch { lines.append((false, model.tr("Algo ha fallado. Vuelve a intentarlo."))) }
     }
 }

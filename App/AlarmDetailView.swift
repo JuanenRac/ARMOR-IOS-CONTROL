@@ -12,6 +12,7 @@ struct AlarmDetailView: View {
         NavigationStack {
             List {
                 Section {
+                    if let quiet = alarm.quiet { Text(BatteryMark.text(quiet, model.translator)).font(.footnote).foregroundColor(Theme.amber) }
                     line(model.tr("Gravedad"), AlarmText.severityLabel(alarm.severity, model.translator))
                     line(model.tr("Origen"), alarm.sourceId)
                     line(model.tr("Hora"), alarm.raisedAt)

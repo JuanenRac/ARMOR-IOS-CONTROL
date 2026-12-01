@@ -149,6 +149,7 @@ public struct ModuleDayCells: Equatable, Sendable {
 public struct DayCells: Equatable, Sendable {
     public let modules: [ModuleDayCells]
     public let bankDeltaV: Double
+    public var note: DayGapNote = DayGapNote()
 }
 
 /// A piece of equipment that has reported: exactly one of `inverter` and `battery` is set.
@@ -256,7 +257,7 @@ public enum SolarParser {
             guard let low = m.object("min"), let high = m.object("max"), let minV = low.double("v"), let maxV = high.double("v") else { return nil }
             return ModuleDayCells(number: m.int("n"), minV: minV, maxV: maxV, minCell: low.int("cell"), maxCell: high.int("cell"), minAt: low.int("at"), maxAt: high.int("at"), deltaV: m.double("delta_v") ?? (maxV - minV))
         }
-        return DayCells(modules: modules, bankDeltaV: d.double("bank_delta_v") ?? 0)
+        return DayCells(modules: modules, bankDeltaV: d.double("bank_delta_v") ?? 0, note: DayGap.parse(d))
     }
 
     private static func inverter(_ r: JSON) -> SolarInverterReading {

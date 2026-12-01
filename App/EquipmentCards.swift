@@ -35,6 +35,7 @@ struct EquipmentCards: View {
                     VStack(alignment: .leading) {
                         Text(model.tr("Solar")).font(.subheadline.weight(.semibold))
                         Text(data.devices.isEmpty ? model.tr("Esperando datos") : SolarText.summary(data.totals, model.translator)).font(.caption).foregroundColor(Theme.muted).lineLimit(1)
+                        if let mark = BatteryMark.of(model.state.active) { Text(BatteryMark.text(mark, model.translator)).font(.caption2).foregroundColor(mark == "new" ? Theme.amber : Theme.muted) }
                     }
                     Spacer()
                     if let soc = data.totals.socPercent { Text("\(soc) %").font(.title3.bold()) }

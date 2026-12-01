@@ -38,7 +38,7 @@ targets:
       properties:
         CFBundleDisplayName: A.R.M.O.R.
         CFBundleShortVersionString: "0.1.0"
-        CFBundleVersion: "3"
+        CFBundleVersion: "7"
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [en, es, de, fr, it, ja, zh-Hans, pt-PT]
         UILaunchScreen: {}
@@ -104,8 +104,8 @@ targets:
       path: Generated/WatchInfo.plist
       properties:
         CFBundleDisplayName: A.R.M.O.R.
-        CFBundleShortVersionString: "0.0.2"
-        CFBundleVersion: "3"
+        CFBundleShortVersionString: "0.0.3"
+        CFBundleVersion: "7"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, es, de, fr, it, ja, zh-Hans, pt-PT]
         # a watch app that needs the iPhone of the person: it has no login, no network and no keys of its own, and writes nothing to storage
@@ -114,7 +114,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios.watchkitapp
-        MARKETING_VERSION: "0.0.2"
+        MARKETING_VERSION: "0.0.3"
         CURRENT_PROJECT_VERSION: "7"
         SWIFT_VERSION: "5.9"
         CODE_SIGNING_ALLOWED: NO
