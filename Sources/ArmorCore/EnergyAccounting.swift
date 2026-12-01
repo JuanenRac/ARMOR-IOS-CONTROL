@@ -178,13 +178,31 @@ public enum EnergyMath {
         return EnergyLayout(zero: zero, max: Swift.max(top, bottom), bars: made)
     }
 
-    /// The choices of the selector: the total of each kind that has subjects, then every source. The value is `kind:subject`.
-    public static func choices(_ subjects: [EnergySubject]) -> [(value: String, kind: String, subject: String)] {
+    /// The choices of the selector: for each kind that has subjects, its total, then the battery groups or inverters of the declared installation with what nobody owns (the server asks for them
+    /// as `@id` and `@unassigned`), then every source. The value is `kind:subject`. The same rules as Studio.
+    public static func choices(_ subjects: [EnergySubject], topology: EnergyTopologyView? = nil) -> [(value: String, kind: String, subject: String)] {
         EnergyParser.kinds.flatMap { kind -> [(value: String, kind: String, subject: String)] in
             let own = subjects.filter { $0.kind == kind }
             if own.isEmpty { return [] }
-            return [(value: "\(kind):total", kind: kind, subject: "total")] + own.map { (value: "\(kind):\($0.id)", kind: kind, subject: $0.id) }
+            var places: [String] = []
+            if kind == "battery" { places = topology?.groups.map(\.id) ?? [] }
+            if kind == "inverter" { places = topology?.inverters.map(\.id) ?? [] }
+            if !places.isEmpty { places.append("unassigned") }
+            let declared = places.map { (value: "\(kind):@\($0)", kind: kind, subject: "@\($0)") }
+            return [(value: "\(kind):total", kind: kind, subject: "total")] + declared + own.map { (value: "\(kind):\($0.id)", kind: kind, subject: $0.id) }
         }
+    }
+
+    /// What a choice is called: a total, what nobody owns, a declared group or inverter by its name, or a source by its name (its id when it has none).
+    public static func choiceLabel(kind: String, subject: String, subjects: [EnergySubject], topology: EnergyTopologyView?, _ t: Translator) -> String {
+        if subject == "total" { return totalLabel(kind, t) }
+        if subject == "@unassigned" { return kind == "battery" ? t.tr("Baterías sin asignar") : t.tr("Inversores sin asignar") }
+        if subject.hasPrefix("@") {
+            let id = String(subject.dropFirst())
+            return kind == "battery" ? t.trf("Grupo: %s", topology?.groupName(id) ?? id) : t.trf("Inversor: %s", topology?.inverterName(id) ?? id)
+        }
+        let name = subjects.first { $0.kind == kind && $0.id == subject }?.name ?? ""
+        return name.isEmpty ? subject : name
     }
 
     /// The name of a period: the day and hour for the short steps, the day for the long ones.
