@@ -58,3 +58,10 @@ public enum NoticeActions {
         return id
     }
 }
+
+/// Whether the "Confirm" action of an alarm notice asks for the phone to be unlocked first. On by default (as in the Android app); the person can turn it off.
+public enum AlarmConfirmLock {
+    private static let key = "alarm_confirm_needs_unlock"
+    public static func required(_ store: KeyValueStore) -> Bool { store.get(key) != "0" }
+    public static func setRequired(_ store: KeyValueStore, _ on: Bool) { store.put(key, on ? "1" : "0") }
+}

@@ -296,7 +296,7 @@ final class AppModel: ObservableObject {
             case .needsCode(let challenge): needsCode = (challenge, username, remember ? password : nil)
             }
         } catch let error as ArmorApiError { show(describe(error), error: true) }
-        catch { show(error.localizedDescription, error: true) }
+        catch { show(tr("Algo ha fallado. Vuelve a intentarlo."), error: true) }
     }
 
     func submitCode(_ code: String) async {
@@ -308,7 +308,7 @@ final class AppModel: ObservableObject {
             enterMain()
         } catch let error as ArmorApiError {
             show(error.status == 401 || error.status == 400 || error.status == 403 ? tr("Ese código no es correcto.") : describe(error), error: true)
-        } catch { show(error.localizedDescription, error: true) }
+        } catch { show(tr("Algo ha fallado. Vuelve a intentarlo."), error: true) }
     }
 
     func signOut() async {
@@ -396,10 +396,9 @@ final class AppModel: ObservableObject {
         for notice in notices { post(notice) }
     }
 
-    private func requestNotificationPermission() {
-        UNUserNotificationCenter.current().delegate = NotificationPresenter.shared   // the notices also show while the app is open
+    private func registerNoticeCategories() {
         // a notice that knows its alarm carries the action "Confirm": it acknowledges the alarm with the session the phone keeps, without opening the app
-        let confirm = UNNotificationAction(identifier: NoticeActions.acknowledgeActionId, title: tr("Confirmar"), options: [])
+        let confirm = UNNotificationAction(identifier: NoticeActions.acknowledgeActionId, title: tr("Confirmar"), options: confirmNeedsUnlock ? [.authenticationRequired] : [])
         // a notice about a camera offers to open it: the app comes to the front on the Cameras place with that camera in full screen
         let open = UNNotificationAction(identifier: NoticeActions.openCameraActionId, title: tr("Abrir cámara"), options: [.foreground])
         UNUserNotificationCenter.current().setNotificationCategories([
@@ -407,6 +406,19 @@ final class AppModel: ObservableObject {
             UNNotificationCategory(identifier: NoticeActions.openCameraCategoryId, actions: [open], intentIdentifiers: [], options: []),
             UNNotificationCategory(identifier: NoticeActions.ackAndOpenCategoryId, actions: [confirm, open], intentIdentifiers: [], options: []),
         ])
+    }
+
+    var confirmNeedsUnlock: Bool { AlarmConfirmLock.required(prefs) }
+
+    func setConfirmNeedsUnlock(_ on: Bool) {
+        AlarmConfirmLock.setRequired(prefs, on)
+        registerNoticeCategories()
+        objectWillChange.send()
+    }
+
+    private func requestNotificationPermission() {
+        UNUserNotificationCenter.current().delegate = NotificationPresenter.shared   // the notices also show while the app is open
+        registerNoticeCategories()
         NotificationPresenter.shared.onAcknowledge = { [weak self] id in await self?.acknowledgeFromNotice(id) }
         NotificationPresenter.shared.onOpenCamera = { [weak self] id in await self?.openCameraFromNotice(id) }
         WatchConnectivityRelay.shared.isEnabled = watchRelayOn
@@ -525,7 +537,7 @@ final class AppModel: ObservableObject {
             }
             return false
         } catch let error as ArmorApiError { show(describe(error), error: true); return false }
-        catch { show(error.localizedDescription, error: true); return false }
+        catch { show(tr("Algo ha fallado. Vuelve a intentarlo."), error: true); return false }
     }
 
     /// Arms in a mode of the server. Returns nil when it was done, else the code of the refusal the picker answers by asking more (`no_zones_assigned`, `wrong_pin`, `pin_locked`,
@@ -561,12 +573,14 @@ final class AppModel: ObservableObject {
         case "pin_not_set": return tr("Este usuario no tiene PIN: lo pone un administrador")
         default: break
         }
+        if error.message.contains("reached over https before") { return tr("Este servidor ya se usó por https: no se usa http sin cifrar con él. Vuelve a usar https u olvida el servidor en los ajustes.") }
+        if error.message.hasSuffix("answered something else") { return tr("El servidor contestó algo que la app no entiende.") }
         switch error.status {
         case nil: return problem?.message(translator) ?? tr("No se puede conectar con el servidor. Comprueba que el móvil esté en la misma wifi y que la dirección es correcta.")
         case 401: return tr("Usuario o contraseña incorrectos.")
-        case 403: return tr("Solo un administrador puede armar las centrales.")
+        case 403: return tr("No tienes permiso para hacer esto.")
         case 404: return tr("El servidor no tiene lo que se pide. Puede que necesite actualizarse.")
-        case 429: return tr("Demasiados códigos erróneos: espera un poco y vuelve a intentarlo.")
+        case 429: return tr("Demasiados intentos. Espera unos minutos y vuelve a probar.")
         case let code? where code >= 500: return tr("El servidor tiene un problema. Inténtalo de nuevo en un momento.")
         default: return trf("El servidor respondió HTTP %s", error.status ?? 0)
         }

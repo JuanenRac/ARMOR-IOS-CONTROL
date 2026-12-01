@@ -34,6 +34,9 @@ struct NoticeSettingsView: View {
             Section(footer: Text(model.tr("El móvil le pide la foto de la cámara a tu propio servidor cuando llega el aviso. No pasa por los servidores de Google."))) {
                 row(model.tr("Foto en los avisos de cámara"), note: nil, on: model.noticePhotoEnabled, disabled: settings.muted) { model.setNoticePhotoEnabled($0) }
             }
+            Section {
+                row(model.tr("Confirmar alarmas solo con el móvil desbloqueado"), note: model.tr("La acción Confirmar de un aviso pide desbloquear el móvil antes."), on: model.confirmNeedsUnlock) { model.setConfirmNeedsUnlock($0) }
+            }
             Section(header: Text(model.tr("Avisarme de") + " · " + model.tr("Por gravedad"))) {
                 row(model.tr("Altas"), on: !settings.mutedSeverities.contains("high"), disabled: settings.muted) { model.setNotices(settings.withSeverity("high", off: !$0)) }
                 row(model.tr("Avisos (gravedad baja)"), on: !settings.mutedSeverities.contains("warning"), disabled: settings.muted) { model.setNotices(settings.withSeverity("warning", off: !$0)) }

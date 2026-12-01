@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Confirming an alarm from its notice asks for the iPhone to be unlocked:** on by default, with a switch in the notice settings, as in the Android app. The help now says that audio is recorded only for a spoken command that is turned on; a refused action no longer says that only an administrator can arm the panels; messages that came out in English or in the language of the system are in the language of the app; the build number of the iPhone and watch targets is the declared one. In the eight languages. Built and tested by the CI only; not run on an iPhone.
+
 - **Today's widest cell gap says where it came from:** under a battery, the time, module and cell of both ends of the widest gap of the day, and the readings the server left out of it (the last five) with the reason, as in Studio. Read only: the day is started again in Studio. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 
 - **A discreet battery notice no longer counts as a waiting alarm:** what the server marks as `quiet` (a new battery notice, one already told or a silenced battery) makes no alarm banner and is not in the number of the Alarms tab or of the start screen; its row says which of the three it is instead of its severity, and the Solar card of the start screen carries a mark while one waits. The Apple Watch app inside the iPhone app also declares the version of ARMOR-WATCH, 0.0.3. In the eight languages. Built and tested by the CI only; not run on an iPhone.
