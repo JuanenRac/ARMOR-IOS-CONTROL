@@ -23,13 +23,19 @@ public enum AlarmPolicy {
     /// Alarms a phone never announces, shows or counts (the server tells the people who must know in silence).
     public static func isSilent(_ code: String?) -> Bool { code == "duress_disarm" }
 
+    /// A fault of the electronics (BMS) of a battery is never kept discreet: it counts in the banner and in the counter of alarms, whatever the server says about battery notices.
+    public static func isElectronicsFault(_ code: String?) -> Bool { code == "solar_battery_fault" }
+
+    /// The alarm is a discreet battery notice: the server keeps it to a mark, unless it is a fault of the electronics.
+    public static func isDiscreet(quiet: String?, code: String?) -> Bool { quiet != nil && !isElectronicsFault(code) }
+
     /// The events worth a notification, oldest first: a node reaching HIGH, a camera that stops answering, and (only while armed) a node that goes offline or silent.
     /// An alarm raised by a device, by solar or electrical equipment, by an alarm panel or by a network node always wakes the operator.
     public static func notices(_ events: [ArmorEvent], armed: Bool, _ t: Translator) -> [AlarmNotice] {
         let sources: Set<String> = ["device", "solar", "electrical", "network", "alarm"]
         return events.sorted { $0.id < $1.id }.compactMap { event in
             if isSilent(event.code) { return nil }
-            if event.quiet != nil { return nil }   // a battery problem told before, or silenced: in the history and on the screens, not announced again
+            if isDiscreet(quiet: event.quiet, code: event.code) { return nil }   // a battery problem told before, or silenced: in the history and on the screens, not announced again
             switch true {
             case event.type == "alert" && event.to == "high":
                 return AlarmNotice(id: event.id, title: t.tr("ALERTA ALTA"), text: t.trf("%s: %s objetivos", event.subject, event.targets ?? 0), severity: "high", kind: "alert")

@@ -21,8 +21,8 @@ public enum AlarmBannerPolicy {
         }
     }
 
-    /// The alarms that wait for a person: not confirmed, not the silent kind (the alarm of a duress PIN is never shown on a phone) and not a battery notice the server keeps to a mark.
-    public static func waiting(_ alarms: [Alarm]) -> [Alarm] { alarms.filter { !$0.acknowledged && $0.quiet == nil && !AlarmPolicy.isSilent($0.code) } }
+    /// The alarms that wait for a person: not confirmed, not the silent kind (the alarm of a duress PIN is never shown on a phone) and not a battery notice the server keeps to a mark (a fault of the electronics of a battery is not one: it waits like any alarm).
+    public static func waiting(_ alarms: [Alarm]) -> [Alarm] { alarms.filter { !$0.acknowledged && !AlarmPolicy.isDiscreet(quiet: $0.quiet, code: $0.code) && !AlarmPolicy.isSilent($0.code) } }
 
     public static func key(_ alarms: [Alarm]) -> String { waiting(alarms).map { $0.id }.sorted().joined(separator: ",") }
 
@@ -59,7 +59,7 @@ public enum BatteryMark {
 
     /// "new" while a new (or worse) battery notice waits, "known" for the ones already told, nil when there is none or all are silenced.
     public static func of(_ alarms: [Alarm]) -> String? {
-        let open = alarms.filter { !$0.acknowledged && ($0.quiet == "new" || $0.quiet == "known") }
+        let open = alarms.filter { !$0.acknowledged && ($0.quiet == "new" || $0.quiet == "known") && !AlarmPolicy.isElectronicsFault($0.code) }
         if open.contains(where: { $0.quiet == "new" }) { return "new" }
         return open.isEmpty ? nil : "known"
     }
