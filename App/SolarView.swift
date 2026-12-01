@@ -87,12 +87,14 @@ struct SolarView: View {
                 }
                 if !data.devices.isEmpty { totalsSection(data.totals) }
                 EnergySection()
+                TopologySection()
+                if !solar.extras.silenced.isEmpty { SilencedSection(silenced: solar.extras.silenced, devices: data.devices) }
                 bankSection(data.devices)
                 let batteries = data.devices.filter { $0.battery != nil && !$0.example }
                 if !batteries.isEmpty { Section { BankCharts(batteries: batteries) }.listRowBackground(Theme.surface) }
                 ForEach(data.devices) { device in
                     if let reading = device.inverter { InverterSection(device: device, reading: reading) }
-                    else if let reading = device.battery { SolarBatterySection(device: device, reading: reading, charges: solar.extras.fullCharges[device.id] ?? []) }
+                    else if let reading = device.battery { SolarBatterySection(device: device, reading: reading, charges: solar.extras.fullCharges[device.id] ?? [], silenced: Set(solar.extras.silenced.map(\.id))) }
                 }
                 if !data.waiting.isEmpty {
                     Section(header: Text(model.tr("Esperando datos"))) {
@@ -239,11 +241,13 @@ private struct SolarBatterySection: View {
     let device: SolarDevice
     let reading: SolarBatteryReading
     let charges: [FullCharge]
+    let silenced: Set<String>
     @AppStorage private var showCells: Bool
     @State private var showEvents = false
     private let settings = SolarViewSettings.bundled()
 
-    init(device: SolarDevice, reading: SolarBatteryReading, charges: [FullCharge] = []) {
+    init(device: SolarDevice, reading: SolarBatteryReading, charges: [FullCharge] = [], silenced: Set<String> = []) {
+        self.silenced = silenced
         self.device = device
         self.reading = reading
         self.charges = charges
@@ -267,6 +271,7 @@ private struct SolarBatterySection: View {
                     SolarMarks(device: device)
                 }
             }
+            if silenced.contains(device.id) { Text(model.tr("Batería silenciada")).font(.caption2).foregroundColor(Theme.amber) }
             if let soc = r.socPercent { ProgressView(value: Double(min(100, max(0, soc))), total: 100).tint(socColor(soc)) }
             if r.modules == 0 {
                 Text(model.tr("La batería no responde a los módulos.")).font(.footnote).foregroundColor(Theme.amber)
@@ -306,7 +311,7 @@ private struct SolarBatterySection: View {
             }
             if bank.modules.contains(where: { !$0.cells.isEmpty }) {
                 Button(showCells ? model.tr("Ocultar celdas") : model.tr("Ver celdas")) { showCells.toggle() }
-                if showCells { ForEach(bank.modules) { view in ModuleSection(device: device, view: view, settings: settings) } }
+                if showCells { ForEach(bank.modules) { view in ModuleSection(device: device, view: view, settings: settings, silenced: silenced.contains(device.id + "/" + String(view.module.number))) } }
             }
             if !device.example { BatteryHistoryCharts(device: device, reading: reading) }
             if !device.events.isEmpty {

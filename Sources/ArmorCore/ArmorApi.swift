@@ -102,6 +102,9 @@ public protocol ArmorApi: Sendable {
     /// What has hours in the long-term energy accounting, and what a subject took and gave per period; an operator session is needed. An older server does not answer.
     func energySubjects(_ origin: String) async throws -> [EnergySubject]
     func energyHistory(_ origin: String, query: EnergyQuery) async throws -> EnergyAnswer
+    /// The declared installation of the energy accounting, and the comparison of the last seven days of the inverters with their groups; read only. An older server does not answer.
+    func energyTopology(_ origin: String) async throws -> EnergyTopologyView
+    func energyCheck(_ origin: String) async throws -> EnergyCheckAnswer
     /// What the server kept of one piece of solar equipment: a stack or an inverter, or with a module one battery and its cells; an operator session is needed.
     func solarHistory(_ origin: String, request: HistoryRequest) async throws -> SolarHistory
     /// The meters of the electrical nodes and the sums.
@@ -190,6 +193,8 @@ extension ArmorApi {
     func solarExtras(_ origin: String) async throws -> SolarExtras { SolarExtras() }
     func energySubjects(_ origin: String) async throws -> [EnergySubject] { throw ArmorApiError(message: "not supported", status: nil) }
     func energyHistory(_ origin: String, query: EnergyQuery) async throws -> EnergyAnswer { throw ArmorApiError(message: "not supported", status: nil) }
+    func energyTopology(_ origin: String) async throws -> EnergyTopologyView { throw ArmorApiError(message: "not supported", status: nil) }
+    func energyCheck(_ origin: String) async throws -> EnergyCheckAnswer { throw ArmorApiError(message: "not supported", status: nil) }
     func solarHistory(_ origin: String, request: HistoryRequest) async throws -> SolarHistory { throw ArmorApiError(message: "not supported", status: nil) }
     func electrical(_ origin: String) async throws -> ElectricalOverview { throw ArmorApiError(message: "not supported", status: nil) }
     func batteryOperations(_ origin: String) async throws -> BatteryOverview { throw ArmorApiError(message: "not supported", status: nil) }
