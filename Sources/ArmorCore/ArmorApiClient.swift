@@ -77,6 +77,12 @@ public final class ArmorApiClient: ArmorApi, @unchecked Sendable {
 
     public func solar(_ origin: String) async throws -> SolarOverview { SolarParser.overview(try await getJson(origin, "/api/v1/solar")) }
     public func refusedBatteries(_ origin: String) async throws -> [RefusedBattery] { RefusedBattery.fromIngest(try await getJson(origin, "/api/v1/system/ingest")) }
+    public func energySubjects(_ origin: String) async throws -> [EnergySubject] { EnergyParser.subjects(try await getJson(origin, "/api/v1/energy/subjects")) }
+    public func energyHistory(_ origin: String, query: EnergyQuery) async throws -> EnergyAnswer {
+        let path = "/api/v1/energy/history?kind=" + Self.part(query.kind) + "&subject=" + Self.part(query.subject) + "&step=" + Self.part(query.step) + "&from=\(query.fromMs)&to=\(query.toMs)" + (query.compare ? "&compare=1" : "")
+        guard let answer = EnergyParser.answer(try await getJson(origin, path)) else { throw ArmorApiError(message: "The energy accounting answered something else", status: 200) }
+        return answer
+    }
     public func solarExtras(_ origin: String) async throws -> SolarExtras {
         var out = SolarExtras()
         if let root = try? await getJson(origin, "/api/v1/solar/full-charges") { out.fullCharges = SolarExtraParser.fullCharges(root) }
