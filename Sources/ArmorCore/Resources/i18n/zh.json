@@ -561,6 +561,7 @@
  "Hasta estar llena (estimado)": "充满还需（估算）",
  "Hasta quedar vacía (estimado)": "耗尽还需（估算）",
  "Diferencia media entre celdas en las últimas cargas completas": "最近几次充满时的平均电芯压差",
+ "equilibrando": "均衡中",
  "El recuento de cada celda tal como lo informa la consola de la batería; Abnormal es la palabra de la propia consola para la celda débil. Solo lectura.": "电池控制台报告的各电芯计数；Abnormal 是控制台对较弱电芯的说法。只读。",
  "Contadores de protección": "保护计数器",
  "Nombres de la consola de la batería; su significado no es oficial.": "电池控制台中的名称；其含义并非官方说明。",

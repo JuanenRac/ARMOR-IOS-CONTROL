@@ -561,6 +561,7 @@
  "Hasta estar llena (estimado)": "満充電まで（推定）",
  "Hasta quedar vacía (estimado)": "空になるまで（推定）",
  "Diferencia media entre celdas en las últimas cargas completas": "直近の満充電時のセル間平均差",
+ "equilibrando": "バランス中",
  "El recuento de cada celda tal como lo informa la consola de la batería; Abnormal es la palabra de la propia consola para la celda débil. Solo lectura.": "バッテリーのコンソールが報告する各セルのカウントです。Abnormal は弱いセルを示すコンソール自身の表現です。読み取り専用です。",
  "Contadores de protección": "保護カウンター",
  "Nombres de la consola de la batería; su significado no es oficial.": "バッテリーのコンソールの名前です。意味は公式のものではありません。",

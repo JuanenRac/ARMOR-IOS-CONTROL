@@ -101,6 +101,8 @@ public struct SolarModule: Equatable, Sendable {
     public var cellsUnread: [Int] = []
     /// The figures the node read as impossible and left out of this reading.
     public var leftOut: [String] = []
+    /// The cells (0-based) its BMS says it is balancing; empty when none or when the battery does not say which.
+    public var cellsBalancing: [Int] = []
 }
 
 /// An entry of a battery's event log: the protection fields are the console's own words (a number and a mnemonic), never decoded.
@@ -299,7 +301,8 @@ public enum SolarParser {
                                return word.isEmpty ? nil : BatteryState(column: flag.str("column"), word: word, cell: whole(flag, "cell"))
                            },
                            cellsUnread: ints(m["cells_unread"]),
-                           leftOut: (m["left_out"] as? [Any] ?? []).compactMap { $0 as? String })
+                           leftOut: (m["left_out"] as? [Any] ?? []).compactMap { $0 as? String },
+                           cellsBalancing: ints(m["cells_balancing"]))
     }
 
     private static func battery(_ r: JSON) -> SolarBatteryReading {
