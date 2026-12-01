@@ -1421,5 +1421,9 @@
  "Módulos dormidos": "Modules asleep",
  "El servidor rechaza las lecturas que envía %s, así que lo que se ve de él está atrasado o falta. Motivo: %s. Comprueba que el servidor está al día.": "The server refuses the readings that %s sends, so what is shown for it is old or missing. Reason: %s. Check that the server is up to date.",
  "Aviso de batería nuevo": "New battery notice",
- "Aviso de batería ya dado": "Battery notice already told"
+ "Aviso de batería ya dado": "Battery notice already told",
+ "Mayor diferencia a las %s": "Widest gap at %s",
+ "Lecturas descartadas (%s)": "Readings left out (%s)",
+ "tensión imposible": "impossible voltage",
+ "no se repitió en la lectura siguiente": "not repeated in the next reading"
 }

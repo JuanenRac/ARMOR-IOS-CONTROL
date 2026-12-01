@@ -295,6 +295,15 @@ private struct SolarBatterySection: View {
                     let mv = Int((bank * 1000).rounded())
                     ValueLine(label: model.tr("Mayor diferencia hoy (banco)"), value: "\(mv) mV", color: mv > 100 ? Theme.amber : Color.white)
                 }
+                if let note = device.dayCells?.note {
+                    if let widest = note.widest { Text(DayGap.widestLine(widest, model.translator)).font(.caption2).foregroundColor(Theme.muted) }
+                    if !note.leftOut.isEmpty {
+                        Text(model.trf("Lecturas descartadas (%s)", String(note.leftOut.count))).font(.caption2).foregroundColor(Theme.amber)
+                        ForEach(Array(note.leftOut.suffix(5).enumerated()), id: \.offset) { _, item in
+                            Text(DayGap.leftOutLine(item, model.translator)).font(.caption2).foregroundColor(Theme.muted)
+                        }
+                    }
+                }
                 if r.modules > 1 { ValueLine(label: model.tr("Módulos"), value: String(r.modules)) }
                 if !device.stale, let left = SolarExtraParser.timeLeft(r) {
                     ValueLine(label: left.toFull ? model.tr("Hasta estar llena (estimado)") : model.tr("Hasta quedar vacía (estimado)"), value: SolarExtraParser.duration(left.minutes))

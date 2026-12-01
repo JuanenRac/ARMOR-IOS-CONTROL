@@ -1421,5 +1421,9 @@
  "Módulos dormidos": "スリープ中のモジュール",
  "El servidor rechaza las lecturas que envía %s, así que lo que se ve de él está atrasado o falta. Motivo: %s. Comprueba que el servidor está al día.": "サーバーが %s の送る測定値を拒否しているため、表示は古いか欠けています。理由：%s。サーバーが最新か確認してください。",
  "Aviso de batería nuevo": "新しいバッテリー通知",
- "Aviso de batería ya dado": "通知済みのバッテリー通知"
+ "Aviso de batería ya dado": "通知済みのバッテリー通知",
+ "Mayor diferencia a las %s": "最大差の時刻 %s",
+ "Lecturas descartadas (%s)": "除外した測定値（%s）",
+ "tensión imposible": "あり得ない電圧",
+ "no se repitió en la lectura siguiente": "次の測定で再現せず"
 }

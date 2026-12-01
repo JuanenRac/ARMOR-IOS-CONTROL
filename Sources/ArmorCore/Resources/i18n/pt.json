@@ -1421,5 +1421,9 @@
  "Módulos dormidos": "Módulos em repouso",
  "El servidor rechaza las lecturas que envía %s, así que lo que se ve de él está atrasado o falta. Motivo: %s. Comprueba que el servidor está al día.": "O servidor recusa as leituras que %s envia, por isso o que se vê está desatualizado ou em falta. Motivo: %s. Verifique se o servidor está atualizado.",
  "Aviso de batería nuevo": "Novo aviso de bateria",
- "Aviso de batería ya dado": "Aviso de bateria já dado"
+ "Aviso de batería ya dado": "Aviso de bateria já dado",
+ "Mayor diferencia a las %s": "Maior diferença às %s",
+ "Lecturas descartadas (%s)": "Leituras descartadas (%s)",
+ "tensión imposible": "tensão impossível",
+ "no se repitió en la lectura siguiente": "não se repetiu na leitura seguinte"
 }

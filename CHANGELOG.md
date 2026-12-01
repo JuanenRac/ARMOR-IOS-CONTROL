@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Today's widest cell gap says where it came from:** under a battery, the time, module and cell of both ends of the widest gap of the day, and the readings the server left out of it (the last five) with the reason, as in Studio. Read only: the day is started again in Studio. In the eight languages. Built and tested by the CI only; not run on an iPhone.
+
 - **A discreet battery notice no longer counts as a waiting alarm:** what the server marks as `quiet` (a new battery notice, one already told or a silenced battery) makes no alarm banner and is not in the number of the Alarms tab or of the start screen; its row says which of the three it is instead of its severity, and the Solar card of the start screen carries a mark while one waits. The Apple Watch app inside the iPhone app also declares the version of ARMOR-WATCH, 0.0.3. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 
 - **The energy installation and the silenced batteries are shown, read only:** a section of the Solar screen says since when the saved installation counts, its warnings, each inverter with its principal and backup paths, each battery group with its sources and the inverters it works with, what is heard and nobody owns, and compares on request the inverters with their groups over seven days. The batteries and modules that were silenced are marked and listed, with since when and who; they are silenced and the installation is changed in Studio. An older server says so or shows nothing. In the eight languages. Built and tested by the CI only; not run on an iPhone.
