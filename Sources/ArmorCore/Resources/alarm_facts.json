@@ -32,6 +32,16 @@
    "zh": "选择者",
    "pt": "Escolhido por"
   },
+  "balancing_minutes": {
+   "en": "Minutes being balanced",
+   "es": "Minutos en balanceo",
+   "de": "Minuten im Ausgleich",
+   "fr": "Minutes en équilibrage",
+   "it": "Minuti in bilanciamento",
+   "ja": "バランス継続時間（分）",
+   "zh": "均衡持续时间（分钟）",
+   "pt": "Minutos em balanceamento"
+  },
   "bms_word": {
    "en": "The battery's own word",
    "es": "Palabra de la batería",
