@@ -97,6 +97,8 @@ public protocol ArmorApi: Sendable {
     func solar(_ origin: String) async throws -> SolarOverview
     /// The battery stacks whose readings the server is refusing (an older server, or an account that may not ask, throws).
     func refusedBatteries(_ origin: String) async throws -> [RefusedBattery]
+    /// The cell gap at the last full charges and the state of the reader of an inverter's Wi-Fi dongle; what an older server or an account that may not ask does not say is left out.
+    func solarExtras(_ origin: String) async throws -> SolarExtras
     /// What the server kept of one piece of solar equipment: a stack or an inverter, or with a module one battery and its cells; an operator session is needed.
     func solarHistory(_ origin: String, request: HistoryRequest) async throws -> SolarHistory
     /// The meters of the electrical nodes and the sums.
@@ -182,6 +184,7 @@ extension ArmorApi {
     func heatmap(_ origin: String, camera: String?) async throws -> HeatmapView { throw ArmorApiError(message: "not supported", status: nil) }
     func solar(_ origin: String) async throws -> SolarOverview { throw ArmorApiError(message: "not supported", status: nil) }
     func refusedBatteries(_ origin: String) async throws -> [RefusedBattery] { [] }
+    func solarExtras(_ origin: String) async throws -> SolarExtras { SolarExtras() }
     func solarHistory(_ origin: String, request: HistoryRequest) async throws -> SolarHistory { throw ArmorApiError(message: "not supported", status: nil) }
     func electrical(_ origin: String) async throws -> ElectricalOverview { throw ArmorApiError(message: "not supported", status: nil) }
     func batteryOperations(_ origin: String) async throws -> BatteryOverview { throw ArmorApiError(message: "not supported", status: nil) }

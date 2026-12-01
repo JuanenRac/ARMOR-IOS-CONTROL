@@ -8,11 +8,13 @@ import ArmorCore
 final class SolarState: ObservableObject {
     @Published var overview: SolarOverview?
     @Published var refused: [RefusedBattery] = []
+    @Published var extras = SolarExtras()
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
         if let value = try? await model.controller.api.solar(origin) { overview = value }
         if let value = try? await model.controller.api.refusedBatteries(origin) { refused = value }
+        if let value = try? await model.controller.api.solarExtras(origin) { extras = value }
     }
 
     /// Asks again until the screen goes away (the task is cancelled with it).
@@ -71,6 +73,9 @@ struct SolarView: View {
                     }
                 }.listRowBackground(Theme.surface)
             }
+            if let status = solar.extras.dongle, let text = SolarExtraParser.dongleText(status, model.translator) {
+                Section { Text(model.tr("Lector del dongle Wi-Fi") + ": " + text).font(.footnote).foregroundColor(Theme.muted) }.listRowBackground(Theme.surface)
+            }
             if let data = solar.overview {
                 if data.isEmpty {
                     Section {
@@ -86,7 +91,7 @@ struct SolarView: View {
                 if !batteries.isEmpty { Section { BankCharts(batteries: batteries) }.listRowBackground(Theme.surface) }
                 ForEach(data.devices) { device in
                     if let reading = device.inverter { InverterSection(device: device, reading: reading) }
-                    else if let reading = device.battery { SolarBatterySection(device: device, reading: reading) }
+                    else if let reading = device.battery { SolarBatterySection(device: device, reading: reading, charges: solar.extras.fullCharges[device.id] ?? []) }
                 }
                 if !data.waiting.isEmpty {
                     Section(header: Text(model.tr("Esperando datos"))) {
@@ -232,13 +237,15 @@ private struct SolarBatterySection: View {
     @EnvironmentObject var model: AppModel
     let device: SolarDevice
     let reading: SolarBatteryReading
+    let charges: [FullCharge]
     @AppStorage private var showCells: Bool
     @State private var showEvents = false
     private let settings = SolarViewSettings.bundled()
 
-    init(device: SolarDevice, reading: SolarBatteryReading) {
+    init(device: SolarDevice, reading: SolarBatteryReading, charges: [FullCharge] = []) {
         self.device = device
         self.reading = reading
+        self.charges = charges
         _showCells = AppStorage(wrappedValue: true, "solar.cells." + device.id)
     }
 
@@ -283,6 +290,12 @@ private struct SolarBatterySection: View {
                     ValueLine(label: model.tr("Mayor diferencia hoy (banco)"), value: "\(mv) mV", color: mv > 100 ? Theme.amber : Color.white)
                 }
                 if r.modules > 1 { ValueLine(label: model.tr("Módulos"), value: String(r.modules)) }
+                if !device.stale, let left = SolarExtraParser.timeLeft(r) {
+                    ValueLine(label: left.toFull ? model.tr("Hasta estar llena (estimado)") : model.tr("Hasta quedar vacía (estimado)"), value: SolarExtraParser.duration(left.minutes))
+                }
+                if !charges.isEmpty {
+                    ValueLine(label: model.tr("Diferencia media entre celdas en las últimas cargas completas"), value: charges.suffix(5).map { String($0.meanGapMv) + " mV" }.joined(separator: " \u{00B7} "))
+                }
             }
             ForEach(SolarText.composition(r.stack), id: \.code) { warning in
                 Text(compositionLine(warning.code, warning.modules, r.stack)).font(.caption2).foregroundColor(Theme.amber)
