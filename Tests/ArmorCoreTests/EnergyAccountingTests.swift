@@ -13,6 +13,20 @@ final class EnergyAccountingTests: XCTestCase {
         XCTAssertEqual(EnergyMath.choices(subjects).map(\.value), ["battery:total", "battery:n/b", "inverter:total", "inverter:n/i"])
     }
 
+    func testTheDeclaredGroupsInvertersAndWhatNobodyOwnsAreOfferedAndNamed() {
+        let subjects = [EnergySubject(kind: "battery", id: "n/b", name: "Bank"), EnergySubject(kind: "inverter", id: "n/i", name: ""), EnergySubject(kind: "grid", id: "m", name: "")]
+        let topology = EnergyTopologyView(effectiveFrom: "", groups: [TopologyGroup(id: "casa-1", name: "Casa 1", inverters: [], members: [])],
+                                          inverters: [TopologyInverter(id: "inv-1", name: "Axpert", paths: [], prefer: [:])], sources: [], warnings: [])
+        let choices = EnergyMath.choices(subjects, topology: topology)
+        XCTAssertEqual(choices.map(\.value), ["battery:total", "battery:@casa-1", "battery:@unassigned", "battery:n/b", "inverter:total", "inverter:@inv-1", "inverter:@unassigned", "inverter:n/i", "grid:total", "grid:m"])
+        let spanish = Translator(language: "es")
+        let labels = [1, 2, 3, 5, 6, 7].map { EnergyMath.choiceLabel(kind: choices[$0].kind, subject: choices[$0].subject, subjects: subjects, topology: topology, spanish) }
+        XCTAssertEqual(labels, ["Grupo: Casa 1", "Baterías sin asignar", "Bank", "Inversor: Axpert", "Inversores sin asignar", "n/i"])
+        let nothingDeclared = EnergyTopologyView(effectiveFrom: "", groups: [], inverters: [], sources: [], warnings: [])
+        XCTAssertEqual(EnergyMath.choices(subjects, topology: nothingDeclared).map(\.value), EnergyMath.choices(subjects).map(\.value))
+        XCTAssertTrue(EnergyMath.choices([], topology: topology).isEmpty)
+    }
+
     func testAFigureNobodyReportedIsMissingAndNeverZero() throws {
         let text = "{\"kind\":\"battery\",\"subject\":\"total\",\"step\":\"1h\",\"basis\":{\"charge_wh\":\"integrated\"},\"extras\":{\"round_trip_pct\":null},\"from\":\"a\",\"to\":\"b\",\"coverage_pct\":50,\"partial\":true,"
             + "\"totals\":{\"charge_wh\":120.5,\"discharge_wh\":null},\"buckets\":[{\"start\":\"2030-01-01T00:00:00.000Z\",\"end\":\"2030-01-01T01:00:00.000Z\",\"coverage_pct\":50,\"sources\":1,\"sources_expected\":2,\"partial\":true,\"values\":{\"charge_wh\":120.5,\"discharge_wh\":null}}],"
