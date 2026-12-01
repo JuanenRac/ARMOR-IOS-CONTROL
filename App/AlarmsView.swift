@@ -40,7 +40,11 @@ struct ActiveAlarms: View {
             ForEach(model.state.active) { alarm in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        Pill(text: AlarmText.severityLabel(alarm.severity, model.translator), color: Theme.severity(alarm.severity))
+                        if let quiet = alarm.quiet {
+                            Pill(text: BatteryMark.text(quiet, model.translator), color: quiet == "new" ? Theme.amber : Theme.muted)
+                        } else {
+                            Pill(text: AlarmText.severityLabel(alarm.severity, model.translator), color: Theme.severity(alarm.severity))
+                        }
                         Spacer()
                         Text(alarm.acknowledged ? model.tr("confirmada") : model.tr("Sin confirmar")).font(.caption).foregroundColor(alarm.acknowledged ? Theme.muted : Theme.amber)
                     }
@@ -55,7 +59,7 @@ struct ActiveAlarms: View {
                 }
                 .listRowBackground(Theme.surface)
             }
-            if model.state.unseenAlarms > 1, model.state.facts.can(CapabilityAction.acknowledge) {
+            if model.state.unconfirmedAlarms > 1, model.state.facts.can(CapabilityAction.acknowledge) {
                 Button(model.tr("Confirmar todas")) { Task { await model.order { _ in try await model.controller.acknowledgeAll() } } }
             }
             if !model.state.recent.isEmpty {

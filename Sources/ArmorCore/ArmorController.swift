@@ -30,7 +30,10 @@ public struct ArmorState: Equatable, Sendable {
     /// The arming modes of the server; nil until it has answered (and kept as it was against an older server that never does).
     public var armingModes: ArmingModesView?
     public var commandsEnabled = false
-    public var unseenAlarms: Int { active.filter { !$0.acknowledged }.count }
+    /// What the badge and the start screen count: the alarms that wait, without the discreet battery notices.
+    public var unseenAlarms: Int { AlarmBannerPolicy.waiting(active).count }
+    /// Every alarm nobody has confirmed, discreet ones included: what "confirm all" confirms.
+    public var unconfirmedAlarms: Int { active.filter { !$0.acknowledged }.count }
     public var lastRefreshFailed = false
     public init() {}
 }
