@@ -18,6 +18,14 @@ final class SolarCellsTests: XCTestCase {
         return try XCTUnwrap(SolarParser.overview(json).devices.first?.battery)
     }
 
+    func testTheCellsABmsIsBalancingAreMarkedAndNoneIsMarkedWhenItDoesNotSay() throws {
+        let said = try battery("pylontech-us3000", [module(1, volts(15), ",\"cells_balancing\":[0,4]")])
+        let view = try XCTUnwrap(SolarCells.bank(deviceModel: "pylontech-us3000", reading: said, settings: settings).modules.first)
+        XCTAssertEqual(view.cells.filter(\.balancing).map(\.number), [1, 5])
+        let silent = try battery("pylontech-us3000", [module(1, volts(15))])
+        XCTAssertTrue(try XCTUnwrap(SolarCells.bank(deviceModel: "pylontech-us3000", reading: silent, settings: settings).modules.first).cells.allSatisfy { !$0.balancing })
+    }
+
     func testTheFifteenAndSixteenCellsOfEveryModuleOfAFullStackAreAllKept() throws {
         for count in [15, 16] {
             let reading = try battery("pylontech-us3000", (1...8).map { module($0, volts(count)) })

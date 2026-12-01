@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The cells a battery is balancing are marked:** each cell the battery says its BMS is balancing (`cells_balancing`) has a dashed outline and a mark by its number, and the spoken description says it; nothing is marked when the battery does not say which. In the eight languages. Built and tested by the CI only; not run on an iPhone.
+
 - **The long balancing warning labels its minutes:** the detail of the alarm of a cell balanced for too long says how many minutes, in the eight languages.
 
 - **The solar screen says when the server is refusing a battery stack's readings:** it names the node and the equipment and gives the server's reason. An older server, or an account that may not ask, shows nothing. Not tried on an iPhone against a refusing server.

@@ -57,6 +57,8 @@ public struct CellView: Equatable, Sendable, Identifiable {
     public let level: CellLevel
     public let lowest: Bool, highest: Bool, abnormal: Bool
     public let fill: Double
+    /// The battery says its BMS is balancing this cell.
+    public var balancing: Bool = false
     public var id: Int { number }
 }
 
@@ -118,7 +120,7 @@ public enum SolarCells {
             if m.cellsUnread.contains(index) || abnormal || (lfp && (volts < limits.faultLowV || volts > limits.faultHighV)) { level = .fault }
             else if lfp && (volts < limits.lowV || volts > limits.highV) { level = .warn }
             let fill = min(1, max(0, (volts - limits.barEmptyV) / (limits.barFullV - limits.barEmptyV)))
-            return CellView(number: index + 1, volts: volts, level: level, lowest: differs && volts == low, highest: differs && volts == high, abnormal: abnormal, fill: fill)
+            return CellView(number: index + 1, volts: volts, level: level, lowest: differs && volts == low, highest: differs && volts == high, abnormal: abnormal, fill: fill, balancing: m.cellsBalancing.contains(index))
         }
         let temperatures = m.temperaturesC + [m.temperatureC].compactMap { $0 }
         let charging = m.state.lowercased().hasPrefix("charg")

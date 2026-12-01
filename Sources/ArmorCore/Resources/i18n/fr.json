@@ -549,6 +549,7 @@
  "Velocidad de la consola": "Vitesse de la console",
  "Estado de salud de las celdas": "État de santé des cellules",
  "Celda anormal": "Cellule anormale",
+ "equilibrando": "équilibrage",
  "El recuento de cada celda tal como lo informa la consola de la batería; Abnormal es la palabra de la propia consola para la celda débil. Solo lectura.": "Le compte de chaque cellule tel que le rapporte la console de la batterie ; Abnormal est le mot de la console pour la cellule faible. Lecture seule.",
  "Contadores de protección": "Compteurs de protection",
  "Nombres de la consola de la batería; su significado no es oficial.": "Noms de la console de la batterie ; leur signification n'est pas officielle.",
