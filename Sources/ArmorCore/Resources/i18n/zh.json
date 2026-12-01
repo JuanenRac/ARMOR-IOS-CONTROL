@@ -1435,5 +1435,22 @@
  "No tienes permiso para hacer esto.": "您没有权限执行此操作。",
  "Demasiados intentos. Espera unos minutos y vuelve a probar.": "尝试次数过多。请等待几分钟后重试。",
  "La acción Confirmar de un aviso pide desbloquear el móvil antes.": "通知上的“确认”操作需要先解锁手机。",
- "Algo ha fallado. Vuelve a intentarlo.": "出了点问题。请重试。"
+ "Algo ha fallado. Vuelve a intentarlo.": "出了点问题。请重试。",
+ "Marcar como falsa alarma": "标记为误报",
+ "No fue falsa alarma": "不是误报",
+ "¿Quitar la marca de falsa alarma? El resumen del día volverá a contarla como real.": "要取消误报标记吗？当天摘要会重新把它算作真实报警。",
+ "Marcada como falsa alarma": "已标记为误报",
+ "Marca de falsa alarma quitada": "已取消误报标记",
+ "Solar y baterías": "太阳能与电池",
+ "Los inversores y las baterías que envían sus datos al servidor, con sus avisos, celdas, historial y contabilidad de energía. Lo que el equipo no dice se muestra con una raya, nunca como cero. El mantenimiento de baterías es solo para administradores.": "向服务器发送数据的逆变器和电池，包括通知、电芯、历史记录和电量统计。设备未提供的数值显示为横线，绝不显示为零。电池维护仅限管理员。",
+ "Eléctrica y red": "电气与网络",
+ "La pantalla Eléctrica muestra lo que miden los nodos eléctricos y Red el estado de los equipos de tu red que vigila el servidor. Hace falta un usuario que pueda operar.": "电气页面显示电气节点的测量值，网络页面显示服务器监控的网络设备状态。需要有操作权限的用户。",
+ "Meteorología y radar": "天气与雷达",
+ "Meteorología muestra el tiempo del lugar de tu instalación. Radar muestra en un plano lo que ven los nodos radar de la casa.": "天气显示安装地点的天气。雷达在平面图上显示家中雷达节点探测到的内容。",
+ "Dispositivos, grabaciones e informes": "设备、录像与报告",
+ "Dispositivos enciende y apaga lo que el servidor permite, pidiendo confirmación para los circuitos y lo crítico. Grabaciones guarda las fotos y vídeos del servidor. Informes y Servicios muestran lo que el servidor resume y qué partes suyas funcionan.": "设备页面开关服务器允许的设备，回路和关键设备会要求确认。录像保存服务器上的照片和视频。报告和服务显示服务器的汇总以及哪些部分在运行。",
+ "Nodos": "节点",
+ "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "“配置节点”和“配置一个节点”通过网络或蓝牙准备新节点。节点健康显示每个节点的状况。节点控制仅限管理员。",
+ "Cuenta y mantenimiento": "账户与维护",
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "在安全页面查看和更改账户的保护方式。更新主机仅限管理员，用于安装服务器的新版本。分享诊断会生成不含密码的报告。"
 }

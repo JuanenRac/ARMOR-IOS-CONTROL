@@ -224,6 +224,7 @@ final class AppModel: ObservableObject {
     func refreshLock() { lockStatus = policy.status() }
 
     func scenePhaseChanged(_ phase: ScenePhase) {
+        PrivacyCover.set(phase != .active && policy.openRequired())
         switch phase {
         case .background, .inactive: policy.left()
         case .active:

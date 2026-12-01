@@ -1435,5 +1435,22 @@
  "No tienes permiso para hacer esto.": "この操作を行う権限がありません。",
  "Demasiados intentos. Espera unos minutos y vuelve a probar.": "試行回数が多すぎます。数分待ってからもう一度お試しください。",
  "La acción Confirmar de un aviso pide desbloquear el móvil antes.": "通知の「確認」操作の前に、端末のロック解除が必要です。",
- "Algo ha fallado. Vuelve a intentarlo.": "問題が発生しました。もう一度お試しください。"
+ "Algo ha fallado. Vuelve a intentarlo.": "問題が発生しました。もう一度お試しください。",
+ "Marcar como falsa alarma": "誤報としてマーク",
+ "No fue falsa alarma": "誤報ではない",
+ "¿Quitar la marca de falsa alarma? El resumen del día volverá a contarla como real.": "誤報のマークを外しますか？ 1日のまとめでは再び本物として数えます。",
+ "Marcada como falsa alarma": "誤報としてマークしました",
+ "Marca de falsa alarma quitada": "誤報のマークを外しました",
+ "Solar y baterías": "ソーラーとバッテリー",
+ "Los inversores y las baterías que envían sus datos al servidor, con sus avisos, celdas, historial y contabilidad de energía. Lo que el equipo no dice se muestra con una raya, nunca como cero. El mantenimiento de baterías es solo para administradores.": "サーバーにデータを送るインバーターとバッテリーを、通知、セル、履歴、電力量の集計とともに表示します。機器が伝えない値はゼロではなく横線で示します。バッテリーの保守は管理者のみです。",
+ "Eléctrica y red": "電気とネットワーク",
+ "La pantalla Eléctrica muestra lo que miden los nodos eléctricos y Red el estado de los equipos de tu red que vigila el servidor. Hace falta un usuario que pueda operar.": "電気の画面は電気ノードの測定値を、ネットワークはサーバーが監視するネットワーク機器の状態を示します。操作権限のあるユーザーが必要です。",
+ "Meteorología y radar": "天気とレーダー",
+ "Meteorología muestra el tiempo del lugar de tu instalación. Radar muestra en un plano lo que ven los nodos radar de la casa.": "天気は設置場所の天気を示します。レーダーは家のレーダーノードが捉えているものを平面図に示します。",
+ "Dispositivos, grabaciones e informes": "デバイス、録画、レポート",
+ "Dispositivos enciende y apaga lo que el servidor permite, pidiendo confirmación para los circuitos y lo crítico. Grabaciones guarda las fotos y vídeos del servidor. Informes y Servicios muestran lo que el servidor resume y qué partes suyas funcionan.": "デバイスはサーバーが許可するものをオン・オフし、回路や重要なものは確認を求めます。録画にはサーバーの写真と動画があります。レポートとサービスは、サーバーのまとめと稼働中の機能を示します。",
+ "Nodos": "ノード",
+ "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "ノードの設定と1台のノードの設定では、ネットワークまたは Bluetooth で新しいノードを準備します。ノードの健全性は各ノードの状態を示します。ノードの制御は管理者のみです。",
+ "Cuenta y mantenimiento": "アカウントと保守",
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "セキュリティではアカウントの保護を確認・変更します。本体の更新は管理者のみで、サーバーの新しいバージョンを導入します。診断の共有はパスワードを含まない報告を作ります。"
 }

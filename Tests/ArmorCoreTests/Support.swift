@@ -68,6 +68,7 @@ class FakeApi: ArmorApi, @unchecked Sendable {
     func alarms(_ origin: String) async throws -> (active: [Alarm], recent: [Alarm]) { record("alarms"); return ([], []) }
     func acknowledgeAlarm(_ origin: String, id: String) async throws { record("ack:\(id)") }
     func acknowledgeAllAlarms(_ origin: String) async throws { record("ackall") }
+    func markFalseAlarm(_ origin: String, id: String, value: Bool?) async throws { record("false:\(id):\(value.map(String.init(describing:)) ?? "-")") }
     var panicError: ArmorApiError?
     var panicErrorOnce = false
     func panicGesture(_ origin: String) async throws {

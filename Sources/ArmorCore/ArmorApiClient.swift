@@ -251,6 +251,10 @@ public final class ArmorApiClient: ArmorApi, @unchecked Sendable {
 
     public func acknowledgeAlarm(_ origin: String, id: String) async throws { _ = try await send(origin, "/api/v1/alarms/\(Self.part(id))/acknowledge", "POST", nil, [200]) }
     public func acknowledgeAllAlarms(_ origin: String) async throws { _ = try await send(origin, "/api/v1/alarms/acknowledge", "POST", nil, [200]) }
+    public func markFalseAlarm(_ origin: String, id: String, value: Bool?) async throws {
+        let mark: Any = value.map { $0 as Any } ?? NSNull()
+        _ = try await send(origin, "/api/v1/alarms/\(Self.part(id))/false-alarm", "POST", ["false_alarm": mark], [200])
+    }
     public func panicGesture(_ origin: String) async throws { _ = try await send(origin, "/api/v1/alarm/panic-gesture", "POST", [:], [200]) }
     /// The still picture of a camera right now, as the bytes the server gives (nothing is saved on the server); longer than `limit` is refused.
     public func cameraStill(_ origin: String, cameraId: String, limit: Int) async throws -> Data {

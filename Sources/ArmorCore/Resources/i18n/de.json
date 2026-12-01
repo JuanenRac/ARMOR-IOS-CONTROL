@@ -1435,5 +1435,22 @@
  "No tienes permiso para hacer esto.": "Dazu haben Sie keine Berechtigung.",
  "Demasiados intentos. Espera unos minutos y vuelve a probar.": "Zu viele Versuche. Warten Sie einige Minuten und versuchen Sie es erneut.",
  "La acción Confirmar de un aviso pide desbloquear el móvil antes.": "Die Aktion Bestätigen eines Hinweises verlangt vorher das Entsperren des Telefons.",
- "Algo ha fallado. Vuelve a intentarlo.": "Etwas ist schiefgelaufen. Versuche es erneut."
+ "Algo ha fallado. Vuelve a intentarlo.": "Etwas ist schiefgelaufen. Versuche es erneut.",
+ "Marcar como falsa alarma": "Als Fehlalarm markieren",
+ "No fue falsa alarma": "Kein Fehlalarm",
+ "¿Quitar la marca de falsa alarma? El resumen del día volverá a contarla como real.": "Fehlalarm-Markierung entfernen? Die Tagesübersicht zählt den Alarm wieder als echt.",
+ "Marcada como falsa alarma": "Als Fehlalarm markiert",
+ "Marca de falsa alarma quitada": "Fehlalarm-Markierung entfernt",
+ "Solar y baterías": "Solar und Batterien",
+ "Los inversores y las baterías que envían sus datos al servidor, con sus avisos, celdas, historial y contabilidad de energía. Lo que el equipo no dice se muestra con una raya, nunca como cero. El mantenimiento de baterías es solo para administradores.": "Die Wechselrichter und Batterien, die ihre Daten an den Server senden, mit Hinweisen, Zellen, Verlauf und Energiebilanz. Was das Gerät nicht meldet, erscheint als Strich, nie als Null. Die Batteriewartung ist nur für Administratoren.",
+ "Eléctrica y red": "Elektrik und Netzwerk",
+ "La pantalla Eléctrica muestra lo que miden los nodos eléctricos y Red el estado de los equipos de tu red que vigila el servidor. Hace falta un usuario que pueda operar.": "Die Ansicht Elektrik zeigt, was die Elektroknoten messen, und Netzwerk den Zustand der Geräte deines Netzes, die der Server überwacht. Dafür ist ein Benutzer mit Bedienrecht nötig.",
+ "Meteorología y radar": "Wetter und Radar",
+ "Meteorología muestra el tiempo del lugar de tu instalación. Radar muestra en un plano lo que ven los nodos radar de la casa.": "Wetter zeigt das Wetter am Ort deiner Anlage. Radar zeigt auf einem Plan, was die Radarknoten des Hauses sehen.",
+ "Dispositivos, grabaciones e informes": "Geräte, Aufnahmen und Berichte",
+ "Dispositivos enciende y apaga lo que el servidor permite, pidiendo confirmación para los circuitos y lo crítico. Grabaciones guarda las fotos y vídeos del servidor. Informes y Servicios muestran lo que el servidor resume y qué partes suyas funcionan.": "Geräte schaltet ein und aus, was der Server erlaubt, und fragt bei Stromkreisen und Kritischem nach. Aufnahmen enthält die Fotos und Videos des Servers. Berichte und Dienste zeigen, was der Server zusammenfasst und welche seiner Teile laufen.",
+ "Nodos": "Knoten",
+ "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "Knoten einrichten und Einen Knoten einrichten bereiten einen neuen Knoten über das Netz oder über Bluetooth vor. Knotenzustand sagt, wie es jedem geht. Die Knotensteuerung ist nur für Administratoren.",
+ "Cuenta y mantenimiento": "Konto und Wartung",
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "Unter Sicherheit siehst und änderst du den Schutz deines Kontos. Das Aktualisieren des Geräts, nur für Administratoren, installiert neue Versionen des Servers. Diagnose teilen erstellt einen Bericht ohne Passwörter."
 }

@@ -14,6 +14,12 @@ struct HelpView: View {
         ("Asistente", "Escribe una orden (o usa el micrófono del teclado): el estado, las alarmas, armar o desarmar. Si activas la orden hablada, también puedes decirla. Armar y desarmar piden una confirmación aparte que solo puedes dar tú."),
         ("Bloqueo con el teléfono", "La app pide Face ID, Touch ID o el código del iPhone antes de armar, desarmar, silenciar y desbloquear, y, si lo activas, para abrirla. Tu administrador puede exigirlo, nunca quitarlo. Un teléfono sin código nunca se queda fuera."),
         ("Seguridad", "La contraseña viaja una sola vez al servidor. Solo se guarda si marcas Recordarme, cifrada en el llavero del iPhone. Fuera de casa se exige una conexión https, y la app recuerda la clave del certificado de tu instalación para avisarte si cambia."),
+        ("Solar y baterías", "Los inversores y las baterías que envían sus datos al servidor, con sus avisos, celdas, historial y contabilidad de energía. Lo que el equipo no dice se muestra con una raya, nunca como cero. El mantenimiento de baterías es solo para administradores."),
+        ("Eléctrica y red", "La pantalla Eléctrica muestra lo que miden los nodos eléctricos y Red el estado de los equipos de tu red que vigila el servidor. Hace falta un usuario que pueda operar."),
+        ("Meteorología y radar", "Meteorología muestra el tiempo del lugar de tu instalación. Radar muestra en un plano lo que ven los nodos radar de la casa."),
+        ("Dispositivos, grabaciones e informes", "Dispositivos enciende y apaga lo que el servidor permite, pidiendo confirmación para los circuitos y lo crítico. Grabaciones guarda las fotos y vídeos del servidor. Informes y Servicios muestran lo que el servidor resume y qué partes suyas funcionan."),
+        ("Nodos", "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores."),
+        ("Cuenta y mantenimiento", "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas."),
         ("Lo que la app no hace", "La app no guarda contraseñas de cámaras ni vigila en segundo plano: iOS no deja a una app consultar el servidor cuando está cerrada. Solo graba audio si activas la orden hablada y pulsas su botón. Los avisos con la app cerrada llegan solo si tu servidor tiene los avisos push activados."),
     ]
 

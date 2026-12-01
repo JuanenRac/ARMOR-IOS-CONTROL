@@ -33,6 +33,12 @@ targets:
       # the Apple Watch app travels inside the iPhone app (Embed Watch Content); it stays off until the person turns the option on in the phone
       - target: ArmorWatch
         embed: true
+    # push and time-sensitive notices; critical alerts need a permission Apple grants on request and are not asked for
+    entitlements:
+      path: Generated/ARMOR.entitlements
+      properties:
+        aps-environment: development
+        com.apple.developer.usernotifications.time-sensitive: true
     info:
       path: Generated/Info.plist
       properties:

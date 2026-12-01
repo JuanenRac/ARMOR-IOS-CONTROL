@@ -7,6 +7,8 @@ struct AlarmDetailView: View {
     @EnvironmentObject var model: AppModel
     @Environment(\.dismiss) private var dismiss
     let alarm: Alarm
+    /// Taking the false-alarm mark back asks first.
+    @State private var askUnmark = false
 
     var body: some View {
         NavigationStack {
@@ -20,6 +22,13 @@ struct AlarmDetailView: View {
                     if alarm.falseAlarm == true { line(model.tr("Falsa alarma"), model.tr("sí")) }
                     // what the alarm means and what to check, from the table every client shares; nothing when the code has none
                     if let help = AlarmFacts.help(alarm.code, model.translator.language) { Text(help).font(.footnote).accessibilityLabel(help) }
+                }
+                if model.state.facts.can(CapabilityAction.operate) {
+                    Section {
+                        Button(alarm.falseAlarm == true ? model.tr("No fue falsa alarma") : model.tr("Marcar como falsa alarma")) {
+                            if alarm.falseAlarm == true { askUnmark = true } else { mark(true) }
+                        }
+                    }.listRowBackground(Theme.surface)
                 }
                 if model.state.facts.canChange, let screen = handlingScreen {
                     Section { screen }.listRowBackground(Theme.surface)
@@ -40,6 +49,10 @@ struct AlarmDetailView: View {
             .toolbar {
                 ToolbarItem(placement: .cancellationAction) { Button(model.tr("Cerrar")) { dismiss() } }
             }
+            .confirmationDialog(model.tr("¿Quitar la marca de falsa alarma? El resumen del día volverá a contarla como real."), isPresented: $askUnmark, titleVisibility: .visible) {
+                Button(model.tr("No fue falsa alarma")) { mark(nil) }
+                Button(model.tr("Cancelar"), role: .cancel) {}
+            }
         }
     }
 
@@ -51,6 +64,16 @@ struct AlarmDetailView: View {
         case .electrical: return AnyView(NavigationLink(model.tr("Eléctrica")) { ElectricalView() })
         case .network: return AnyView(NavigationLink(model.tr("Red")) { NetworkView() })
         default: return nil
+        }
+    }
+
+    private func mark(_ value: Bool?) {
+        let done = value == nil ? model.tr("Marca de falsa alarma quitada") : model.tr("Marcada como falsa alarma")
+        Task {
+            if await model.order(done, { _ in try await model.controller.markFalseAlarm(alarm.id, value: value) }) {
+                await model.refresh()
+                dismiss()
+            }
         }
     }
 
