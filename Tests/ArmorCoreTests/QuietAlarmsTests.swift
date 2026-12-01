@@ -7,8 +7,8 @@ import XCTest
 final class QuietAlarmsTests: XCTestCase {
     private let t = plain()
 
-    private func alarm(_ id: String, _ quiet: String? = nil, by: String? = nil) -> Alarm {
-        Alarm(id: id, sourceType: "solar", sourceId: "solar-1/bank-1", severity: "high", code: "solar_battery_alarm", raisedAt: "2030-01-01T10:00:00Z", acknowledgedBy: by, cleared: false, detail: [], falseAlarm: nil, quiet: quiet)
+    private func alarm(_ id: String, _ quiet: String? = nil, by: String? = nil, code: String = "solar_battery_alarm") -> Alarm {
+        Alarm(id: id, sourceType: "solar", sourceId: "solar-1/bank-1", severity: "high", code: code, raisedAt: "2030-01-01T10:00:00Z", acknowledgedBy: by, cleared: false, detail: [], falseAlarm: nil, quiet: quiet)
     }
 
     private func json(_ quiet: Any?) -> JSON {
@@ -39,5 +39,21 @@ final class QuietAlarmsTests: XCTestCase {
     func testEachKindOfQuietHasItsOwnWords() {
         XCTAssertNotEqual(BatteryMark.text("new", t), BatteryMark.text("known", t))
         XCTAssertNotEqual(BatteryMark.text("known", t), BatteryMark.text("silenced", t))
+    }
+
+    func testAFaultOfTheElectronicsOfABatteryIsNeverDiscreet() {
+        let fault = "solar_battery_fault"
+        let list = [alarm("a", "new", code: fault), alarm("b", "known", code: fault), alarm("c", "silenced", code: fault), alarm("d", "known")]
+        XCTAssertEqual(AlarmBannerPolicy.waiting(list).map { $0.id }, ["a", "b", "c"])
+        XCTAssertEqual(AlarmBannerPolicy.from(list, closedKey: nil, t)?.count, 3)
+        XCTAssertNil(BatteryMark.of([alarm("a", "new", code: fault)]))
+        XCTAssertEqual(BatteryMark.of(list), "known")
+    }
+
+    func testAFaultOfTheElectronicsWithoutTheMarkCountsAsBefore() {
+        XCTAssertEqual(AlarmBannerPolicy.from([alarm("a", code: "solar_battery_fault")], closedKey: nil, t)?.count, 1)
+        XCTAssertFalse(AlarmPolicy.isDiscreet(quiet: "known", code: "solar_battery_fault"))
+        XCTAssertTrue(AlarmPolicy.isDiscreet(quiet: "known", code: "solar_battery_alarm"))
+        XCTAssertFalse(AlarmPolicy.isDiscreet(quiet: nil, code: "solar_battery_alarm"))
     }
 }

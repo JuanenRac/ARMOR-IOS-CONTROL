@@ -13,6 +13,7 @@ All notable changes to this project are documented here.
 - **The help covers the other screens:** solar and batteries, electrical and network, weather and radar, devices, recordings and reports, nodes, and account and maintenance. In the eight languages.
 
 - **Known limit:** a confirmation sent from the watch does not consult the option of confirming only with the phone unlocked.
+- **A fault of the electronics of a battery counts in the alarm banner and in the counter of alarms:** it is no longer kept to the discreet battery mark, whatever the server says (a battery notice for anything else stays discreet). No new phrase, so the eight languages are unchanged.
 
 - **Confirming an alarm from its notice asks for the iPhone to be unlocked:** on by default, with a switch in the notice settings, as in the Android app. The help now says that audio is recorded only for a spoken command that is turned on; a refused action no longer says that only an administrator can arm the panels; messages that came out in English or in the language of the system are in the language of the app; the build number of the iPhone and watch targets is the declared one. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 
