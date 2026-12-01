@@ -549,6 +549,7 @@
  "Velocidad de la consola": "Console speed",
  "Estado de salud de las celdas": "State of health of the cells",
  "Celda anormal": "Abnormal cell",
+ "equilibrando": "balancing",
  "El recuento de cada celda tal como lo informa la consola de la batería; Abnormal es la palabra de la propia consola para la celda débil. Solo lectura.": "The count of each cell as the battery's console reports it; Abnormal is the console's own word for the weak cell. Read-only.",
  "Contadores de protección": "Protection counters",
  "Nombres de la consola de la batería; su significado no es oficial.": "Names from the battery's console; their meaning is not official.",

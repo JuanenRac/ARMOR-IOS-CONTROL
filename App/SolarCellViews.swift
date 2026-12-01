@@ -94,12 +94,14 @@ private struct CellTile: View {
         let name: String = model.trf("Celda %s", cell.number)
         let volts: String = SolarText.cell(cell.volts) + " V"
         let extra: String = mark.isEmpty ? "" : ", \(mark)"
-        return "\(name): \(volts), \(spokenLevel)\(extra)"
+        let balancing: String = cell.balancing ? ", " + model.tr("equilibrando") : ""
+        return "\(name): \(volts), \(spokenLevel)\(extra)\(balancing)"
     }
 
     private var header: some View {
         HStack(spacing: 3) {
             Text(String(cell.number)).font(.caption2).foregroundColor(Theme.muted)
+            if cell.balancing { Text("\u{2696}").font(.caption2).foregroundColor(Theme.accent) }
             if !calm { Image(systemName: levelIcon(cell.level)).font(.caption2).foregroundColor(color) }
             Spacer(minLength: 0)
             Text(mark).font(.caption2).foregroundColor(cell.highest ? Theme.accent : Theme.amber)
@@ -117,7 +119,7 @@ private struct CellTile: View {
 
     private var border: some View {
         RoundedRectangle(cornerRadius: 10)
-            .stroke(color.opacity(calm ? 0.35 : 1), lineWidth: calm ? 1 : 2)
+            .stroke(cell.balancing ? Theme.accent : color.opacity(calm ? 0.35 : 1), style: StrokeStyle(lineWidth: cell.balancing ? 1.5 : (calm ? 1 : 2), dash: cell.balancing ? [6, 4] : []))
             .modifier(FaultBlink(active: cell.level == .fault && !stale, periodMs: settings.blinkPeriodMs))
     }
 
