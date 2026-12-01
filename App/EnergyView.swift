@@ -24,6 +24,7 @@ private struct EnergyKey: Hashable {
 private struct EnergyBody: View {
     @EnvironmentObject var model: AppModel
     @State private var subjects: [EnergySubject]?
+    @State private var topology: EnergyTopologyView?
     @State private var unavailable = false
     @State private var selected = ""
     @State private var rangeId = "24h"
@@ -32,15 +33,13 @@ private struct EnergyBody: View {
     @State private var answer: EnergyAnswer?
     @State private var failed = false
 
-    private var choices: [(value: String, kind: String, subject: String)] { EnergyMath.choices(subjects ?? []) }
+    private var choices: [(value: String, kind: String, subject: String)] { EnergyMath.choices(subjects ?? [], topology: topology) }
     private var range: EnergyMath.EnergyRange { EnergyMath.ranges.first { $0.id == rangeId } ?? EnergyMath.ranges[2] }
     private var step: String { EnergyMath.stepsFor(range).contains(stepId) ? stepId : range.step }
     private var current: (value: String, kind: String, subject: String)? { choices.first { $0.value == selected } ?? choices.first }
 
     private func label(_ item: (value: String, kind: String, subject: String)) -> String {
-        if item.subject == "total" { return EnergyMath.totalLabel(item.kind, model.translator) }
-        let found = subjects?.first { $0.kind == item.kind && $0.id == item.subject }
-        return (found?.name.isEmpty == false ? found?.name : nil) ?? item.subject
+        EnergyMath.choiceLabel(kind: item.kind, subject: item.subject, subjects: subjects ?? [], topology: topology, model.translator)
     }
 
     var body: some View {
@@ -74,7 +73,10 @@ private struct EnergyBody: View {
         }
         .task {
             guard let origin = model.activeOrigin else { return }
-            if let read = try? await model.controller.api.energySubjects(origin) { subjects = read } else { unavailable = true }
+            guard let read = try? await model.controller.api.energySubjects(origin) else { unavailable = true; return }
+            // an older server has no installation to declare: the sources are still offered
+            topology = try? await model.controller.api.energyTopology(origin)
+            subjects = read
         }
         .task(id: EnergyKey(value: current?.value ?? "", range: rangeId, step: step, compare: compare)) {
             guard let origin = model.activeOrigin, let item = current else { return }
