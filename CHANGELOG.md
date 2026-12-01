@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **An energy accounting section in the Solar screen:** what a battery, a stack, an inverter or a grid meter took and gave, period by period (last hour to last year, by hour, 6 hours, day, week or month), as bars of what was given above the line and what was taken below it, against the period before, with how much of it readings covered, a warning when it is partial and where each figure comes from (added up from readings, the equipment's own counter or estimated). A figure nobody reported is a dash, never zero. Read only, asked of the server only while the section is open; an older server says so. In the eight languages. Built and tested by the CI only; not run on an iPhone.
+
 - **The solar screen says how long a battery has left, what the dongle reader does and how the cells were at the last full charges:** the time until full or empty at the current of now (marked as an estimate, not said while it rests or when the battery does not give its charge), the state of the reader of an inverter's Wi-Fi dongle (listening, connected, or why it does not listen) and the mean gap between cells at each battery's last full charges. Read only; an older server shows nothing of the last two. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 - **The cells a battery is balancing are marked:** each cell the battery says its BMS is balancing (`cells_balancing`) has a dashed outline and a mark by its number, and the spoken description says it; nothing is marked when the battery does not say which. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 

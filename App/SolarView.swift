@@ -86,6 +86,7 @@ struct SolarView: View {
                     }.listRowBackground(Theme.surface)
                 }
                 if !data.devices.isEmpty { totalsSection(data.totals) }
+                EnergySection()
                 bankSection(data.devices)
                 let batteries = data.devices.filter { $0.battery != nil && !$0.example }
                 if !batteries.isEmpty { Section { BankCharts(batteries: batteries) }.listRowBackground(Theme.surface) }
