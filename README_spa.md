@@ -22,14 +22,14 @@
   <img src="https://img.shields.io/badge/Language-Swift-f05138.svg" alt="Lenguaje">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Idiomas">
-  <img src="https://img.shields.io/badge/Tests-571%20passing-2ea44f.svg" alt="Pruebas">
+  <img src="https://img.shields.io/badge/Tests-582%20passing-2ea44f.svg" alt="Pruebas">
   <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Versión">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Madurez">
 </p>
 
 ---
 
-**Comprobación de honestidad - qué funciona hoy:** las reglas de la app (enlace con el servidor, lectura de las respuestas, elección de dirección, bloqueo del teléfono, caja de la sesión, confianza en el certificado, política de alarmas, casos de uso, corte del MJPEG) son el paquete Swift `ArmorCore`, cubierto por 571 pruebas unitarias que se ejecutan con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las ocho tablas de idiomas y el contrato sin Mac. Lo que **no** está demostrado todavía: las pantallas SwiftUI y las partes que necesitan un iPhone (Face ID, llavero, reglas de certificado, cámara en vivo, push con Firebase) no se han compilado en Xcode ni ejecutado en un dispositivo. La app también funciona de punta a punta contra un servidor simulado y un reloj simulado, con cortes y fallos incluidos (evidencia: simulador).
+**Comprobación de honestidad - qué funciona hoy:** las reglas de la app (enlace con el servidor, lectura de las respuestas, elección de dirección, bloqueo del teléfono, caja de la sesión, confianza en el certificado, política de alarmas, casos de uso, corte del MJPEG) son el paquete Swift `ArmorCore`, cubierto por 582 pruebas unitarias que se ejecutan con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las ocho tablas de idiomas y el contrato sin Mac. Lo que **no** está demostrado todavía: las pantallas SwiftUI y las partes que necesitan un iPhone (Face ID, llavero, reglas de certificado, cámara en vivo, push con Firebase) no se han compilado en Xcode ni ejecutado en un dispositivo. La app también funciona de punta a punta contra un servidor simulado y un reloj simulado, con cortes y fallos incluidos (evidencia: simulador).
 
 ---
 
@@ -41,7 +41,7 @@
 | Madurez | Andamiaje |
 | Función | Cliente de operador para iPhone de ARMOR-SERVER (familia: Clients, padre: ARMOR-SERVER) |
 | Tecnología | Swift 5.9+ / SwiftUI, iOS 16+ |
-| Pruebas | 571 (`swift test`) |
+| Pruebas | 582 (`swift test`) |
 | Idiomas | 8 (1425 frases por idioma, comprobadas por `ios_lint.py`) |
 | Funciona en | Un iPhone con iOS 16+; las pruebas corren en macOS o Linux |
 | En hardware real | Aún no se ha ejecutado en un iPhone ni en un Apple Watch; las reglas se prueban en Linux y la app funciona contra un servidor y un reloj simulados |
@@ -59,7 +59,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Software | 🟡 | Las reglas de la app son un paquete Swift (`ArmorCore`) y la app SwiftUI se compila para el simulador en la CI de macOS; no ha funcionado en un iPhone. |
-| Pruebas | 🟡 | Pasan 571 pruebas unitarias con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las tablas de los ocho idiomas y el contrato sin un Mac; ninguna prueba se ejecuta en un dispositivo. |
+| Pruebas | 🟡 | Pasan 582 pruebas unitarias con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las tablas de los ocho idiomas y el contrato sin un Mac; ninguna prueba se ejecuta en un dispositivo. |
 | Interfaz | 🟠 | Las pantallas SwiftUI se compilan para el simulador en la CI de macOS pero no se han ejecutado en un iPhone. |
 | Hardware | 🟠 | No ha funcionado en un iPhone ni en un Apple Watch; la app funciona de punta a punta contra un servidor simulado y un reloj simulado, con cortes y fallos incluidos (evidencia: simulador), y la prueba en un iPhone y un reloj reales sigue pendiente. |
 | Seguridad | 🟠 | El bloqueo del teléfono, la caja de la sesión y la confianza en el certificado son reglas probadas en Linux; Face ID, el llavero y las reglas del certificado no se han ejecutado en un dispositivo. |
@@ -75,7 +75,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 * **El detalle de una alarma:** igual que la app de Android: el botón Detalles de una alarma abre una hoja con su gravedad, origen, hora y estado y todos los hechos que trae con su etiqueta en el idioma de la app (la tabla es la del contrato, leída en la biblioteca del núcleo); un hecho que la tabla no conoce se muestra tal como llega.
 * **Cámaras** a través del servidor (la app nunca tiene la contraseña de la cámara): una cuadrícula donde solo corren las imágenes visibles, una vista completa con cruceta para mover la cámara y foto, y un flujo que se pide de nuevo con esperas crecientes si se corta.
 * **Avisos a tu medida:** silenciar todo o mostrarlo sin sonido; apagar gravedades y tipos (una alarma crítica nunca se oculta, salvo con el interruptor que silencia todo); un archivo de sonido propio para cada gravedad y cada tipo, con botón de reproducir; y la voz que dice las alarmas (mujer, hombre, edad, estilo, velocidad, avisos de gravedad baja), con botón de prueba. Una cámara con dos objetivos en una imagen se muestra como dos ventanas. Los avisos también se muestran con la app abierta (un banner y el sonido del aviso); lo que elegiste sobre ocultar o silenciar un aviso sigue mandando.
-* **El asistente:** órdenes escritas (el micrófono del teclado dicta), con una confirmación ligada a ti para armar y desarmar, detrás del bloqueo.
+* **El asistente:** órdenes escritas (el micrófono del teclado dicta) y, solo si lo activas en los ajustes (apagada por defecto), una orden hablada con su propio botón, con una confirmación ligada a ti para armar y desarmar, detrás del bloqueo.
 * **Confianza en el certificado:** la clave del certificado de la instalación se recuerda la primera vez o se empareja con el QR de Studio; si cambia, la conexión se rechaza y se te avisa.
 * **Ocho idiomas** (inglés, español, alemán, francés, italiano, japonés, chino y portugués de Portugal), a elegir en *Más > Idioma* o siguiendo al teléfono, con ayuda para cada pantalla.
 * **Configurar un nodo por Bluetooth y su código de emparejamiento:** Más > Configurar un nodo busca los nodos que se anuncian, entra con un usuario del nodo o crea su administrador con el código de configuración, y ajusta su nombre, Wi-Fi, dirección, broker y modo de Bluetooth; después vuelve a buscar el nodo y dice si se unió a la red o por qué no. Muestra el código QR de un nodo (su nombre y la dirección del servidor, sin secretos) y lee uno con la cámara. Sigue a la app de Android; las reglas están probadas, la radio y la cámara no se han probado en un iPhone.
@@ -120,7 +120,7 @@ ARMOR-IOS-CONTROL es la ventana del iPhone al mismo [ARMOR-SERVER](https://githu
 | La contraseña enviada en claro | HTTP plano solo para una dirección de red privada o loopback (`NSAllowsLocalNetworking`); lo demás exige https y la app se niega a enviar la contraseña de otro modo |
 | Una contraseña de cámara en el teléfono | Las cámaras pasan por el servidor: la app no tiene contraseña de cámara ni dirección RTSP |
 | Un visor cambia algo | El rol *visor* solo mira: todos los botones que cambian algo están apagados; el servidor lo vuelve a comprobar |
-| El asistente arma o desarma por error | Solo órdenes escritas (el micrófono del teclado dicta); armar y desarmar exigen una confirmación atada a ti, tras el bloqueo del teléfono |
+| El asistente arma o desarma por error | Órdenes escritas (el micrófono del teclado dicta) u orden hablada solo si la activas (apagada por defecto); armar y desarmar exigen una confirmación atada a ti, tras el bloqueo del teléfono |
 
 Los textos de permisos (Face ID, red local) existen en los ocho idiomas. Nada de esto ha corrido en un iPhone: Face ID, el Keychain y las reglas de certificado no se han probado en un dispositivo. Lee [docs/CLIENT_BOUNDARY.md](docs/CLIENT_BOUNDARY.md) y [SECURITY.md](SECURITY.md).
 
@@ -140,7 +140,7 @@ Es un cliente: llama a 81 rutas de ARMOR-SERVER (`tools/ios_lint.py` las cuenta 
 |---|---|---|
 | iOS | 16.0+ | Versión mínima, definida en `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar la app / para ejecutar las pruebas |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.0.1, 1 | La versión de la app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.1.0, 7 | La versión de la app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | El fichero propio de la instalación, nunca guardado en el repositorio |
 | `pins_strict_chain` | on | Exigir además que la cadena del servidor lleve al mismo certificado guardado al emparejar (firmado eslabón a eslabón); un emparejamiento anterior a guardarlo sigue valiendo, con un aviso. Un interruptor del panel de emparejamiento de certificados lo apaga |
 | `scheme_memory` | activado | A un equipo que ya respondió por https no se le envía nada por http sin cifrar; se olvida al cambiar la dirección en los ajustes u olvidar los certificados guardados |
@@ -152,7 +152,7 @@ En la app: las dos direcciones, *Recordarme*, el bloqueo del teléfono y el idio
 **Requisitos:** un Mac con Xcode 15+ e iOS 16+ para compilar la app; Swift 5.9+ (macOS o Linux) para las pruebas; Python 3.11 para las comprobaciones.
 
 ```sh
-swift test                  # 571 tests of ArmorCore (macOS or Linux)
+swift test                  # 582 tests of ArmorCore (macOS or Linux)
 python tools/ios_lint.py    # structure, eight languages, contract (any system)
 xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on a Mac)
 ```
@@ -185,7 +185,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La política de alarmas y los códigos de alarma |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, baterías, red eléctrica y las llamadas del cliente |
 
-Las 571 pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 120 ficheros Swift, 1425 frases en 8 idiomas, 81 rutas del servidor. Ninguna prueba corre en un dispositivo.
+Las 582 pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 120 ficheros Swift, 1425 frases en 8 idiomas, 81 rutas del servidor. Ninguna prueba corre en un dispositivo.
 
 ## 🏗️ Compilación y publicación
 
@@ -212,7 +212,7 @@ El proyecto de Xcode se genera desde `project.yml` con XcodeGen: elige un equipo
 ARMOR-IOS-CONTROL/
 ├── Sources/ArmorCore/                   las reglas de la app: un paquete Swift
 ├── App/                                 las pantallas SwiftUI y las partes que necesitan un iPhone
-├── Tests/                               571 pruebas y datos de un servidor real
+├── Tests/                               582 pruebas y datos de un servidor real
 ├── docs/                                las guías de este repositorio
 ├── tools/                               las comprobaciones de CI compartidas y las herramientas del proyecto
 ├── .github/                             flujo de CI y plantillas de issues y pull requests
