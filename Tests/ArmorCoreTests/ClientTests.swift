@@ -60,6 +60,13 @@ final class ClientTests: XCTestCase {
         let done = try await api.signIn(origin, username: "ana", password: "pw")
         XCTAssertEqual(done, .done)
     }
+    func testAFalseAlarmIsMarkedAndTheMarkTakenBack() async throws {
+        StubProtocol.routes["POST /api/v1/alarms/a1/false-alarm"] = (200, "{}")
+        try await api.markFalseAlarm(origin, id: "a1", value: true)
+        try await api.markFalseAlarm(origin, id: "a1", value: nil)
+        XCTAssertTrue(StubProtocol.bodies[0].contains("\"false_alarm\":true"))
+        XCTAssertTrue(StubProtocol.bodies[1].contains("\"false_alarm\":null"))
+    }
     func testDisarmCarriesThePinAndArmingNever() async throws {
         StubProtocol.routes["POST /api/v1/mode"] = (200, "{}")
         try await api.setMode(origin, mode: "disarmed", pin: "1234")

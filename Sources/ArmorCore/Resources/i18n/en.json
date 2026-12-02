@@ -1435,5 +1435,22 @@
  "No tienes permiso para hacer esto.": "You are not allowed to do this.",
  "Demasiados intentos. Espera unos minutos y vuelve a probar.": "Too many attempts. Wait a few minutes and try again.",
  "La acción Confirmar de un aviso pide desbloquear el móvil antes.": "The Confirm action of a notice asks you to unlock the phone first.",
- "Algo ha fallado. Vuelve a intentarlo.": "Something went wrong. Try again."
+ "Algo ha fallado. Vuelve a intentarlo.": "Something went wrong. Try again.",
+ "Marcar como falsa alarma": "Mark as a false alarm",
+ "No fue falsa alarma": "Not a false alarm",
+ "¿Quitar la marca de falsa alarma? El resumen del día volverá a contarla como real.": "Take back the false-alarm mark? The summary of the day will count it as real again.",
+ "Marcada como falsa alarma": "Marked as a false alarm",
+ "Marca de falsa alarma quitada": "False-alarm mark taken back",
+ "Solar y baterías": "Solar and batteries",
+ "Los inversores y las baterías que envían sus datos al servidor, con sus avisos, celdas, historial y contabilidad de energía. Lo que el equipo no dice se muestra con una raya, nunca como cero. El mantenimiento de baterías es solo para administradores.": "The inverters and batteries that send their data to the server, with their notices, cells, history and energy accounting. What the equipment does not say is shown as a dash, never as zero. Battery maintenance is for administrators only.",
+ "Eléctrica y red": "Electrical and network",
+ "La pantalla Eléctrica muestra lo que miden los nodos eléctricos y Red el estado de los equipos de tu red que vigila el servidor. Hace falta un usuario que pueda operar.": "The Electrical screen shows what the electrical nodes measure and Network the state of the equipment of your network the server watches. It needs a user who may operate.",
+ "Meteorología y radar": "Weather and radar",
+ "Meteorología muestra el tiempo del lugar de tu instalación. Radar muestra en un plano lo que ven los nodos radar de la casa.": "Weather shows the weather where your installation is. Radar shows on a plan what the radar nodes of the house see.",
+ "Dispositivos, grabaciones e informes": "Devices, recordings and reports",
+ "Dispositivos enciende y apaga lo que el servidor permite, pidiendo confirmación para los circuitos y lo crítico. Grabaciones guarda las fotos y vídeos del servidor. Informes y Servicios muestran lo que el servidor resume y qué partes suyas funcionan.": "Devices switches on and off what the server allows, asking to confirm for circuits and critical ones. Recordings keeps the photos and videos of the server. Reports and Services show what the server sums up and which of its parts are working.",
+ "Nodos": "Nodes",
+ "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "Set up nodes and Set up a node prepare a new node, over the network or over Bluetooth. Node health says how each one is doing. Node control is for administrators only.",
+ "Cuenta y mantenimiento": "Account and maintenance",
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "In Security you see and change the protection of your account. Updating the machine, for administrators only, installs new versions of the server. Share diagnostics prepares a report without passwords."
 }

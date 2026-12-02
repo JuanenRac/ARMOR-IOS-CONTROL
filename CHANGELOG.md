@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **An alarm can be marked as a false alarm** from its detail, and the mark taken back (it asks first), as in Studio; operators and administrators. In the eight languages. Not tried on an iPhone.
+
+- **A locked app is covered in the app switcher:** while opening it asks for Face ID, Touch ID or the passcode, its content is hidden when it leaves the front. Not tried on an iPhone.
+
+- **The project declares its entitlements** for push and time-sensitive notices. Critical alerts, which Apple grants only on request, are not asked for, so a critical notice sounds as a time-sensitive one. Not tried on an iPhone.
+
+- **The help covers the other screens:** solar and batteries, electrical and network, weather and radar, devices, recordings and reports, nodes, and account and maintenance. In the eight languages.
+
+- **Known limit:** a confirmation sent from the watch does not consult the option of confirming only with the phone unlocked.
+
 - **Confirming an alarm from its notice asks for the iPhone to be unlocked:** on by default, with a switch in the notice settings, as in the Android app. The help now says that audio is recorded only for a spoken command that is turned on; a refused action no longer says that only an administrator can arm the panels; messages that came out in English or in the language of the system are in the language of the app; the build number of the iPhone and watch targets is the declared one. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 
 - **Today's widest cell gap says where it came from:** under a battery, the time, module and cell of both ends of the widest gap of the day, and the readings the server left out of it (the last five) with the reason, as in Studio. Read only: the day is started again in Studio. In the eight languages. Built and tested by the CI only; not run on an iPhone.

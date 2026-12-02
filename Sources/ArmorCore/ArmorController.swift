@@ -272,6 +272,8 @@ public final class ArmorController: @unchecked Sendable {
     public func acknowledge(_ id: String) async throws { try await guarded(reason: translator.tr("Confirmar"), needs: CapabilityAction.acknowledge, asker: nil) { [api] origin in try await api.acknowledgeAlarm(origin, id: id) } }
     public func acknowledgeAll() async throws { try await guarded(reason: translator.tr("Confirmar todas"), needs: CapabilityAction.acknowledge, asker: nil) { [api] origin in try await api.acknowledgeAllAlarms(origin) } }
 
+    public func markFalseAlarm(_ id: String, value: Bool?) async throws { try await guarded(reason: translator.tr("Marcar como falsa alarma"), needs: CapabilityAction.operate, asker: nil) { [api] origin in try await api.markFalseAlarm(origin, id: id, value: value) } }
+
     public func command(device: SiteDevice, command: String, confirmed: Bool, asker: ElevationAsker? = nil) async throws {
         try await guarded(reason: translator.tr("Dispositivos"), asker: asker) { [api] origin in try await api.commandDevice(origin, id: device.id, command: command, confirm: confirmed) }
     }

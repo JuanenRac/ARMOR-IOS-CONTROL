@@ -1435,5 +1435,22 @@
  "No tienes permiso para hacer esto.": "Não tem permissão para fazer isto.",
  "Demasiados intentos. Espera unos minutos y vuelve a probar.": "Demasiadas tentativas. Espere uns minutos e tente de novo.",
  "La acción Confirmar de un aviso pide desbloquear el móvil antes.": "A ação Confirmar de um aviso pede primeiro para desbloquear o telemóvel.",
- "Algo ha fallado. Vuelve a intentarlo.": "Algo falhou. Tente novamente."
+ "Algo ha fallado. Vuelve a intentarlo.": "Algo falhou. Tente novamente.",
+ "Marcar como falsa alarma": "Marcar como falso alarme",
+ "No fue falsa alarma": "Não foi falso alarme",
+ "¿Quitar la marca de falsa alarma? El resumen del día volverá a contarla como real.": "Retirar a marca de falso alarme? O resumo do dia volta a contá-lo como real.",
+ "Marcada como falsa alarma": "Marcado como falso alarme",
+ "Marca de falsa alarma quitada": "Marca de falso alarme retirada",
+ "Solar y baterías": "Solar e baterias",
+ "Los inversores y las baterías que envían sus datos al servidor, con sus avisos, celdas, historial y contabilidad de energía. Lo que el equipo no dice se muestra con una raya, nunca como cero. El mantenimiento de baterías es solo para administradores.": "Os inversores e as baterias que enviam os dados ao servidor, com os avisos, as células, o histórico e a contabilidade de energia. O que o equipamento não diz aparece como um traço, nunca como zero. A manutenção das baterias é só para administradores.",
+ "Eléctrica y red": "Elétrica e rede",
+ "La pantalla Eléctrica muestra lo que miden los nodos eléctricos y Red el estado de los equipos de tu red que vigila el servidor. Hace falta un usuario que pueda operar.": "O ecrã Elétrica mostra o que medem os nós elétricos e Rede o estado dos equipamentos da tua rede que o servidor vigia. É preciso um utilizador que possa operar.",
+ "Meteorología y radar": "Meteorologia e radar",
+ "Meteorología muestra el tiempo del lugar de tu instalación. Radar muestra en un plano lo que ven los nodos radar de la casa.": "Meteorologia mostra o tempo no local da tua instalação. Radar mostra numa planta o que os nós radar da casa veem.",
+ "Dispositivos, grabaciones e informes": "Dispositivos, gravações e relatórios",
+ "Dispositivos enciende y apaga lo que el servidor permite, pidiendo confirmación para los circuitos y lo crítico. Grabaciones guarda las fotos y vídeos del servidor. Informes y Servicios muestran lo que el servidor resume y qué partes suyas funcionan.": "Dispositivos liga e desliga o que o servidor permite, pedindo confirmação nos circuitos e no que é crítico. Gravações guarda as fotografias e os vídeos do servidor. Relatórios e Serviços mostram o que o servidor resume e que partes dele funcionam.",
+ "Nodos": "Nós",
+ "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "Configurar nós e Configurar um nó preparam um nó novo, pela rede ou por Bluetooth. A saúde dos nós diz como está cada um. O controlo dos nós é só para administradores.",
+ "Cuenta y mantenimiento": "Conta e manutenção",
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "Em Segurança vês e alteras a proteção da tua conta. Atualizar o equipamento, só para administradores, instala as versões novas do servidor. Partilhar diagnóstico prepara um relatório sem palavras-passe."
 }
