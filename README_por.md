@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Tests-582%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| Versão | `0.1.0` |
+| Versão | `0.1.1` |
 | Maturidade | Estrutura inicial |
 | Função | Cliente de operador para iPhone do ARMOR-SERVER (família: Clients, pai: ARMOR-SERVER) |
 | Tecnologia | Swift 5.9+ / SwiftUI, iOS 16+ |
@@ -140,7 +140,7 @@ Os textos de permissões (Face ID, rede local) existem nas oito línguas. Nada d
 |---|---|---|
 | iOS | 16.0+ | Versão mínima, definida em `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | Para compilar a app / para executar os testes |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.1.0, 7 | A versão da app, de `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.1.1, 7 | A versão da app, de `project.yml` |
 | `GoogleService-Info.plist` | para push | O ficheiro próprio da instalação, nunca guardado no repositório |
 | `pins_strict_chain` | on | Exigir também que a cadeia do servidor leve ao mesmo certificado guardado no emparelhamento (assinado elo a elo); um emparelhamento anterior continua válido, com um aviso. Um interruptor do painel de emparelhamento de certificados desliga-o |
 | `scheme_memory` | ligado | Nada é enviado por http sem cifra a um anfitrião que já respondeu por https; esquecido quando o endereço muda nas definições ou os certificados guardados são esquecidos |

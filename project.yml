@@ -43,7 +43,7 @@ targets:
       path: Generated/Info.plist
       properties:
         CFBundleDisplayName: A.R.M.O.R.
-        CFBundleShortVersionString: "0.1.0"
+        CFBundleShortVersionString: "0.1.1"
         CFBundleVersion: "7"
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [en, es, de, fr, it, ja, zh-Hans, pt-PT]
@@ -63,7 +63,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios
-        MARKETING_VERSION: "0.1.0"
+        MARKETING_VERSION: "0.1.1"
         CURRENT_PROJECT_VERSION: "7"
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
