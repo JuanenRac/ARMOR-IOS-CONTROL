@@ -1,0 +1,134 @@
+# =============================================================================
+# A.R.M.O.R. - the iPhone app without a signature: a build for the simulator and an unsigned IPA
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# GPL-3.0-or-later - see LICENSE
+# =============================================================================
+# Run by hand only (Run workflow). Nothing here is signed, published or released and no secret is used.
+#   simulator: the app built for the iPhone simulator (a .app folder, zipped).
+#   ipa:       the app built for a real iPhone with the signature switched off and packed as Payload/<app>.app -> .ipa.
+#              A person without an Apple Developer account can sign that file with AltStore or Sideloadly using their
+#              own Apple ID (the signature lasts 7 days and is renewed from the same tool).
+# Each job writes the SHA-256 of its file in the summary of the run and keeps the file as an artifact for 14 days.
+name: iOS unsigned build
+
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: unsigned-build-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  simulator:
+    name: Simulator build (.app, unsigned)
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the Apple Watch app (it is built inside this one)
+        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH
+      - name: Make the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Read the version
+        id: version
+        run: |
+          version="$(sed -n 's/^ *CFBundleShortVersionString: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' project.yml | head -n 1)"
+          test -n "${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+      - name: Build for the iPhone simulator without signing
+        run: |
+          xcodebuild -project ARMOR-IOS-CONTROL.xcodeproj -scheme ARMOR -configuration Release \
+            -destination 'generic/platform=iOS Simulator' -derivedDataPath "$RUNNER_TEMP/dd-simulator" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Pack the app and say its checksum
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          products="$RUNNER_TEMP/dd-simulator/Build/Products/Release-iphonesimulator"
+          app="$(find "$products" -maxdepth 1 -name '*.app' -type d | head -n 1)"
+          test -d "$app"
+          mkdir -p "$RUNNER_TEMP/out"
+          file="$RUNNER_TEMP/out/ARMOR-IOS-CONTROL-${VERSION}-simulator-unsigned.app.zip"
+          ditto -c -k --sequesterRsrc --keepParent "$app" "$file"
+          ( cd "$RUNNER_TEMP/out" && shasum -a 256 "$(basename "$file")" | tee SHA256SUMS-simulator.txt )
+          {
+            echo "### Simulator build, unsigned"
+            echo ""
+            echo "Version ${VERSION}. Unzip it and drag the .app onto a running iPhone simulator, or run \`xcrun simctl install booted <the .app>\`."
+            echo ""
+            echo '```'
+            cat "$RUNNER_TEMP/out/SHA256SUMS-simulator.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the simulator app
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ARMOR-IOS-CONTROL-${{ steps.version.outputs.version }}-simulator-unsigned-app
+          path: ${{ runner.temp }}/out
+          retention-days: 14
+          if-no-files-found: error
+
+  ipa:
+    name: Unsigned IPA for a real iPhone
+    runs-on: macos-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Fetch the Apple Watch app (it is built inside this one)
+        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH
+      - name: Make the Xcode project
+        run: |
+          brew install xcodegen
+          xcodegen generate
+      - name: Read the version
+        id: version
+        run: |
+          version="$(sed -n 's/^ *CFBundleShortVersionString: *"\{0,1\}\([0-9][0-9.]*\)"\{0,1\} *$/\1/p' project.yml | head -n 1)"
+          test -n "${version}"
+          echo "version=${version}" >> "$GITHUB_OUTPUT"
+      # no -sdk here: it would force the iPhone SDK on the watch app too, which is built for watchOS
+      - name: Build for a real iPhone without signing
+        run: |
+          xcodebuild -project ARMOR-IOS-CONTROL.xcodeproj -scheme ARMOR -configuration Release \
+            -destination 'generic/platform=iOS' -derivedDataPath "$RUNNER_TEMP/dd-device" \
+            CODE_SIGNING_ALLOWED=NO CODE_SIGNING_REQUIRED=NO CODE_SIGN_IDENTITY="" build
+      - name: Pack the IPA and say its checksum
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: |
+          set -euo pipefail
+          products="$RUNNER_TEMP/dd-device/Build/Products/Release-iphoneos"
+          app="$(find "$products" -maxdepth 1 -name '*.app' -type d | head -n 1)"
+          test -d "$app"
+          mkdir -p "$RUNNER_TEMP/out" "$RUNNER_TEMP/pack/Payload"
+          cp -R "$app" "$RUNNER_TEMP/pack/Payload/"
+          file="$RUNNER_TEMP/out/ARMOR-IOS-CONTROL-${VERSION}-unsigned.ipa"
+          ( cd "$RUNNER_TEMP/pack" && zip -qry "$file" Payload )
+          unzip -l "$file" | tail -n 3
+          ( cd "$RUNNER_TEMP/out" && shasum -a 256 "$(basename "$file")" | tee SHA256SUMS-ipa.txt )
+          {
+            echo "### Unsigned IPA"
+            echo ""
+            echo "Version ${VERSION}. It carries no signature, so it does not install as it is. Sign it with your own Apple ID in AltStore or Sideloadly (7 days, renewed from the same tool); push notifications do not work in a build signed that way."
+            echo ""
+            echo '```'
+            cat "$RUNNER_TEMP/out/SHA256SUMS-ipa.txt"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: Keep the unsigned IPA
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ARMOR-IOS-CONTROL-${{ steps.version.outputs.version }}-unsigned-ipa
+          path: ${{ runner.temp }}/out
+          retention-days: 14
+          if-no-files-found: error
