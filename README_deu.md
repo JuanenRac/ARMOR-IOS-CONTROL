@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Sprachen">
   <img src="https://img.shields.io/badge/Tests-582%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.1.0-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Reifegrad">
 </p>
 
@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| Version | `0.1.0` |
+| Version | `0.1.1` |
 | Reifegrad | Gerüst |
 | Rolle | iPhone-Bedienclient für ARMOR-SERVER (Familie: Clients, übergeordnet: ARMOR-SERVER) |
 | Technik | Swift 5.9+ / SwiftUI, iOS 16+ |
@@ -140,7 +140,7 @@ Er ist ein Client: Er ruft 81 Pfade von ARMOR-SERVER auf (`tools/ios_lint.py` z�
 |---|---|---|
 | iOS | 16.0+ | Mindestversion, in `project.yml` festgelegt |
 | Xcode / Swift | 15+ / 5.9+ | Zum Bauen der App / zum Ausführen der Tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.1.0, 7 | Die Version der App, aus `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.1.1, 7 | Die Version der App, aus `project.yml` |
 | `GoogleService-Info.plist` | für Push | Die eigene Datei der Installation, nie im Repository |
 | `pins_strict_chain` | on | Zusätzlich verlangen, dass die Kette des Servers zu dem beim Koppeln gespeicherten Zertifikat führt (Glied für Glied signiert); eine Kopplung vor dem Speichern gilt weiter, mit Hinweis. Ein Schalter im Kopplungsbereich der Zertifikate schaltet es ab |
 | `scheme_memory` | ein | An einen Rechner, der über https geantwortet hat, geht nichts über unverschlüsseltes http; vergessen, wenn die Adresse in den Einstellungen geändert oder die gespeicherten Zertifikate vergessen werden |

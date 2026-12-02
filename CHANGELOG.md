@@ -4,35 +4,24 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.1] - Privacy of the lock and the notices, false alarm marking, battery alarms, energy accounting and the help of the other screens
+
 - **An alarm can be marked as a false alarm** from its detail, and the mark taken back (it asks first), as in Studio; operators and administrators. In the eight languages. Not tried on an iPhone.
-
 - **A locked app is covered in the app switcher:** while opening it asks for Face ID, Touch ID or the passcode, its content is hidden when it leaves the front. Not tried on an iPhone.
-
 - **The project declares its entitlements** for push and time-sensitive notices. Critical alerts, which Apple grants only on request, are not asked for, so a critical notice sounds as a time-sensitive one. Not tried on an iPhone.
-
 - **The help covers the other screens:** solar and batteries, electrical and network, weather and radar, devices, recordings and reports, nodes, and account and maintenance. In the eight languages.
-
 - **Known limit:** a confirmation sent from the watch does not consult the option of confirming only with the phone unlocked.
 - **A fault of the electronics of a battery counts in the alarm banner and in the counter of alarms:** it is no longer kept to the discreet battery mark, whatever the server says (a battery notice for anything else stays discreet). No new phrase, so the eight languages are unchanged.
-
 - **Confirming an alarm from its notice asks for the iPhone to be unlocked:** on by default, with a switch in the notice settings, as in the Android app. The help now says that audio is recorded only for a spoken command that is turned on; a refused action no longer says that only an administrator can arm the panels; messages that came out in English or in the language of the system are in the language of the app; the build number of the iPhone and watch targets is the declared one. In the eight languages. Built and tested by the CI only; not run on an iPhone.
-
 - **Today's widest cell gap says where it came from:** under a battery, the time, module and cell of both ends of the widest gap of the day, and the readings the server left out of it (the last five) with the reason, as in Studio. Read only: the day is started again in Studio. In the eight languages. Built and tested by the CI only; not run on an iPhone.
-
 - **A discreet battery notice no longer counts as a waiting alarm:** what the server marks as `quiet` (a new battery notice, one already told or a silenced battery) makes no alarm banner and is not in the number of the Alarms tab or of the start screen; its row says which of the three it is instead of its severity, and the Solar card of the start screen carries a mark while one waits. The Apple Watch app inside the iPhone app also declares the version of ARMOR-WATCH, 0.0.3. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 - **The energy accounting offers the declared installation:** besides each total and each source, the selector offers every battery group and every inverter declared in Studio, and the batteries and inverters nobody owns, with what the server recorded for them. With nothing declared, or on an older server, the choices are the same as before. In the eight languages. Not tried on a phone.
-
 - **The energy installation and the silenced batteries are shown, read only:** a section of the Solar screen says since when the saved installation counts, its warnings, each inverter with its principal and backup paths, each battery group with its sources and the inverters it works with, what is heard and nobody owns, and compares on request the inverters with their groups over seven days. The batteries and modules that were silenced are marked and listed, with since when and who; they are silenced and the installation is changed in Studio. An older server says so or shows nothing. In the eight languages. Built and tested by the CI only; not run on an iPhone.
-
 - **An energy accounting section in the Solar screen:** what a battery, a stack, an inverter or a grid meter took and gave, period by period (last hour to last year, by hour, 6 hours, day, week or month), as bars of what was given above the line and what was taken below it, against the period before, with how much of it readings covered, a warning when it is partial and where each figure comes from (added up from readings, the equipment's own counter or estimated). A figure nobody reported is a dash, never zero. Read only, asked of the server only while the section is open; an older server says so. In the eight languages. Built and tested by the CI only; not run on an iPhone.
-
 - **The solar screen says how long a battery has left, what the dongle reader does and how the cells were at the last full charges:** the time until full or empty at the current of now (marked as an estimate, not said while it rests or when the battery does not give its charge), the state of the reader of an inverter's Wi-Fi dongle (listening, connected, or why it does not listen) and the mean gap between cells at each battery's last full charges. Read only; an older server shows nothing of the last two. In the eight languages. Built and tested by the CI only; not run on an iPhone.
 - **The cells a battery is balancing are marked:** each cell the battery says its BMS is balancing (`cells_balancing`) has a dashed outline and a mark by its number, and the spoken description says it; nothing is marked when the battery does not say which. In the eight languages. Built and tested by the CI only; not run on an iPhone.
-
 - **The long balancing warning labels its minutes:** the detail of the alarm of a cell balanced for too long says how many minutes, in the eight languages.
-
 - **The solar screen says when the server is refusing a battery stack's readings:** it names the node and the equipment and gives the server's reason. An older server, or an account that may not ask, shows nothing. Not tried on an iPhone against a refusing server.
-
 - **The solar screen shows what the equipment counts:** the energy of the panels and of the load (today, month, year and total) that an inverter counts, and what a battery stack says of itself with its recommended limits and modules asleep, each only when said.
 
 ## [0.1.0] - The iPhone app compiles again and refuses plain http after https
