@@ -40,7 +40,7 @@ struct ActiveAlarms: View {
             ForEach(model.state.active) { alarm in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
-                        if let quiet = alarm.quiet {
+                        if let quiet = alarm.quiet, !AlarmPolicy.isElectronicsFault(alarm.code) {
                             Pill(text: BatteryMark.text(quiet, model.translator), color: quiet == "new" ? Theme.amber : Theme.muted)
                         } else {
                             Pill(text: AlarmText.severityLabel(alarm.severity, model.translator), color: Theme.severity(alarm.severity))
