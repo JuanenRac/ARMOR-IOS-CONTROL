@@ -159,6 +159,8 @@ xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on
 
 The Xcode project is made from `project.yml` with XcodeGen. Choose a signing team, add the app icon and, for push, the installation's `GoogleService-Info.plist` (never kept in the repository). See the [client boundary](docs/CLIENT_BOUNDARY.md).
 
+**An iPhone without an Apple Developer account:** the manual workflow *iOS unsigned build* (Actions > Run workflow) builds the app for the simulator and packs an IPA with no signature; both are kept as artifacts, with their SHA-256 in the summary of the run. Download the IPA, check its checksum and sign it yourself with your Apple ID in AltStore or Sideloadly (My Apps > + > the IPA): the signature lasts 7 days and is renewed from the same tool, and push notifications do not work in a build signed that way. None of this has run on a real iPhone.
+
 ## 🧪 Testing
 
 ```sh
