@@ -198,7 +198,7 @@ struct RemoteSetupView: View {
                     TextField(model.tr("Nombre que mantener al día"), text: $record).textInputAutocapitalization(.never).autocorrectionDisabled()
                 }
                 if provider == "url" { TextField(model.tr("Dirección a la que llamar, con {ip} donde va la dirección"), text: $url).textInputAutocapitalization(.never).autocorrectionDisabled() }
-                else { SecureField(model.tr("Token del servicio"), text: $token) }
+                else { SecretField(model.tr("Token del servicio"), text: $token) }
                 Button(model.tr("Guardar y comprobar ahora")) {
                     let sent = (provider, domain.lowercased(), token, zone, record, url)
                     token = ""

@@ -130,7 +130,7 @@ struct SpokenTurnSettingsView: View {
             }
             if spoken.enabled {
                 Section(footer: Text(spoken.hasToken ? model.tr("La clave de voz está guardada, cifrada en este móvil.") : model.tr("Escribe la clave de voz de la instalación (la del servicio de voz). Quien la tenga puede dar órdenes por voz: guárdala solo en móviles tuyos."))) {
-                    SecureField(model.tr("Clave de voz"), text: $draft).textInputAutocapitalization(.never).autocorrectionDisabled()
+                    SecretField(model.tr("Clave de voz"), text: $draft).textInputAutocapitalization(.never).autocorrectionDisabled()
                     if problem { Text(model.tr("La clave no es válida: sin espacios, de 8 a 200 caracteres.")).font(.footnote).foregroundColor(Theme.muted) }
                     Button(model.tr("Guardar la clave")) {
                         if spoken.saveToken(draft) { draft = ""; problem = false } else { problem = true }

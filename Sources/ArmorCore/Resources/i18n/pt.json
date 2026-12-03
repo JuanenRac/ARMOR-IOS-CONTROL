@@ -1452,5 +1452,7 @@
  "Nodos": "Nós",
  "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "Configurar nós e Configurar um nó preparam um nó novo, pela rede ou por Bluetooth. A saúde dos nós diz como está cada um. O controlo dos nós é só para administradores.",
  "Cuenta y mantenimiento": "Conta e manutenção",
- "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "Em Segurança vês e alteras a proteção da tua conta. Atualizar o equipamento, só para administradores, instala as versões novas do servidor. Partilhar diagnóstico prepara um relatório sem palavras-passe."
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "Em Segurança vês e alteras a proteção da tua conta. Atualizar o equipamento, só para administradores, instala as versões novas do servidor. Partilhar diagnóstico prepara um relatório sem palavras-passe.",
+ "Mostrar contraseña": "Mostrar palavra-passe",
+ "Ocultar contraseña": "Ocultar palavra-passe"
 }

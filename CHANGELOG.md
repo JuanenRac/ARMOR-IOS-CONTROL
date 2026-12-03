@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Every password, PIN and key field has an eye:** the sign-in, node set-up, security, PIN and voice-key fields can show what was typed and hide it again, with the label in the eight languages (hidden by default; password managers keep working). One shared field (`SecretField`) does it, a test fails when a hidden field without an eye is added, and a new check (`tools/check_password_eye.py`, run by its own workflow) does the same in CI.
 - **An unsigned build of the app, for people without an Apple Developer account:** a new workflow that runs by hand only (*iOS unsigned build*) builds the app for the iPhone simulator and packs an IPA for a real iPhone with the signature switched off, and keeps both as artifacts with their SHA-256 in the summary of the run. The IPA can be signed by its owner with their own Apple ID in AltStore or Sideloadly (a signature of 7 days, renewed from the same tool); push notifications do not work in a build signed that way. Nothing is signed, published or released by the workflow and no secret is used. Built by the CI only; not run on an iPhone.
 
 ## [0.1.1] - Privacy of the lock and the notices, false alarm marking, battery alarms, energy accounting and the help of the other screens

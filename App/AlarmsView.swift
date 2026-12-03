@@ -129,7 +129,7 @@ struct PanelsList: View {
         .scrollContentBackground(.hidden)
         .refreshable { await model.refresh() }
         .alert(action == "silence" ? model.tr("Silenciar la alarma") : model.tr("Desarmar el sistema"), isPresented: Binding(get: { target != nil }, set: { if !$0 { target = nil } })) {
-            SecureField(model.tr("PIN (si tienes uno)"), text: $pin).keyboardType(.numberPad)
+            SecretField(model.tr("PIN (si tienes uno)"), text: $pin).keyboardType(.numberPad)
             Button(action == "silence" ? model.tr("Silenciar la alarma") : model.tr("Sí, desarmar"), role: .destructive) { Task { await send() } }
             Button(model.tr("Cancelar"), role: .cancel) { target = nil }
         }

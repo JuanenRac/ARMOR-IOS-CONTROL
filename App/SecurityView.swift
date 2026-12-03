@@ -88,7 +88,7 @@ struct SecurityView: View {
                     .font(.subheadline.weight(.bold)).foregroundColor(totp.enabled ? Theme.accent : Theme.muted)
             }
             if security.setup == nil && security.totp?.enabled == false {
-                SecureField(model.tr("Tu contraseña (para confirmar que eres tú)"), text: $password)
+                SecretField(model.tr("Tu contraseña (para confirmar que eres tú)"), text: $password)
                 Button(model.tr("Configurarlo")) { let typed = password; password = ""; Task { await security.start(model: model, password: typed) } }.disabled(password.isEmpty || security.busy)
             }
             if let setup = security.setup {
@@ -106,7 +106,7 @@ struct SecurityView: View {
                 Text(security.recoveryCodes.joined(separator: "\n")).font(.system(.body, design: .monospaced)).textSelection(.enabled)
             }
             if security.totp?.enabled == true {
-                SecureField(model.tr("Tu contraseña (para confirmar que eres tú)"), text: $password)
+                SecretField(model.tr("Tu contraseña (para confirmar que eres tú)"), text: $password)
                 Button(model.tr("Desactivarlo"), role: .destructive) { let typed = password; password = ""; Task { await security.disable(model: model, password: typed) } }.disabled(password.isEmpty || security.busy)
             }
         }.listRowBackground(Theme.surface)

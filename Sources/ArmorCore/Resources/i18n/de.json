@@ -1452,5 +1452,7 @@
  "Nodos": "Knoten",
  "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "Knoten einrichten und Einen Knoten einrichten bereiten einen neuen Knoten über das Netz oder über Bluetooth vor. Knotenzustand sagt, wie es jedem geht. Die Knotensteuerung ist nur für Administratoren.",
  "Cuenta y mantenimiento": "Konto und Wartung",
- "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "Unter Sicherheit siehst und änderst du den Schutz deines Kontos. Das Aktualisieren des Geräts, nur für Administratoren, installiert neue Versionen des Servers. Diagnose teilen erstellt einen Bericht ohne Passwörter."
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "Unter Sicherheit siehst und änderst du den Schutz deines Kontos. Das Aktualisieren des Geräts, nur für Administratoren, installiert neue Versionen des Servers. Diagnose teilen erstellt einen Bericht ohne Passwörter.",
+ "Mostrar contraseña": "Passwort anzeigen",
+ "Ocultar contraseña": "Passwort verbergen"
 }

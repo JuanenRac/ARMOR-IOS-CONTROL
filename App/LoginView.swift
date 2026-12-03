@@ -61,7 +61,7 @@ struct LoginView: View {
                 } else {
                     Card {
                         TextField(model.tr("Usuario"), text: $username).textFieldStyle(.roundedBorder).textInputAutocapitalization(.never).autocorrectionDisabled().accessibilityIdentifier("login-user")
-                        SecureField(model.tr("Contraseña"), text: $password).textFieldStyle(.roundedBorder).accessibilityIdentifier("login-password")
+                        SecretField(model.tr("Contraseña"), text: $password, identifier: "login-password").textFieldStyle(.roundedBorder)
                         Toggle(model.tr("Recordarme en este móvil"), isOn: $remember).tint(Theme.accent)
                         Text(model.tr("Con «Recordarme» el usuario y la contraseña se guardan cifrados en este móvil, solo para este servidor. Quita la marca y se olvidan.")).font(.caption).foregroundColor(Theme.muted)
                         if let warning = secureWarning { Text(warning).font(.caption).foregroundColor(Theme.amber) }

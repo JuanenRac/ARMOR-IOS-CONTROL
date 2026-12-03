@@ -1452,5 +1452,7 @@
  "Nodos": "Nodes",
  "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "Set up nodes and Set up a node prepare a new node, over the network or over Bluetooth. Node health says how each one is doing. Node control is for administrators only.",
  "Cuenta y mantenimiento": "Account and maintenance",
- "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "In Security you see and change the protection of your account. Updating the machine, for administrators only, installs new versions of the server. Share diagnostics prepares a report without passwords."
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "In Security you see and change the protection of your account. Updating the machine, for administrators only, installs new versions of the server. Share diagnostics prepares a report without passwords.",
+ "Mostrar contraseña": "Show password",
+ "Ocultar contraseña": "Hide password"
 }

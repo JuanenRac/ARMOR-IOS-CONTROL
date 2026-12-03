@@ -1452,5 +1452,7 @@
  "Nodos": "Nodi",
  "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "Configura i nodi e Configura un nodo preparano un nodo nuovo, via rete o via Bluetooth. La salute dei nodi dice come sta ciascuno. Il controllo dei nodi è solo per gli amministratori.",
  "Cuenta y mantenimiento": "Account e manutenzione",
- "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "In Sicurezza vedi e cambi la protezione del tuo account. L’aggiornamento della macchina, solo per gli amministratori, installa le nuove versioni del server. Condividi diagnostica prepara un rapporto senza password."
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "In Sicurezza vedi e cambi la protezione del tuo account. L’aggiornamento della macchina, solo per gli amministratori, installa le nuove versioni del server. Condividi diagnostica prepara un rapporto senza password.",
+ "Mostrar contraseña": "Mostra password",
+ "Ocultar contraseña": "Nascondi password"
 }
