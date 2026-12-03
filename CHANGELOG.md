@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **An unsigned build of the app, for people without an Apple Developer account:** a new workflow that runs by hand only (*iOS unsigned build*) builds the app for the iPhone simulator and packs an IPA for a real iPhone with the signature switched off, and keeps both as artifacts with their SHA-256 in the summary of the run. The IPA can be signed by its owner with their own Apple ID in AltStore or Sideloadly (a signature of 7 days, renewed from the same tool); push notifications do not work in a build signed that way. Nothing is signed, published or released by the workflow and no secret is used. Built by the CI only; not run on an iPhone.
+
 ## [0.1.1] - Privacy of the lock and the notices, false alarm marking, battery alarms, energy accounting and the help of the other screens
 
 - **An alarm can be marked as a false alarm** from its detail, and the mark taken back (it asks first), as in Studio; operators and administrators. In the eight languages. Not tried on an iPhone.
