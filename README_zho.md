@@ -159,6 +159,8 @@ xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on
 
 Xcode 工程由 `project.yml` 通过 XcodeGen 生成。请选择签名团队、添加应用图标，并为推送添加安装专用的 `GoogleService-Info.plist`（绝不保存在仓库中）。参见[客户端边界](docs/CLIENT_BOUNDARY.md)。
 
+**没有 Apple Developer 账号的 iPhone：** 手动工作流 *iOS unsigned build*（Actions > Run workflow）会为模拟器构建应用，并打包一个未签名的 IPA；两者都作为构件保留，其 SHA-256 显示在运行摘要中。下载 IPA，核对校验和，再用你自己的 Apple ID 在 AltStore 或 Sideloadly 中自行签名（My Apps > + > 该 IPA）：签名有效期 7 天，可在同一工具中续期，以这种方式签名的版本不支持推送通知。以上内容尚未在真实 iPhone 上运行过。
+
 ## 🧪 测试
 
 ```sh

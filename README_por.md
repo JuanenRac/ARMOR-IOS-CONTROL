@@ -159,6 +159,8 @@ xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on
 
 O projeto Xcode gera-se a partir de `project.yml` com o XcodeGen. Escolhe uma equipa de assinatura, adiciona o ícone da app e, para o push, o `GoogleService-Info.plist` da instalação (nunca guardado no repositório). Vê o [limite do cliente](docs/CLIENT_BOUNDARY.md).
 
+**Um iPhone sem conta Apple Developer:** o workflow manual *iOS unsigned build* (Actions > Run workflow) compila a app para o simulador e empacota um IPA sem assinatura; os dois ficam como artefactos, com o seu SHA-256 no resumo da execução. Descarrega o IPA, verifica a sua soma de verificação e assina-o tu com o teu Apple ID no AltStore ou no Sideloadly (My Apps > + > o IPA): a assinatura dura 7 dias e renova-se a partir da mesma ferramenta, e as notificações push não funcionam numa compilação assinada assim. Nada disto foi executado num iPhone real.
+
 ## 🧪 Testes
 
 ```sh

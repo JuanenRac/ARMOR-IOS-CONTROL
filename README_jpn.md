@@ -159,6 +159,8 @@ xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on
 
 Xcode プロジェクトは `project.yml` から XcodeGen で生成します。署名チームを選び、アプリアイコンを追加し、プッシュにはインストール専用の `GoogleService-Info.plist` を追加してください（リポジトリには保存しません）。[クライアントの境界](docs/CLIENT_BOUNDARY.md)を参照してください。
 
+**Apple Developer アカウントなしの iPhone：** 手動ワークフロー *iOS unsigned build*（Actions > Run workflow）が、シミュレーター向けのアプリをビルドし、署名なしの IPA をまとめます。どちらもアーティファクトとして残り、実行の概要に SHA-256 が表示されます。IPA をダウンロードしてチェックサムを確認し、AltStore または Sideloadly（My Apps > + > IPA）で自分の Apple ID を使って自分で署名してください。署名は 7 日間有効で、同じツールから更新でき、この方法で署名したビルドではプッシュ通知は動作しません。実機の iPhone ではまだ何も実行していません。
+
 ## 🧪 テスト
 
 ```sh
