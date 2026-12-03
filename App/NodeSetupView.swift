@@ -275,12 +275,12 @@ private struct SignInStep: View {
                 if hello.setup {
                     Text(model.tr("Este nodo no tiene usuarios. Escribe el código de configuración (el que muestra por su consola USB, o el de la flota) y elige el administrador.")).font(.footnote).foregroundColor(Theme.muted)
                     TextField(model.tr("Código de configuración"), text: $code).textInputAutocapitalization(.characters).autocorrectionDisabled()
-                    SecureField(model.tr("…o el secreto de la flota (calcula el código desde la MAC)"), text: $secret)
+                    SecretField(model.tr("…o el secreto de la flota (calcula el código desde la MAC)"), text: $secret)
                 } else {
                     Text(model.tr("Inicia sesión con un usuario del nodo.")).font(.footnote).foregroundColor(Theme.muted)
                 }
                 TextField(model.tr("Usuario"), text: $user).textInputAutocapitalization(.never).autocorrectionDisabled()
-                SecureField(hello.setup ? model.tr("Contraseña nueva (8 caracteres o más)") : model.tr("Contraseña"), text: $password)
+                SecretField(hello.setup ? model.tr("Contraseña nueva (8 caracteres o más)") : model.tr("Contraseña"), text: $password)
                 Button(hello.setup ? model.tr("Crear administrador") : model.tr("Entrar")) { setup.signIn(code: code, secret: secret, user: user, password: password) }
                     .disabled(setup.busy || user.isEmpty || password.isEmpty || (hello.setup && code.isEmpty && secret.isEmpty))
                 Button(model.tr("Elegir otro nodo")) { setup.close() }
@@ -315,7 +315,7 @@ private struct ConfigureStep: View {
                         }
                     }
                     TextField(model.tr("Nombre de la red (SSID)"), text: $form.wifiSsid).textInputAutocapitalization(.never).autocorrectionDisabled()
-                    SecureField(model.tr("Contraseña del Wi-Fi"), text: $form.wifiPassword)
+                    SecretField(model.tr("Contraseña del Wi-Fi"), text: $form.wifiPassword)
                     Text(model.tr("El nodo sólo usa redes de 2,4 GHz. Al reiniciar, la app vuelve a buscarlo por Bluetooth y te dice si se ha conectado o por qué no.")).font(.caption).foregroundColor(Theme.muted)
                 }
             }.listRowBackground(Theme.surface)
@@ -331,7 +331,7 @@ private struct ConfigureStep: View {
             Section(header: Text(model.tr("Broker (opcional)"))) {
                 TextField(model.tr("Dirección del broker (mqtt://host:puerto)"), text: $form.brokerUri).textInputAutocapitalization(.never).autocorrectionDisabled()
                 TextField(model.tr("Usuario del broker"), text: $form.brokerUser).textInputAutocapitalization(.never).autocorrectionDisabled()
-                SecureField(model.tr("Contraseña del broker"), text: $form.brokerPassword)
+                SecretField(model.tr("Contraseña del broker"), text: $form.brokerPassword)
             }.listRowBackground(Theme.surface)
             Section(header: Text(model.tr("Bluetooth después del reinicio"))) {
                 Picker(model.tr("Bluetooth después del reinicio"), selection: $form.bluetoothMode) {

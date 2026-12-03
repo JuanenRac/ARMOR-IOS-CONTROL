@@ -1452,5 +1452,7 @@
  "Nodos": "节点",
  "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "“配置节点”和“配置一个节点”通过网络或蓝牙准备新节点。节点健康显示每个节点的状况。节点控制仅限管理员。",
  "Cuenta y mantenimiento": "账户与维护",
- "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "在安全页面查看和更改账户的保护方式。更新主机仅限管理员，用于安装服务器的新版本。分享诊断会生成不含密码的报告。"
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "在安全页面查看和更改账户的保护方式。更新主机仅限管理员，用于安装服务器的新版本。分享诊断会生成不含密码的报告。",
+ "Mostrar contraseña": "显示密码",
+ "Ocultar contraseña": "隐藏密码"
 }

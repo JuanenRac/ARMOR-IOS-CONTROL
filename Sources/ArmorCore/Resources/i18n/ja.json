@@ -1452,5 +1452,7 @@
  "Nodos": "ノード",
  "Configurar nodos y Configurar un nodo preparan un nodo nuevo, por la red o por Bluetooth. Salud de los nodos dice cómo está cada uno. Control de nodos es solo para administradores.": "ノードの設定と1台のノードの設定では、ネットワークまたは Bluetooth で新しいノードを準備します。ノードの健全性は各ノードの状態を示します。ノードの制御は管理者のみです。",
  "Cuenta y mantenimiento": "アカウントと保守",
- "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "セキュリティではアカウントの保護を確認・変更します。本体の更新は管理者のみで、サーバーの新しいバージョンを導入します。診断の共有はパスワードを含まない報告を作ります。"
+ "En Seguridad ves y cambias la protección de tu cuenta. Actualizar el equipo, solo para administradores, instala las versiones nuevas del servidor. Compartir diagnóstico prepara un informe sin contraseñas.": "セキュリティではアカウントの保護を確認・変更します。本体の更新は管理者のみで、サーバーの新しいバージョンを導入します。診断の共有はパスワードを含まない報告を作ります。",
+ "Mostrar contraseña": "パスワードを表示",
+ "Ocultar contraseña": "パスワードを隠す"
 }

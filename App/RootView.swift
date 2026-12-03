@@ -66,7 +66,7 @@ struct ElevationSheet: View {
         NavigationStack {
             Form {
                 Section(footer: Text(model.tr("Estás usando el servidor desde fuera de casa y esta acción es crítica. Escribe tu contraseña de nuevo (o un código de la aplicación) para continuar."))) {
-                    SecureField(model.tr("Tu contraseña (para confirmar que eres tú)"), text: $password)
+                    SecretField(model.tr("Tu contraseña (para confirmar que eres tú)"), text: $password)
                     TextField(model.tr("o código de la aplicación"), text: $code).keyboardType(.numberPad)
                 }
                 Button(model.tr("Confirmar")) {

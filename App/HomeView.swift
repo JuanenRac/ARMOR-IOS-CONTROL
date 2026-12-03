@@ -116,14 +116,14 @@ struct HomeView: View {
                 Text(model.trf("%s no tiene zonas ni sensores: armarlo no defendería nada. Asígnalos en Studio o arma igualmente.", ArmingText.name(unassignedMode ?? "home", model.translator)))
             }
             .alert(model.tr("Hace falta el PIN"), isPresented: Binding(get: { pinMode != nil }, set: { if !$0 { pinMode = nil } })) {
-                SecureField(model.tr("PIN (si tienes uno)"), text: $modePin).keyboardType(.numberPad)
+                SecretField(model.tr("PIN (si tienes uno)"), text: $modePin).keyboardType(.numberPad)
                 Button(model.trf("Armar: %s", ArmingText.name(pinMode ?? "home", model.translator))) { if let mode = pinMode { pinMode = nil; Task { await chooseMode(mode, checked: true, confirm: modeConfirmed, typedPin: modePin) } } }
                 Button(model.tr("Cancelar"), role: .cancel) { pinMode = nil; modePin = "" }
             } message: {
                 Text(modeProblem.map { ArmingText.refusal($0, model.translator) } ?? model.trf("%s defiende menos que el modo actual: pide tu PIN, como desarmar.", ArmingText.name(pinMode ?? "home", model.translator)))
             }
             .alert(model.tr("¿Desarmar el sistema?"), isPresented: $askDisarm) {
-                SecureField(model.tr("PIN (si tienes uno)"), text: $pin).keyboardType(.numberPad)
+                SecretField(model.tr("PIN (si tienes uno)"), text: $pin).keyboardType(.numberPad)
                 Button(model.tr("Sí, desarmar"), role: .destructive) { Task { await disarm() } }
                 Button(model.tr("Cancelar"), role: .cancel) {}
             }
