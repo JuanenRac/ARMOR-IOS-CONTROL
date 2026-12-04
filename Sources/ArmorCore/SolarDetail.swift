@@ -31,6 +31,9 @@ public struct DetailSection: Equatable, Sendable {
 }
 
 public enum SolarDetail {
+    /// Marks a Spanish phrase for the language tables; the view translates it when it shows it.
+    private static func tr(_ es: String) -> String { es }
+
     private static func plain(_ value: Double) -> String {
         String(format: value == value.rounded() ? "%.0f" : "%.1f", locale: Locale(identifier: "en_US_POSIX"), value)
     }
@@ -53,13 +56,13 @@ public enum SolarDetail {
     }
 
     private static let choices: [String: String] = [
-        "flooded": "Abierta (inundada)", "user": "Definida por el usuario", "appliance": "Electrodomésticos (ancho)", "ups": "SAI (estrecho)", "utility_first": "Primero la red",
-        "solar_first": "Primero el sol", "sbu": "Sol, luego batería, luego red", "solar_and_utility": "Sol y red", "solar_only": "Solo el sol",
+        "flooded": tr("Abierta (inundada)"), "user": tr("Definida por el usuario"), "appliance": tr("Electrodomésticos (ancho)"), "ups": tr("SAI (estrecho)"), "utility_first": tr("Primero la red"),
+        "solar_first": tr("Primero el sol"), "sbu": tr("Sol, luego batería, luego red"), "solar_and_utility": tr("Sol y red"), "solar_only": tr("Solo el sol"),
     ]
     private static let options: [String: String] = [
-        "buzzer": "Zumbador", "overload_bypass": "Bypass en sobrecarga", "feed_to_grid": "Vertido a la red", "power_saving": "Ahorro de energía",
-        "lcd_return_default": "La pantalla vuelve a la primera página", "overload_restart": "Reinicio tras sobrecarga", "temperature_restart": "Reinicio tras sobrecalentamiento",
-        "lcd_backlight": "Luz de la pantalla", "source_interrupt_alarm": "Aviso al fallar la fuente principal", "fault_record": "Registro de fallos",
+        "buzzer": tr("Zumbador"), "overload_bypass": tr("Bypass en sobrecarga"), "feed_to_grid": tr("Vertido a la red"), "power_saving": tr("Ahorro de energía"),
+        "lcd_return_default": tr("La pantalla vuelve a la primera página"), "overload_restart": tr("Reinicio tras sobrecarga"), "temperature_restart": tr("Reinicio tras sobrecalentamiento"),
+        "lcd_backlight": tr("Luz de la pantalla"), "source_interrupt_alarm": tr("Aviso al fallar la fuente principal"), "fault_record": tr("Registro de fallos"),
     ]
     private static func choice(_ label: String, _ json: JSON, _ key: String) -> DetailRow? {
         said(json, key).map { value in DetailRow(label, [choices[value].map { DetailPart(phrase: $0) } ?? DetailPart(text: value == "agm" ? "AGM" : value)]) }
@@ -68,16 +71,16 @@ public enum SolarDetail {
     private static func ratings(_ r: JSON?) -> [DetailRow?] {
         guard let r else { return [] }
         let figures: [(String, String, String)] = [
-            ("Salida nominal (aparente)", "out_rating_va", "VA"), ("Salida nominal (activa)", "out_rating_w", "W"), ("Tensión de salida nominal", "out_rating_v", "V"),
-            ("Frecuencia de salida nominal", "out_rating_hz", "Hz"), ("Tensión nominal de la red", "grid_rating_v", "V"), ("Tensión de la batería", "battery_rating_v", "V"),
-            ("Tensión de carga de absorción", "battery_bulk_v", "V"), ("Tensión de carga de flotación", "battery_float_v", "V"), ("Corte por batería baja", "battery_under_v", "V"),
-            ("Recargar desde la red por debajo de", "battery_recharge_v", "V"), ("Corriente máxima de carga", "max_charge_a", "A"), ("Corriente máxima de carga desde la red", "max_ac_charge_a", "A"),
+            (tr("Salida nominal (aparente)"), "out_rating_va", "VA"), (tr("Salida nominal (activa)"), "out_rating_w", "W"), (tr("Tensión de salida nominal"), "out_rating_v", "V"),
+            (tr("Frecuencia de salida nominal"), "out_rating_hz", "Hz"), (tr("Tensión nominal de la red"), "grid_rating_v", "V"), (tr("Tensión de la batería"), "battery_rating_v", "V"),
+            (tr("Tensión de carga de absorción"), "battery_bulk_v", "V"), (tr("Tensión de carga de flotación"), "battery_float_v", "V"), (tr("Corte por batería baja"), "battery_under_v", "V"),
+            (tr("Recargar desde la red por debajo de"), "battery_recharge_v", "V"), (tr("Corriente máxima de carga"), "max_charge_a", "A"), (tr("Corriente máxima de carga desde la red"), "max_ac_charge_a", "A"),
         ]
         var rows: [DetailRow?] = figures.map { row($0.0, amount(r, $0.1, $0.2)) }
-        rows.append(choice("Tipo de batería", r, "battery_type"))
-        rows.append(choice("Rango de tensión de entrada", r, "input_range"))
-        rows.append(choice("Prioridad de la fuente de salida", r, "output_priority"))
-        rows.append(choice("Prioridad de la fuente de carga", r, "charger_priority"))
+        rows.append(choice(tr("Tipo de batería"), r, "battery_type"))
+        rows.append(choice(tr("Rango de tensión de entrada"), r, "input_range"))
+        rows.append(choice(tr("Prioridad de la fuente de salida"), r, "output_priority"))
+        rows.append(choice(tr("Prioridad de la fuente de carga"), r, "charger_priority"))
         return rows
     }
 
@@ -92,55 +95,55 @@ public enum SolarDetail {
     }
 
     private static func unitRow(_ u: JSON) -> DetailRow? {
-        let named: [(String, String, String)] = [("Red", "grid_v", "V"), ("Salida", "out_v", "V")]
+        let named: [(String, String, String)] = [(tr("Red"), "grid_v", "V"), (tr("Salida"), "out_v", "V")]
         var parts = named.compactMap { entry in amount(u, entry.1, entry.2).map { DetailPart(phrase: entry.0, text: $0) } }
         if let va = amount(u, "out_va", "VA") { parts.append(DetailPart(text: va)) }
-        if let percent = amount(u, "battery_percent", "%") { parts.append(DetailPart(phrase: "Batería", text: percent)) }
-        if let panels = amount(u, "pv_v", "V") { parts.append(DetailPart(phrase: "Paneles", text: panels)) }
+        if let percent = amount(u, "battery_percent", "%") { parts.append(DetailPart(phrase: tr("Batería"), text: percent)) }
+        if let panels = amount(u, "pv_v", "V") { parts.append(DetailPart(phrase: tr("Paneles"), text: panels)) }
         if let charging = amount(u, "charging_a", "A") { parts.append(DetailPart(text: charging)) }
         if let serial = said(u, "serial") { parts.append(DetailPart(text: serial)) }
-        return parts.isEmpty ? nil : DetailRow("Unidad %s", parts, number: u.int("unit") + 1)
+        return parts.isEmpty ? nil : DetailRow(tr("Unidad %s"), parts, number: u.int("unit") + 1)
     }
 
     /// The sections of an inverter, from its reading as the server gives it.
     public static func inverter(_ r: JSON) -> [DetailSection] {
         let clamped = words(r, "clamped").map { $0.replacingOccurrences(of: "_", with: " ") }.joined(separator: ", ")
         var unitRows: [DetailRow?] = [
-            row("Número de serie", said(r, "serial")),
-            row("Firmware", said(r, "firmware")),
-            joined("Salida", [amount(r, "out_v", "V"), amount(r, "out_hz", "Hz"), amount(r, "out_va", "VA")]),
-            joined("Corriente de los paneles", [amount(r, "pv_a", "A"), amount(r, "pv2_a", "A")]),
-            row("Bus de continua", amount(r, "bus_v", "V")),
-            row("Potencia aparente del sistema", amount(r, "total_out_va", "VA")),
-            row("Carga del sistema", amount(r, "total_load_percent", "%")),
-            row("Corriente de carga del sistema", amount(r, "total_charging_a", "A")),
+            row(tr("Número de serie"), said(r, "serial")),
+            row(tr("Firmware"), said(r, "firmware")),
+            joined(tr("Salida"), [amount(r, "out_v", "V"), amount(r, "out_hz", "Hz"), amount(r, "out_va", "VA")]),
+            joined(tr("Corriente de los paneles"), [amount(r, "pv_a", "A"), amount(r, "pv2_a", "A")]),
+            row(tr("Bus de continua"), amount(r, "bus_v", "V")),
+            row(tr("Potencia aparente del sistema"), amount(r, "total_out_va", "VA")),
+            row(tr("Carga del sistema"), amount(r, "total_load_percent", "%")),
+            row(tr("Corriente de carga del sistema"), amount(r, "total_charging_a", "A")),
         ]
-        if r.has("warnings_known") && !r.bool("warnings_known") { unitRows.append(DetailRow("Avisos", [DetailPart(phrase: "desconocidos")])) }
-        unitRows.append(row("Cifras recortadas por imposibles", clamped.isEmpty ? nil : clamped, warn: true))
+        if r.has("warnings_known") && !r.bool("warnings_known") { unitRows.append(DetailRow(tr("Avisos"), [DetailPart(phrase: tr("desconocidos"))])) }
+        unitRows.append(row(tr("Cifras recortadas por imposibles"), clamped.isEmpty ? nil : clamped, warn: true))
 
         var settings = ratings(r.object("ratings"))
-        settings.append(optionRow("Opciones activadas", r, "options_on"))
-        settings.append(optionRow("Opciones desactivadas", r, "options_off"))
-        settings.append(currents("Corrientes de carga que admite el equipo", r, "charge_current_options_a"))
-        settings.append(currents("Corrientes de carga desde la red que admite", r, "ac_charge_current_options_a"))
+        settings.append(optionRow(tr("Opciones activadas"), r, "options_on"))
+        settings.append(optionRow(tr("Opciones desactivadas"), r, "options_off"))
+        settings.append(currents(tr("Corrientes de carga que admite el equipo"), r, "charge_current_options_a"))
+        settings.append(currents(tr("Corrientes de carga desde la red que admite"), r, "ac_charge_current_options_a"))
 
         var heard: DetailSection?
         if let bms = r.object("bms") {
             var rows: [DetailRow?] = []
             if !bms.bool("connected") {
-                rows = [DetailRow("Estado", [DetailPart(phrase: "El inversor no oye ninguna batería en su línea de batería.")])]
+                rows = [DetailRow(tr("Estado"), [DetailPart(phrase: tr("El inversor no oye ninguna batería en su línea de batería."))])]
             } else {
-                let asks: (String, String) -> DetailRow? = { label, key in bms.has(key) ? DetailRow(label, [DetailPart(phrase: bms.bool(key) ? "Sí" : "No")]) : nil }
-                rows = [row("Carga", amount(bms, "soc_percent", "%")),
-                        asks("Pide carga forzada", "force_charge"), asks("Pide parar la carga", "stop_charge"), asks("Pide parar la descarga", "stop_discharge"),
-                        row("Tensión de carga recomendada", amount(bms, "bulk_v", "V")), row("Tensión de carga de flotación", amount(bms, "float_v", "V")),
-                        row("Tensión de corte en descarga", amount(bms, "cutoff_v", "V")), row("Límite de corriente de carga", amount(bms, "max_charge_a", "A")),
-                        row("Límite de corriente de descarga", amount(bms, "max_discharge_a", "A"))]
+                let asks: (String, String) -> DetailRow? = { label, key in bms.has(key) ? DetailRow(label, [DetailPart(phrase: bms.bool(key) ? tr("Sí") : tr("No"))]) : nil }
+                rows = [row(tr("Carga"), amount(bms, "soc_percent", "%")),
+                        asks(tr("Pide carga forzada"), "force_charge"), asks(tr("Pide parar la carga"), "stop_charge"), asks(tr("Pide parar la descarga"), "stop_discharge"),
+                        row(tr("Tensión de carga recomendada"), amount(bms, "bulk_v", "V")), row(tr("Tensión de carga de flotación"), amount(bms, "float_v", "V")),
+                        row(tr("Tensión de corte en descarga"), amount(bms, "cutoff_v", "V")), row(tr("Límite de corriente de carga"), amount(bms, "max_charge_a", "A")),
+                        row(tr("Límite de corriente de descarga"), amount(bms, "max_discharge_a", "A"))]
             }
-            heard = section("La batería según la oye el inversor", rows)
+            heard = section(tr("La batería según la oye el inversor"), rows)
         }
-        return [section("Datos del equipo", unitRows), section("Sistema en paralelo", r.objects("units").map(unitRow)), section("Ajustes del equipo", settings),
-                section("Ajustes de fábrica del equipo", ratings(r.object("defaults"))), heard].compactMap { $0 }
+        return [section(tr("Datos del equipo"), unitRows), section(tr("Sistema en paralelo"), r.objects("units").map(unitRow)), section(tr("Ajustes del equipo"), settings),
+                section(tr("Ajustes de fábrica del equipo"), ratings(r.object("defaults"))), heard].compactMap { $0 }
     }
 
     /// What a battery stack says beyond its figures: the switches of its BMS and what the first battery counts of the whole stack.
@@ -148,16 +151,16 @@ public enum SolarDetail {
         let mos = r.double("charge_mos").map { plain($0) + " / " + (r.double("discharge_mos").map(plain) ?? "–") }
         var rows: [DetailRow?] = []
         if r.bool("protecting") {
-            rows.append(DetailRow("Una protección ha cortado un MOSFET", [DetailPart(text: mos ?? "–")], warn: true))
+            rows.append(DetailRow(tr("Una protección ha cortado un MOSFET"), [DetailPart(text: mos ?? "–")], warn: true))
         } else {
-            rows.append(row("MOSFET carga / descarga (código de estado)", mos))
+            rows.append(row(tr("MOSFET carga / descarga (código de estado)"), mos))
         }
-        rows.append(row("Celdas equilibrándose", r.double("balancing").map(plain)))
+        rows.append(row(tr("Celdas equilibrándose"), r.double("balancing").map(plain)))
         if let system = r.object("bms_system") {
             let total = system.double("modules_total")
-            rows.append(row("Módulos presentes", system.double("modules_present").map { present in plain(present) + (total.map { " / " + plain($0) } ?? "") }))
-            rows.append(row("Carga restante", amount(system, "remaining_ah", "Ah")))
-            rows.append(row("Capacidad a plena carga", amount(system, "full_capacity_ah", "Ah")))
+            rows.append(row(tr("Módulos presentes"), system.double("modules_present").map { present in plain(present) + (total.map { " / " + plain($0) } ?? "") }))
+            rows.append(row(tr("Carga restante"), amount(system, "remaining_ah", "Ah")))
+            rows.append(row(tr("Capacidad a plena carga"), amount(system, "full_capacity_ah", "Ah")))
         }
         return rows.compactMap { $0 }
     }
