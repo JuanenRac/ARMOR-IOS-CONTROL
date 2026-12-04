@@ -192,10 +192,23 @@ private struct SolarMarks: View {
     }
 }
 
+/// A row of the details: a long value wraps below its label instead of pushing it out.
+private struct DetailLine: View {
+    @EnvironmentObject var model: AppModel
+    let row: DetailRow
+    var body: some View {
+        VStack(alignment: .leading) {
+            Text(row.title(model.translator)).font(.caption2).foregroundColor(Theme.muted)
+            Text(row.value(model.translator)).font(.footnote).foregroundColor(row.warn ? Theme.amber : .white)
+        }.accessibilityElement(children: .combine)
+    }
+}
+
 private struct InverterSection: View {
     @EnvironmentObject var model: AppModel
     let device: SolarDevice
     let reading: SolarInverterReading
+    @State private var showDetails = false
 
     var body: some View {
         let r = reading
@@ -230,6 +243,15 @@ private struct InverterSection: View {
             }
             if !r.warnings.isEmpty {
                 Label(r.warnings.map(SolarText.warning).joined(separator: ", "), systemImage: "exclamationmark.triangle.fill").font(.caption).foregroundColor(Theme.amber)
+            }
+            if !r.details.isEmpty {
+                Button(showDetails ? model.tr("Ocultar detalles") : model.tr("Ver detalles")) { showDetails.toggle() }
+                if showDetails {
+                    ForEach(r.details, id: \.title) { section in
+                        Text(model.tr(section.title)).font(.subheadline.weight(.semibold))
+                        ForEach(Array(section.rows.enumerated()), id: \.offset) { _, row in DetailLine(row: row) }
+                    }
+                }
             }
             if !device.example { InverterHistoryCharts(device: device) }
         }.listRowBackground(Theme.surface)
@@ -312,6 +334,10 @@ private struct SolarBatterySection: View {
                     ValueLine(label: model.tr("Diferencia media entre celdas en las últimas cargas completas"), value: charges.suffix(5).map { String($0.meanGapMv) + " mV" }.joined(separator: " \u{00B7} "))
                 }
             }
+            if !r.absent.isEmpty || r.modulesAbsent > 0 {
+                Text(model.trf("Módulos que han dejado de responder: %s", r.absent.isEmpty ? String(r.modulesAbsent) : r.absent.map { String($0) }.joined(separator: ", "))).font(.caption).foregroundColor(Theme.danger)
+            }
+            ForEach(Array(r.details.enumerated()), id: \.offset) { _, row in DetailLine(row: row) }
             ForEach(SolarText.composition(r.stack), id: \.code) { warning in
                 Text(compositionLine(warning.code, warning.modules, r.stack)).font(.caption2).foregroundColor(Theme.amber)
             }
@@ -362,7 +388,7 @@ private struct SolarBatterySection: View {
 
     private func eventRow(_ item: LoggedEvent) -> some View {
         let e = item.event
-        var words: [String] = [e.voltageState]
+        var words: [String] = [e.baseState, e.voltageState, e.currentState, e.temperatureState, e.coulombState]
         if !e.powerEvents.isEmpty { words.append(model.tr("Eventos de potencia") + " " + e.powerEvents) }
         if !e.batteryEvents.isEmpty { words.append(model.tr("Eventos de batería") + " " + e.batteryEvents) }
         if !e.systemFault.isEmpty { words.append(model.tr("Fallo del sistema") + " " + e.systemFault) }

@@ -47,6 +47,8 @@ public struct SolarInverterReading: Equatable, Sendable {
     public var manufacturer: String = "", manufacturerDeduced: Bool = false
     /// The energy the inverter counts itself; nil when it said none.
     public var energy: EnergyCounters? = nil
+    /// Everything else the unit tells (its settings, factory values, options, the battery it hears), as titled rows.
+    public var details: [DetailSection] = []
 }
 
 /// The energy an inverter counts, in watt-hours: of its panels and of its load, today, this month, this year and in all.
@@ -109,6 +111,7 @@ public struct SolarModule: Equatable, Sendable {
 public struct SolarEvent: Equatable, Sendable {
     public let index: Int
     public let time: String, voltageState: String, powerEvents: String, batteryEvents: String, systemFault: String
+    public var baseState: String = "", currentState: String = "", temperatureState: String = "", coulombState: String = ""
 }
 
 /// An entry of the log with the module it belongs to and the moment (milliseconds since 1970) the server saw it.
@@ -132,6 +135,11 @@ public struct SolarBatteryReading: Equatable, Sendable {
     public let fullEstimated: Bool
     public var manufacturer: String = "", manufacturerDeduced: Bool = false
     public var stackSays: StackSays? = nil
+    /// The switches of the BMS and what the first battery counts of the stack, as rows.
+    public var details: [DetailRow] = []
+    /// The numbers of the batteries that stopped answering, and how many the node counts out.
+    public var absent: [Int] = []
+    public var modulesAbsent = 0
     /// Watts at the battery: positive while charging.
     public var powerW: Double? { if let voltageV, let currentA { return voltageV * currentA }; return nil }
 }
@@ -247,7 +255,8 @@ public enum SolarParser {
             let module = item.has("n") ? item.int("n", -1) : -1
             if module < 1 || e.str("time").isEmpty { return nil }
             return LoggedEvent(module: module, seenAt: item.int("seen_at"), event: SolarEvent(index: e.int("index"), time: e.str("time"), voltageState: e.str("voltage_state"), powerEvents: e.str("power_events"),
-                                                                                              batteryEvents: e.str("battery_events"), systemFault: e.str("system_fault")))
+                                                                                              batteryEvents: e.str("battery_events"), systemFault: e.str("system_fault"), baseState: e.str("base_state"), currentState: e.str("current_state"),
+                                                                                              temperatureState: e.str("temperature_state"), coulombState: e.str("coulomb_state")))
         }
     }
 
@@ -267,7 +276,7 @@ public enum SolarParser {
                                     batteryV: r.double("battery_v"), batteryA: r.double("battery_a"), batteryPercent: r.double("battery_percent"), pvV: r.double("pv_v"), pvA: r.double("pv_a"), pvW: r.double("pv_w"), heatsinkC: r.double("heatsink_c"),
                                     acCharging: r.bool("ac_charging"), pvCharging: r.bool("pv_charging"), loadOn: r.bool("load_on"), warnings: strings(r["warnings"]),
                                     pv2V: r.double("pv2_v"), pv2A: r.double("pv2_a"), pv2W: r.double("pv2_w"), units: units, totalOutW: r.double("total_out_w"),
-                                    manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", energy: energy(r))
+                                    manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", energy: energy(r), details: SolarDetail.inverter(r))
     }
 
     private static func energy(_ r: JSON) -> EnergyCounters? {
@@ -314,7 +323,8 @@ public enum SolarParser {
                             temperatureMaxC: r.double("temperature_max_c"), cellMinV: r.double("cell_min_v"), cellMaxV: r.double("cell_max_v"), socPercent: whole(r, "soc_percent"), alarm: r.bool("alarm"),
                             capacityAh: r.double("capacity_ah"), fullCapacityAh: full, energyKwh: r.double("energy_kwh"), cycles: whole(r, "cycles"),
                             stack: stack, healthPercent: whole(r, "health_percent"), fullEstimated: each != nil,
-                            manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", stackSays: stackSays(r.object("bms_system")))
+                            manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", stackSays: stackSays(r.object("bms_system")),
+                            details: SolarDetail.battery(r), absent: SolarDetail.absent(r), modulesAbsent: r.int("modules_absent"))
     }
 }
 

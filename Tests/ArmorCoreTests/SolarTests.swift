@@ -70,6 +70,24 @@ final class SolarTests: XCTestCase {
         XCTAssertEqual(r.units.count, 2)
         XCTAssertEqual(r.units[1].faultCode, "05")
         XCTAssertEqual(r.totalOutW, 420)
+        // everything else the unit tells becomes titled rows; nothing it did not say does
+        let full = SolarDetail.inverter(json("""
+        {"serial":"X1","bus_v":395.5,"warnings_known":false,"ratings":{"output_priority":"sbu","max_charge_a":60},"options_on":["buzzer"],
+         "defaults":{"battery_type":"agm"},"bms":{"connected":true,"stop_charge":true},"units":[{"unit":0,"mode":"line","out_va":900}]}
+        """))
+        XCTAssertEqual(full.map(\.title), ["Datos del equipo", "Sistema en paralelo", "Ajustes del equipo", "Ajustes de fábrica del equipo", "La batería según la oye el inversor"])
+        let spanish = Translator(language: "es", loader: { _ in [:] })
+        XCTAssertEqual(full[0].rows.map { $0.value(spanish) }, ["X1", "395.5 V", "desconocidos"])
+        XCTAssertEqual(full[2].rows.map { $0.value(spanish) }, ["60 A", "Sol, luego batería, luego red", "Zumbador"])
+        XCTAssertEqual(full[4].rows.map { $0.value(spanish) }, ["Sí"])
+        XCTAssertTrue(SolarDetail.inverter(json("{}")).isEmpty)
+        // a battery that stopped answering is told, with the switches of the BMS
+        let quiet = json("""
+        {"protecting":true,"charge_mos":0,"discharge_mos":1,"bms_system":{"modules_total":8,"modules_present":7},"stack":[{"n":1,"present":true},{"n":2,"present":false,"absent":true},{"n":3,"present":false}]}
+        """)
+        XCTAssertEqual(SolarDetail.absent(quiet), [2])
+        XCTAssertEqual(SolarDetail.battery(quiet).map { $0.value(spanish) }, ["0 / 1", "7 / 8"])
+        XCTAssertTrue(SolarDetail.battery(quiet)[0].warn)
     }
 
     func testABatteryKeepsOnlyTheModulesThatAreThereItsCellsItsCountersAndItsDay() throws {
