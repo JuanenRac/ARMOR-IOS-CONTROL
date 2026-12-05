@@ -45,6 +45,8 @@ public struct SolarInverterReading: Equatable, Sendable {
     public let totalOutW: Double?
     /// Who made it ("" when not known) and whether its protocol or model tells it instead of the equipment.
     public var manufacturer: String = "", manufacturerDeduced: Bool = false
+    /// The configured output source priority (utility_first, solar_first, sbu); "" when the unit did not say.
+    public var outputPriority: String = ""
     /// The energy the inverter counts itself; nil when it said none.
     public var energy: EnergyCounters? = nil
     /// Everything else the unit tells (its settings, factory values, options, the battery it hears), as titled rows.
@@ -276,7 +278,7 @@ public enum SolarParser {
                                     batteryV: r.double("battery_v"), batteryA: r.double("battery_a"), batteryPercent: r.double("battery_percent"), pvV: r.double("pv_v"), pvA: r.double("pv_a"), pvW: r.double("pv_w"), heatsinkC: r.double("heatsink_c"),
                                     acCharging: r.bool("ac_charging"), pvCharging: r.bool("pv_charging"), loadOn: r.bool("load_on"), warnings: strings(r["warnings"]),
                                     pv2V: r.double("pv2_v"), pv2A: r.double("pv2_a"), pv2W: r.double("pv2_w"), units: units, totalOutW: r.double("total_out_w"),
-                                    manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", energy: energy(r), details: SolarDetail.inverter(r))
+                                    manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", outputPriority: r.object("ratings")?.str("output_priority") ?? "", energy: energy(r), details: SolarDetail.inverter(r))
     }
 
     private static func energy(_ r: JSON) -> EnergyCounters? {
