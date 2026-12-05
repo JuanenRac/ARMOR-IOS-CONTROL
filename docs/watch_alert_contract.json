@@ -24,7 +24,7 @@
     }
   },
   "types": {
-    "toWatch": ["relay", "alert", "alert_clear"],
+    "toWatch": ["relay", "alert", "alert_clear", "solar"],
     "toPhone": ["alert_ack"]
   },
   "valid": [
@@ -34,9 +34,14 @@
     {"type": "alert", "protocolVersion": 1, "alertId": "n_2", "severity": "info", "title": "Armed", "text": "The system is armed.", "needsAck": false, "ttlSeconds": 5},
     {"type": "alert", "protocolVersion": 1, "alertId": "w", "severity": "warning", "title": "Camera", "text": "A camera stopped answering.", "needsAck": false, "ttlSeconds": 600},
     {"type": "alert_clear", "protocolVersion": 1, "alertId": "al-001"},
-    {"type": "alert_ack", "protocolVersion": 1, "alertId": "al-001"}
+    {"type": "alert_ack", "protocolVersion": 1, "alertId": "al-001"},
+    {"type": "solar", "protocolVersion": 1, "title": "House fed from", "text": "Solar\nPV total 1.2 kW\nBattery 81 %", "ttlSeconds": 600}
   ],
   "invalid": [
+    {"why": "solar view without a title", "type": "solar", "protocolVersion": 1, "text": "Solar", "ttlSeconds": 60},
+    {"why": "solar view with a blank text", "type": "solar", "protocolVersion": 1, "title": "t", "text": " ", "ttlSeconds": 60},
+    {"why": "solar view with a text over 160 characters", "type": "solar", "protocolVersion": 1, "title": "t", "text": {"repeat": "x", "count": 161}, "ttlSeconds": 60},
+    {"why": "solar view with a time to live over 600 seconds", "type": "solar", "protocolVersion": 1, "title": "t", "text": "x", "ttlSeconds": 601},
     {"why": "no type", "protocolVersion": 1, "enabled": true},
     {"why": "unknown type", "type": "alert_now", "protocolVersion": 1, "alertId": "a"},
     {"why": "another protocol version", "type": "relay", "protocolVersion": 2, "enabled": true},

@@ -12,7 +12,7 @@ final class SolarState: ObservableObject {
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
-        if let value = try? await model.controller.api.solar(origin) { overview = value }
+        if let value = try? await model.controller.api.solar(origin) { overview = value; model.sendSolarToWatch(value) }
         if let value = try? await model.controller.api.refusedBatteries(origin) { refused = value }
         if let value = try? await model.controller.api.solarExtras(origin) { extras = value }
     }
@@ -223,10 +223,17 @@ private struct InverterSection: View {
                 SolarMarks(device: device)
             }
             if !r.manufacturer.isEmpty { ValueLine(label: model.tr("Fabricante"), value: r.manufacturer + (r.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : "")) }
-            ValueLine(label: model.tr("Red"), value: SolarText.volts(r.gridV) + " · " + SolarText.hertz(r.gridHz))
+            let ac = SolarSupply.hasAcSide(r)
+            ValueLine(label: model.tr("La casa se alimenta de"), value: model.tr(SolarSupply.phrase(SolarSupply.house(r, stale: device.stale))))
+            ValueLine(label: model.tr("Prioridad de la fuente de salida"), value: SolarDetail.priorityPhrase(r.outputPriority).map { model.tr($0) } ?? "—")
+            ValueLine(label: model.tr("Entrada de red"), value: ac ? SolarText.volts(r.gridV) + " · " + SolarText.hertz(r.gridHz) : "—")
+            ValueLine(label: model.tr("Salida AC"), value: ac ? SolarText.volts(r.outV) + " · " + SolarText.hertz(r.outHz) : "—")
             ValueLine(label: model.tr("Consumo"), value: SolarText.watts(r.outW) + " · " + SolarText.percent(r.loadPercent))
-            ValueLine(label: model.tr("Paneles"), value: SolarText.watts(r.pvW) + " · " + SolarText.volts(r.pvV, 0))
-            if let second = r.pv2W { ValueLine(label: model.tr("Segunda entrada"), value: SolarText.watts(second) + " · " + SolarText.volts(r.pv2V, 0)) }
+            ForEach(SolarSupply.pvFields(r), id: \.field) { field in
+                ValueLine(label: model.trf("Campo FV %s", field.field), value: SolarText.volts(field.volts) + " · " + SolarText.amps(field.amps) + " · " + SolarText.watts(field.watts))
+            }
+            ValueLine(label: model.tr("Total FV"), value: SolarText.watts(r.pvW))
+            ValueLine(label: model.tr("Energía solar de hoy"), value: r.energy?.pvTodayWh.map { String(format: "%.2f kWh", $0 / 1000) } ?? "—")
             ValueLine(label: model.tr("Batería"), value: SolarText.percent(r.batteryPercent) + " · " + SolarText.volts(r.batteryV, 2) + " · " + SolarText.amps(r.batteryA),
                       color: socColor(r.batteryPercent.map { Int($0.rounded()) }))
             ValueLine(label: model.tr("Temperatura"), value: SolarText.celsius(r.heatsinkC))

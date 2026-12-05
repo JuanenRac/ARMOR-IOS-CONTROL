@@ -64,6 +64,9 @@ public enum SolarDetail {
         "lcd_return_default": tr("La pantalla vuelve a la primera página"), "overload_restart": tr("Reinicio tras sobrecarga"), "temperature_restart": tr("Reinicio tras sobrecalentamiento"),
         "lcd_backlight": tr("Luz de la pantalla"), "source_interrupt_alarm": tr("Aviso al fallar la fuente principal"), "fault_record": tr("Registro de fallos"),
     ]
+    /// The wording of a source priority, as a phrase to translate; nil for a value without one.
+    public static func priorityPhrase(_ value: String) -> String? { choices[value] }
+
     private static func choice(_ label: String, _ json: JSON, _ key: String) -> DetailRow? {
         said(json, key).map { value in DetailRow(label, [choices[value].map { DetailPart(phrase: $0) } ?? DetailPart(text: value == "agm" ? "AGM" : value)]) }
     }

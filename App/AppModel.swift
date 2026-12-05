@@ -495,6 +495,13 @@ final class AppModel: ObservableObject {
         return (try? await controller.api.acknowledgeAlarm(origin, id: alarmId)) != nil
     }
 
+    /// The very short solar view of the watch, only while the option of the watch is on.
+    func sendSolarToWatch(_ overview: SolarOverview) {
+        guard watchRelayOn, let message = WatchRelay.solarMessage(overview, { self.tr($0) }) else { return }
+        WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: WatchRelay.relayMessage(true))
+        WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: message)
+    }
+
     func setWatchRelay(_ on: Bool) {
         watchRelayOn = on
         WatchRelay.setEnabled(prefs, on)
