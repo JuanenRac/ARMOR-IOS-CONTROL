@@ -118,6 +118,7 @@ final class AppModel: ObservableObject {
         PresenceMonitor.shared.onWord = { [weak self] word in await self?.tellPresence(word) }
         PresenceMonitor.shared.onAuthorization = { [weak self] in Task { @MainActor in self?.objectWillChange.send() } }
         PresenceMonitor.shared.apply()
+        shareNoticeSettings()
     }
 
     // MARK: reminder on leaving home
@@ -125,6 +126,21 @@ final class AppModel: ObservableObject {
     private var presenceStore: PresenceStore { PresenceStore(prefs) }
     var presenceEnabled: Bool { presenceStore.enabled }
     var presenceShare: Bool { presenceStore.share }
+    // MARK: hiding the text of the notices
+
+    var noticeTextHidden: Bool { NoticeText.hidden(prefs) }
+    /// False when the signature of this installation lacks the app group: the extension then cannot read the switch, and a push that arrives with the app closed keeps its text.
+    var noticeGroupAvailable: Bool { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: NoticeText.appGroup) != nil }
+    func setNoticeTextHidden(_ on: Bool) { NoticeText.setHidden(prefs, on); shareNoticeSettings(); objectWillChange.send() }
+
+    /// Copies what the notification service extension needs to the app group.
+    private func shareNoticeSettings() {
+        guard let defaults = UserDefaults(suiteName: NoticeText.appGroup) else { return }
+        let shared = PreferencesStore(defaults)
+        NoticeText.setHidden(shared, NoticeText.hidden(prefs))
+        shared.put("language", language)
+    }
+
     // MARK: picture in the notice of a camera
 
     private var noticePhotoStore: NoticePhotoStore { NoticePhotoStore(prefs) }
@@ -438,8 +454,9 @@ final class AppModel: ObservableObject {
         for message in WatchRelay.messages(for: notice, enabled: watchRelayOn && decision != .hide) { WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: message) }
         if decision == .hide { return }
         let content = UNMutableNotificationContent()
-        content.title = notice.title
-        content.body = notice.text
+        let words = NoticeText.shown(title: notice.title, body: notice.text, hidden: noticeTextHidden, translator: translator)
+        content.title = words.title
+        content.body = words.body
         content.threadIdentifier = "armor-alarms"
         if let category = NoticeActions.category(alarmId: notice.alarmId, cameraId: notice.cameraId) { content.categoryIdentifier = category; content.userInfo = NoticeActions.userInfo(alarmId: notice.alarmId, cameraId: notice.cameraId) }
         let critical = notice.severity == "critical"
@@ -458,7 +475,7 @@ final class AppModel: ObservableObject {
         let request = UNNotificationRequest(identifier: "armor-\(notice.id)", content: content, trigger: nil)   // the event id: a push for the same event replaces it
         UNUserNotificationCenter.current().add(request)
         // The picture of the camera, when the person asked for it: the notice is shown at once and replaced, without sound, by the same notice with the picture if the server gives it.
-        if let camera = notice.cameraId, NoticePhoto.wanted(enabled: noticePhotoEnabled, notice: notice) {
+        if let camera = notice.cameraId, !noticeTextHidden, NoticePhoto.wanted(enabled: noticePhotoEnabled, notice: notice) {
             Task { [weak self] in
                 guard let self, let attachment = await self.noticePhotoAttachment(camera), let again = content.mutableCopy() as? UNMutableNotificationContent else { return }
                 again.attachments = [attachment]; again.sound = nil; again.interruptionLevel = .passive
@@ -620,6 +637,7 @@ final class AppModel: ObservableObject {
         translator.select(code)
         language = translator.language
         prefs.put("language", language)
+        shareNoticeSettings()
     }
 
     /// Changing the lock itself asks the lock first: turning it on proves it works on this phone, turning it off proves it is the person.
