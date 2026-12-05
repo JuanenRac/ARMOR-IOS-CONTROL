@@ -22,14 +22,14 @@
   <img src="https://img.shields.io/badge/Language-Swift-f05138.svg" alt="Language">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-586%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-588%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**Honesty check - what runs today:** the rules of the app (server link, parsing, choice of address, lock of the phone, vault of the session, trust in the certificate, alarm policy, use cases, MJPEG cutting) are the Swift package `ArmorCore`, covered by 586 unit tests that run with `swift test` on macOS or Linux, and `tools/ios_lint.py` checks the structure, the eight language tables and the contract without a Mac. What is **not** proven yet: the SwiftUI screens and the parts that need an iPhone (Face ID, Keychain, certificate rules, live camera, push through Firebase) have not been built in Xcode or run on a device. The app also runs from end to end against a simulated server and a simulated watch, cuts and failures included (evidence: simulator).
+**Honesty check - what runs today:** the rules of the app (server link, parsing, choice of address, lock of the phone, vault of the session, trust in the certificate, alarm policy, use cases, MJPEG cutting) are the Swift package `ArmorCore`, covered by 588 unit tests that run with `swift test` on macOS or Linux, and `tools/ios_lint.py` checks the structure, the eight language tables and the contract without a Mac. What is **not** proven yet: the SwiftUI screens and the parts that need an iPhone (Face ID, Keychain, certificate rules, live camera, push through Firebase) have not been built in Xcode or run on a device. The app also runs from end to end against a simulated server and a simulated watch, cuts and failures included (evidence: simulator).
 
 ---
 
@@ -41,7 +41,7 @@
 | Maturity | Scaffolding |
 | Role | iPhone operator client for ARMOR-SERVER (family: Clients, parent: ARMOR-SERVER) |
 | Stack | Swift 5.9+ / SwiftUI, iOS 16+ |
-| Tests | 586 (`swift test`) |
+| Tests | 588 (`swift test`) |
 | Languages | 8 (1425 phrases per language, checked by `ios_lint.py`) |
 | Runs on | An iPhone with iOS 16+; the tests run on macOS or Linux |
 | On real hardware | Not run on an iPhone or an Apple Watch yet; the rules are tested on Linux and the app runs against a simulated server and watch |
@@ -59,7 +59,7 @@ Each line is one part of this repository and the light says how far it is today.
 | Area | State | What it means here |
 |---|---|---|
 | Software | 🟡 | The rules of the app are a Swift package (`ArmorCore`) and the SwiftUI app is built for the simulator by the CI on macOS; it has not run on an iPhone. |
-| Tests | 🟡 | 586 unit tests pass with `swift test` on macOS or Linux, and `tools/ios_lint.py` checks the structure, the eight language tables and the contract without a Mac; no test runs on a device. |
+| Tests | 🟡 | 588 unit tests pass with `swift test` on macOS or Linux, and `tools/ios_lint.py` checks the structure, the eight language tables and the contract without a Mac; no test runs on a device. |
 | Interface | 🟠 | The SwiftUI screens are built for the simulator by the CI on macOS but have not been run on an iPhone. |
 | Hardware | 🟠 | It has not run on an iPhone or an Apple Watch; the app runs end to end against a simulated server and a simulated watch, cuts and failures included (evidence: simulator), and the test on a real iPhone and watch is still pending. |
 | Security | 🟠 | The lock of the phone, the session vault and the trust in the certificate are rules tested on Linux; Face ID, the Keychain and the certificate rules have not run on a device. |
@@ -84,6 +84,7 @@ Each line is one part of this repository and the light says how far it is today.
 * **The configurator of a node, inside the app:** More > Set up nodes opens the node's own web page (by its address on the home network, or through the server from anywhere), restricted to that node. Saving a file from the page (the export of the settings) is not ported yet. When the server serves node panels from an origin of their own, the app asks it for a one-use ticket and opens the panel there, confirming your identity if the server asks for it.
 * **The devices that connect, and the radar plan:** *Alarms > Connections* lists the devices and apps the server has seen; *More > Radar* draws the site as Studio designed it, in 2D, with the people the radars follow (the 3D view of the Android app is not ported yet).
 * **Presence and a picture in the notice (both off until you choose):** a switch lets the phone tell the server only the word *home* or *away* when it crosses the circle of the reminder on leaving (the place never leaves the phone; the server needs its option "Presence by person" on); another adds the still picture of a camera that stopped answering to its notice, asked of your own server and never through a push service.
+* **Hiding the text of the notices (off until you choose):** a notice then only says there is a new one, also with the phone unlocked; the text and the picture are seen on opening the app. For the pushes that arrive with the app closed a notification service extension does it, and it needs a signature with the app group. Not tried on an iPhone.
 * **Update the machine from the phone (administrators):** More > Update the machine shows whether the server and the helper allow it (off by default: nothing is offered while the switch is off), lists the programs that can be updated, previews the installed and the published versions with a single-use plan and a countdown, and applies it after you type the project name, with your proof of identity and the administrator's one-time code; the steps and the log of the job are followed live and every refusal of the server is said in plain words.
 * **Arming modes of the server (Away, Home, Night):** while the server has the arming modes on (Studio, Configuration > Security), the arm button of the status screen opens a picker to arm in a mode, switch between them or disarm; a mode with nothing assigned asks to be confirmed, a change to a mode that defends less asks for the PIN like a disarm, and the status shows the mode in force. Arming from disarmed first runs the check before arming, as a plain arm does. With the modes off the app arms and disarms as before. It follows the Android app; the code and its tests are written and were not compiled or tried on an iPhone.
 * **Solar, batteries and the electrical network, for administrators and operators:** More > Solar shows the sums (sun, consumption, state of charge, grid) and every inverter and battery with its numbers, cells, counters and event log; More > Electrical shows the grid input, the circuits and the DC buses with the transfer switches; More > Battery maintenance (administrators only) offers the simple operations on a Pylontech battery in two steps (the node checks, the screen shows exactly what will be done, and it is written only after the serial number is typed again). Screens ask again every few seconds, at a pace kept in a configuration file. It follows the Android app; the code and its tests are written and were not compiled or tried on an iPhone. Each battery module shows its state in icon, word and colour and every one of its cells (voltage and bar), with a soft pulse on a fault that stays still with Reduce Motion.
@@ -152,7 +153,7 @@ In the app: the two addresses, *Remember me*, the lock of the phone and the lang
 **Requirements:** a Mac with Xcode 15+ and iOS 16+ to build the app; Swift 5.9+ (macOS or Linux) for the tests; Python 3.11 for the checks.
 
 ```sh
-swift test                  # 586 tests of ArmorCore (macOS or Linux)
+swift test                  # 588 tests of ArmorCore (macOS or Linux)
 python tools/ios_lint.py    # structure, eight languages, contract (any system)
 xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on a Mac)
 ```
@@ -187,7 +188,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | The alarm policy and the alarm codes |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, batteries, electrical network and the client calls |
 
-The 586 tests run with fixtures of a real server. `tools/ios_lint.py` passes without a Mac: 120 Swift files, 1425 phrases in 8 languages, 81 server paths. No test runs on a device.
+The 588 tests run with fixtures of a real server. `tools/ios_lint.py` passes without a Mac: 120 Swift files, 1425 phrases in 8 languages, 81 server paths. No test runs on a device.
 
 ## 🏗️ Build & Release
 
@@ -214,11 +215,12 @@ The Xcode project is generated from `project.yml` with XcodeGen: choose a signin
 ARMOR-IOS-CONTROL/
 ├── Sources/ArmorCore/                   the rules of the app: a Swift package
 ├── App/                                 the SwiftUI screens and the parts that need an iPhone
-├── Tests/                               586 tests and fixtures of a real server
+├── Tests/                               588 tests and fixtures of a real server
 ├── docs/                                the guides of this repository
 ├── tools/                               the shared CI checks and project tooling
 ├── .github/                             CI workflow, issue and pull-request templates
 ├── images/                              banner, icon and the two pictures of this README
+├── NoticeService/                       the service that hides the text of a push when asked
 ├── Radar/                               the radar page of the weather screen
 ├── armor.project.json                   manifest: version, role, maturity, build command
 ├── CHANGELOG.md                         what changed in each version

@@ -22,14 +22,14 @@
   <img src="https://img.shields.io/badge/Language-Swift-f05138.svg" alt="Lenguaje">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Idiomas">
-  <img src="https://img.shields.io/badge/Tests-586%20passing-2ea44f.svg" alt="Pruebas">
+  <img src="https://img.shields.io/badge/Tests-588%20passing-2ea44f.svg" alt="Pruebas">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Versión">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Madurez">
 </p>
 
 ---
 
-**Comprobación de honestidad - qué funciona hoy:** las reglas de la app (enlace con el servidor, lectura de las respuestas, elección de dirección, bloqueo del teléfono, caja de la sesión, confianza en el certificado, política de alarmas, casos de uso, corte del MJPEG) son el paquete Swift `ArmorCore`, cubierto por 586 pruebas unitarias que se ejecutan con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las ocho tablas de idiomas y el contrato sin Mac. Lo que **no** está demostrado todavía: las pantallas SwiftUI y las partes que necesitan un iPhone (Face ID, llavero, reglas de certificado, cámara en vivo, push con Firebase) no se han compilado en Xcode ni ejecutado en un dispositivo. La app también funciona de punta a punta contra un servidor simulado y un reloj simulado, con cortes y fallos incluidos (evidencia: simulador).
+**Comprobación de honestidad - qué funciona hoy:** las reglas de la app (enlace con el servidor, lectura de las respuestas, elección de dirección, bloqueo del teléfono, caja de la sesión, confianza en el certificado, política de alarmas, casos de uso, corte del MJPEG) son el paquete Swift `ArmorCore`, cubierto por 588 pruebas unitarias que se ejecutan con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las ocho tablas de idiomas y el contrato sin Mac. Lo que **no** está demostrado todavía: las pantallas SwiftUI y las partes que necesitan un iPhone (Face ID, llavero, reglas de certificado, cámara en vivo, push con Firebase) no se han compilado en Xcode ni ejecutado en un dispositivo. La app también funciona de punta a punta contra un servidor simulado y un reloj simulado, con cortes y fallos incluidos (evidencia: simulador).
 
 ---
 
@@ -41,7 +41,7 @@
 | Madurez | Andamiaje |
 | Función | Cliente de operador para iPhone de ARMOR-SERVER (familia: Clients, padre: ARMOR-SERVER) |
 | Tecnología | Swift 5.9+ / SwiftUI, iOS 16+ |
-| Pruebas | 586 (`swift test`) |
+| Pruebas | 588 (`swift test`) |
 | Idiomas | 8 (1425 frases por idioma, comprobadas por `ios_lint.py`) |
 | Funciona en | Un iPhone con iOS 16+; las pruebas corren en macOS o Linux |
 | En hardware real | Aún no se ha ejecutado en un iPhone ni en un Apple Watch; las reglas se prueban en Linux y la app funciona contra un servidor y un reloj simulados |
@@ -59,7 +59,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 | Área | Estado | Qué significa aquí |
 |---|---|---|
 | Software | 🟡 | Las reglas de la app son un paquete Swift (`ArmorCore`) y la app SwiftUI se compila para el simulador en la CI de macOS; no ha funcionado en un iPhone. |
-| Pruebas | 🟡 | Pasan 586 pruebas unitarias con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las tablas de los ocho idiomas y el contrato sin un Mac; ninguna prueba se ejecuta en un dispositivo. |
+| Pruebas | 🟡 | Pasan 588 pruebas unitarias con `swift test` en macOS o Linux, y `tools/ios_lint.py` comprueba la estructura, las tablas de los ocho idiomas y el contrato sin un Mac; ninguna prueba se ejecuta en un dispositivo. |
 | Interfaz | 🟠 | Las pantallas SwiftUI se compilan para el simulador en la CI de macOS pero no se han ejecutado en un iPhone. |
 | Hardware | 🟠 | No ha funcionado en un iPhone ni en un Apple Watch; la app funciona de punta a punta contra un servidor simulado y un reloj simulado, con cortes y fallos incluidos (evidencia: simulador), y la prueba en un iPhone y un reloj reales sigue pendiente. |
 | Seguridad | 🟠 | El bloqueo del teléfono, la caja de la sesión y la confianza en el certificado son reglas probadas en Linux; Face ID, el llavero y las reglas del certificado no se han ejecutado en un dispositivo. |
@@ -84,6 +84,7 @@ Cada línea es una parte de este repositorio y la luz dice hasta dónde llega ho
 * **El configurador de un nodo, dentro de la app:** Más > Configurar nodos abre la página propia del nodo (por su dirección en la red de casa, o a través del servidor desde cualquier sitio), limitada a ese nodo. Guardar un archivo desde la página (la exportación de los ajustes) aún no está portado. Cuando el servidor sirve los paneles de los nodos desde un origen propio, la app le pide un billete de un solo uso y abre el panel allí, confirmando tu identidad si el servidor lo pide.
 * **Los dispositivos que se conectan y el plano del radar:** *Alarmas > Conexiones* lista los dispositivos y apps que el servidor ha visto; *Más > Radar* dibuja el sitio como lo diseñó Studio, en 2D, con las personas que siguen los radares (la vista 3D de la app de Android aún no está portada).
 * **Presencia y foto en el aviso (ambos apagados hasta que los actives):** un interruptor deja que el móvil diga al servidor solo la palabra *en casa* o *fuera* al cruzar el círculo del recordatorio al salir (el lugar nunca sale del móvil; el servidor necesita activar su opción «Presencia por persona»); otro añade al aviso de una cámara que dejó de responder su foto, pedida a tu propio servidor y nunca a través de un servicio de push.
+* **Ocultar el texto de los avisos (apagado hasta que lo actives):** el aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app. Para los push que llegan con la app cerrada lo hace una extensión de servicio de notificaciones, que necesita una firma con el grupo de apps. Sin probar en un iPhone.
 * **Actualizar el equipo desde el móvil (administradores):** Más > Actualizar el equipo muestra si el servidor y el ayudante lo permiten (apagado por defecto: con el interruptor apagado no ofrece nada), lista los programas que se pueden actualizar, enseña una vista previa con la versión instalada y la publicada y un plan de un solo uso con cuenta atrás, y lo aplica tras teclear el nombre del proyecto, con tu prueba de identidad y el código de un solo uso del administrador; los pasos y el registro del trabajo se siguen en vivo y cada rechazo del servidor se dice con palabras claras.
 * **Modos de armado del servidor (Fuera, En casa, Noche):** mientras el servidor tiene los modos de armado activados (Studio, Configuración > Seguridad), el botón de armar de la pantalla de estado abre un selector para armar en un modo, cambiar de uno a otro o desarmar; un modo sin nada asignado pide confirmación, un cambio a un modo que defiende menos pide el PIN como desarmar, y el estado muestra el modo en vigor. Armar desde desarmado ejecuta antes la comprobación previa al armado, como un armado normal. Con los modos apagados la app arma y desarma como antes. Sigue a la app de Android; el código y sus pruebas están escritos y no se compilaron ni se probaron en un iPhone.
 * **Solar, baterías y red eléctrica, para administradores y operadores:** Más > Solar muestra las sumas (sol, consumo, estado de carga, red) y cada inversor y batería con sus números, celdas, contadores y registro de eventos; Más > Eléctrica muestra la entrada de red, los circuitos y los buses de continua con las conmutaciones; Más > Mantenimiento de baterías (solo administradores) ofrece las operaciones sencillas sobre una batería Pylontech en dos pasos (el nodo comprueba, la pantalla muestra exactamente lo que se hará y solo se escribe tras teclear de nuevo el número de serie). Las pantallas preguntan de nuevo cada pocos segundos, a un ritmo guardado en un fichero de configuración. Sigue a la app de Android; el código y sus pruebas están escritos y no se compilaron ni se probaron en un iPhone. Cada módulo de batería muestra su estado en icono, palabra y color y todas sus celdas (tensión y barra), con un parpadeo suave en los fallos que queda quieto con Reducir movimiento.
@@ -152,7 +153,7 @@ En la app: las dos direcciones, *Recordarme*, el bloqueo del teléfono y el idio
 **Requisitos:** un Mac con Xcode 15+ e iOS 16+ para compilar la app; Swift 5.9+ (macOS o Linux) para las pruebas; Python 3.11 para las comprobaciones.
 
 ```sh
-swift test                  # 586 tests of ArmorCore (macOS or Linux)
+swift test                  # 588 tests of ArmorCore (macOS or Linux)
 python tools/ios_lint.py    # structure, eight languages, contract (any system)
 xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on a Mac)
 ```
@@ -187,7 +188,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La política de alarmas y los códigos de alarma |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solar, baterías, red eléctrica y las llamadas del cliente |
 
-Las 586 pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 120 ficheros Swift, 1425 frases en 8 idiomas, 81 rutas del servidor. Ninguna prueba corre en un dispositivo.
+Las 588 pruebas usan datos de un servidor real. `tools/ios_lint.py` pasa sin Mac: 120 ficheros Swift, 1425 frases en 8 idiomas, 81 rutas del servidor. Ninguna prueba corre en un dispositivo.
 
 ## 🏗️ Compilación y publicación
 
@@ -214,11 +215,12 @@ El proyecto de Xcode se genera desde `project.yml` con XcodeGen: elige un equipo
 ARMOR-IOS-CONTROL/
 ├── Sources/ArmorCore/                   las reglas de la app: un paquete Swift
 ├── App/                                 las pantallas SwiftUI y las partes que necesitan un iPhone
-├── Tests/                               586 pruebas y datos de un servidor real
+├── Tests/                               588 pruebas y datos de un servidor real
 ├── docs/                                las guías de este repositorio
 ├── tools/                               las comprobaciones de CI compartidas y las herramientas del proyecto
 ├── .github/                             flujo de CI y plantillas de issues y pull requests
 ├── images/                              banner, icono y las dos imágenes de este README
+├── NoticeService/                       el servicio que oculta el texto de un aviso push si se pide
 ├── Radar/                               la página del radar de la pantalla del tiempo
 ├── armor.project.json                   manifiesto: versión, rol, madurez, comando de build
 ├── CHANGELOG.md                         qué cambió en cada versión
