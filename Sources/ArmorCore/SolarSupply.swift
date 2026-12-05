@@ -39,6 +39,26 @@ public enum SolarSupply {
         }
     }
 
+    /// The mode as the inverter reports it: the finer one when the reading has one the app knows, else the common one.
+    public static func shownMode(_ r: SolarInverterReading) -> String {
+        ["bypass", "charging", "hybrid", "eco", "battery_test"].contains(r.reportedMode) ? r.reportedMode : r.mode
+    }
+
+    /// The output current and whether it is approximate (apparent power over voltage, when the unit gives none); nil when it cannot be told.
+    public static func outputAmps(_ r: SolarInverterReading) -> (amps: Double, approximate: Bool)? {
+        if !hasAcSide(r) { return nil }
+        if let amps = r.outA { return (amps, false) }
+        guard let volts = r.outV, let va = r.outVa, volts >= 50, !(va == 0 && (r.outW ?? 0) > 0) else { return nil }
+        return (va / volts, true)
+    }
+
+    /// Output volts, amperes and hertz in one line; a dash for a unit with no AC side.
+    public static func outputText(_ r: SolarInverterReading) -> String {
+        if !hasAcSide(r) { return "—" }
+        let amps = outputAmps(r).map { ($0.approximate ? "≈ " : "") + SolarText.amps($0.amps) } ?? "-- A"
+        return SolarText.volts(r.outV) + " · " + amps + " · " + SolarText.hertz(r.outHz)
+    }
+
     /// One entry per panel field: the second exists only when the reading names its voltage. pvW is the sum of both.
     public static func pvFields(_ r: SolarInverterReading) -> [PvField] {
         let second = r.pv2V != nil

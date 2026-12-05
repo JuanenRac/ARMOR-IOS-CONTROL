@@ -47,6 +47,9 @@ public struct SolarInverterReading: Equatable, Sendable {
     public var manufacturer: String = "", manufacturerDeduced: Bool = false
     /// The configured output source priority (utility_first, solar_first, sbu); "" when the unit did not say.
     public var outputPriority: String = ""
+    /// The finer mode the inverter reports (bypass, charging, hybrid, eco, battery_test; "" when none) and its output current, only where the unit gives it.
+    public var reportedMode: String = ""
+    public var outA: Double? = nil
     /// The energy the inverter counts itself; nil when it said none.
     public var energy: EnergyCounters? = nil
     /// Everything else the unit tells (its settings, factory values, options, the battery it hears), as titled rows.
@@ -274,11 +277,14 @@ public enum SolarParser {
     private static func inverter(_ r: JSON) -> SolarInverterReading {
         let mode = r.str("mode", "unknown")
         let units = r.objects("units").map { SolarUnit(unit: $0.int("unit"), mode: $0.str("mode", "unknown"), serial: $0.str("serial"), faultCode: $0.str("fault_code"), outW: $0.double("out_w"), loadPercent: $0.double("load_percent"), batteryV: $0.double("battery_v")) }
-        return SolarInverterReading(mode: mode, gridV: r.double("grid_v"), gridHz: r.double("grid_hz"), outV: r.double("out_v"), outHz: r.double("out_hz"), outVa: r.double("out_va"), outW: r.double("out_w"), loadPercent: r.double("load_percent"),
+        var reading = SolarInverterReading(mode: mode, gridV: r.double("grid_v"), gridHz: r.double("grid_hz"), outV: r.double("out_v"), outHz: r.double("out_hz"), outVa: r.double("out_va"), outW: r.double("out_w"), loadPercent: r.double("load_percent"),
                                     batteryV: r.double("battery_v"), batteryA: r.double("battery_a"), batteryPercent: r.double("battery_percent"), pvV: r.double("pv_v"), pvA: r.double("pv_a"), pvW: r.double("pv_w"), heatsinkC: r.double("heatsink_c"),
                                     acCharging: r.bool("ac_charging"), pvCharging: r.bool("pv_charging"), loadOn: r.bool("load_on"), warnings: strings(r["warnings"]),
                                     pv2V: r.double("pv2_v"), pv2A: r.double("pv2_a"), pv2W: r.double("pv2_w"), units: units, totalOutW: r.double("total_out_w"),
                                     manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", outputPriority: r.object("ratings")?.str("output_priority") ?? "", energy: energy(r), details: SolarDetail.inverter(r))
+        reading.reportedMode = r.str("reported_mode")
+        reading.outA = r.double("out_a")
+        return reading
     }
 
     private static func energy(_ r: JSON) -> EnergyCounters? {
@@ -410,6 +416,11 @@ public enum SolarText {
         case "fault": return t.tr("Avería")
         case "power_saving": return t.tr("Ahorro de energía")
         case "shutdown": return t.tr("Apagado")
+        case "bypass": return t.tr("Bypass")
+        case "charging": return t.tr("Cargando de la red")
+        case "hybrid": return t.tr("Híbrido")
+        case "eco": return t.tr("Modo ECO")
+        case "battery_test": return t.tr("Prueba de batería")
         default: return t.tr("Sin dato")
         }
     }

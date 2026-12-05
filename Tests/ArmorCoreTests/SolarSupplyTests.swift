@@ -28,6 +28,18 @@ final class SolarSupplyTests: XCTestCase {
         XCTAssertEqual(SolarSupply.pvFields(try reading(["pv2_v": 130, "pv2_a": 1.5, "pv2_w": 200])), [PvField(field: 1, volts: 150, amps: 4, watts: 400), PvField(field: 2, volts: 130, amps: 1.5, watts: 200)])
         XCTAssertEqual(SolarSupply.pvFields(try reading(["pv_w": 100, "pv2_v": 130, "pv2_w": 200])).first?.watts, 0)
         XCTAssertEqual(try reading(["ratings": ["output_priority": "sbu"]]).outputPriority, "sbu")
+        // the mode walks through what the inverter reports; without it, or with a new word, the common one stays
+        for mode in ["bypass", "charging", "hybrid", "eco", "battery_test"] { XCTAssertEqual(SolarSupply.shownMode(try reading(["reported_mode": mode])), mode) }
+        XCTAssertEqual(SolarSupply.shownMode(try reading()), "line")
+        XCTAssertEqual(SolarSupply.shownMode(try reading(["reported_mode": "something_new"])), "line")
+        // the output current: the unit's own, else apparent power over voltage, else not told
+        XCTAssertEqual(SolarSupply.outputAmps(try reading(["out_a": 3.2, "out_va": 900]))?.amps, 3.2)
+        XCTAssertEqual(SolarSupply.outputAmps(try reading(["out_va": 1150]))?.approximate, true)
+        XCTAssertEqual(SolarSupply.outputAmps(try reading(["out_va": 1150]))?.amps, 5)
+        XCTAssertNil(SolarSupply.outputAmps(try reading()))
+        XCTAssertNil(SolarSupply.outputAmps(try reading(["out_va": 0, "out_w": 300])))
+        XCTAssertNil(SolarSupply.outputAmps(try reading(["out_v": 12, "out_va": 100])))
+        XCTAssertEqual(SolarSupply.outputText(try reading(["grid_v": 0, "grid_hz": 0, "out_v": 0, "out_hz": 0, "out_a": 1])), "—")
     }
 }
 
