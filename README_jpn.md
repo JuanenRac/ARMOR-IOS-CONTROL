@@ -22,14 +22,14 @@
   <img src="https://img.shields.io/badge/Language-Swift-f05138.svg" alt="Language">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-586%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-588%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.1-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**正直さのチェック - 今日動いているもの:** アプリのルール（サーバー接続、応答の解析、アドレスの選択、端末ロック、セッションの保管庫、証明書の信頼、警報ポリシー、ユースケース、MJPEG の切り出し）は Swift パッケージ `ArmorCore` にあり、macOS または Linux で `swift test` により実行される 586 件の単体テストでカバーされています。`tools/ios_lint.py` は Mac なしで構造、8 言語の表、契約を検査します。**まだ**証明されていないもの：SwiftUI の画面と iPhone が必要な部分（Face ID、キーチェーン、証明書ルール、ライブカメラ、Firebase 経由のプッシュ）は、Xcode でのビルドも実機での実行もしていません。また、アプリは模擬サーバーと模擬ウォッチを相手に、切断や障害も含めて端から端まで動きます（証拠：シミュレーター）。
+**正直さのチェック - 今日動いているもの:** アプリのルール（サーバー接続、応答の解析、アドレスの選択、端末ロック、セッションの保管庫、証明書の信頼、警報ポリシー、ユースケース、MJPEG の切り出し）は Swift パッケージ `ArmorCore` にあり、macOS または Linux で `swift test` により実行される 588 件の単体テストでカバーされています。`tools/ios_lint.py` は Mac なしで構造、8 言語の表、契約を検査します。**まだ**証明されていないもの：SwiftUI の画面と iPhone が必要な部分（Face ID、キーチェーン、証明書ルール、ライブカメラ、Firebase 経由のプッシュ）は、Xcode でのビルドも実機での実行もしていません。また、アプリは模擬サーバーと模擬ウォッチを相手に、切断や障害も含めて端から端まで動きます（証拠：シミュレーター）。
 
 ---
 
@@ -41,7 +41,7 @@
 | 成熟度 | 足場段階 |
 | 役割 | ARMOR-SERVER 用の iPhone オペレーター向けクライアント（ファミリー：Clients、親：ARMOR-SERVER） |
 | 技術 | Swift 5.9+ / SwiftUI, iOS 16+ |
-| テスト | 586 (`swift test`) |
+| テスト | 588 (`swift test`) |
 | 言語 | 8（言語ごとに 1425 フレーズ、`ios_lint.py` が検査） |
 | 動作環境 | iOS 16+ の iPhone。テストは macOS または Linux で実行 |
 | 実機での確認 | iPhone や Apple Watch ではまだ実行していません。ルールは Linux でテスト済みで、アプリは模擬サーバーと模擬ウォッチを相手に動きます |
@@ -59,7 +59,7 @@
 | 領域 | 状態 | ここでの意味 |
 |---|---|---|
 | ソフトウェア | 🟡 | アプリの規則は Swift パッケージ（`ArmorCore`）で、SwiftUI アプリは macOS の CI でシミュレーター向けにビルドされますが、iPhone では動かしていません。 |
-| テスト | 🟡 | 586 件のユニットテストが macOS または Linux の `swift test` で通り、`tools/ios_lint.py` が Mac なしで構造、8 言語の表、契約を確認します。実機で動くテストはありません。 |
+| テスト | 🟡 | 588 件のユニットテストが macOS または Linux の `swift test` で通り、`tools/ios_lint.py` が Mac なしで構造、8 言語の表、契約を確認します。実機で動くテストはありません。 |
 | インターフェース | 🟠 | SwiftUI の画面は macOS の CI でシミュレーター向けにビルドされますが、iPhone での実行はしていません。 |
 | ハードウェア | 🟠 | iPhone や Apple Watch 上ではまだ動かしていません。アプリは模擬サーバーと模擬ウォッチを相手に、切断や障害も含めて端から端まで動きます（証拠：シミュレーター）。実機の iPhone とウォッチでの試験は未実施です。 |
 | セキュリティ | 🟠 | 端末のロック、セッションの保管庫、証明書の信頼は Linux でテストした規則です。Face ID、キーチェーン、証明書の規則は実機では動かしていません。 |
@@ -84,6 +84,7 @@
 * **アプリ内のノード設定画面：** 「その他 > ノードを設定」は、ノード自身の Web ページ（ホームネットワーク上のアドレス、またはサーバー経由でどこからでも）を、そのノードに限定して開きます。ページからのファイル保存（設定のエクスポート）はまだ移植していません。サーバーがノードのパネルを専用のオリジンから配信する場合、アプリは使い捨てのチケットを取得してそこでパネルを開き、サーバーが求めれば本人確認を行います。
 * **接続する端末とレーダーの平面図：** 「アラーム > 接続」はサーバーが見た端末とアプリを一覧し、「その他 > レーダー」は Studio で設計したサイトを 2D で描き、レーダーが追跡している人を表示します（Android アプリの 3D 表示はまだ移植していません）。
 * **在宅状況と通知の写真（選ぶまでどちらもオフ）：** スイッチをオンにすると、外出時のリマインダーの円をまたぐときに、スマートフォンがサーバーへ「在宅」か「外出」という言葉だけを伝えます（場所がスマートフォンの外へ出ることはなく、サーバー側で「人ごとの在宅状況」オプションをオンにする必要があります）。別のスイッチは応答しなくなったカメラの通知に静止画を付け、写真はプッシュサービスを経由せず自分のサーバーに要求します。
+* **通知の本文を隠す（選ぶまでオフ）：** 電話のロックを解除していても、通知には新しいお知らせがあることだけが表示されます。本文と画像はアプリを開くと見られます。警報の読み上げも、新しい通知があることだけを伝えます。アプリを閉じているときに届くプッシュは通知サービス拡張が処理し、アプリグループを含む署名が必要です。iPhone では未確認です。
 * **スマートフォンから本体を更新（管理者）:** その他 > 本体を更新 は、サーバーとヘルパーが許可しているかを表示します（既定ではオフ。スイッチがオフの間は何も提示しません）。更新できるプログラムを一覧し、インストール済みと公開済みのバージョンを 1 回限りのプランとカウントダウン付きでプレビューし、プロジェクト名を入力したうえで、本人確認と管理者のワンタイムコードとともに実行します。ジョブの手順とログはリアルタイムで追え、サーバーの拒否理由はすべて分かりやすい言葉で表示されます。
 * **サーバーの警戒モード（外出・在宅・夜間）:** サーバーで警戒モードが有効（Studio の 設定 > セキュリティ）のとき、状態画面の警戒ボタンがモードの選択画面を開き、モードを選んで警戒したり、切り替えたり、解除したりできます。何も割り当てられていないモードは確認を求め、守る範囲が狭いモードへの切り替えは解除と同じようにPINを求め、状態画面には適用中のモードが表示されます。解除状態からの警戒では、通常の警戒と同じく、先に警戒前の確認を行います。モードがオフならアプリはこれまでどおり警戒と解除だけを行います。 Android アプリに準拠しており、コードとテストは書かれていますが、コンパイルも iPhone での動作確認も行っていません。
 * **管理者とオペレーター向けの太陽光、バッテリー、電力網:** その他 > 太陽光 には合計（太陽、消費、充電状態、系統）と、各インバーターとバッテリーの値、セル、カウンター、イベントログが表示されます。その他 > 電気 には系統入力、回路、切替スイッチ付きの直流バスが表示されます。その他 > バッテリーメンテナンス（管理者のみ）では、Pylontech バッテリーの簡単な操作を2段階で行います（ノードが確認し、画面が実行内容を正確に示し、シリアル番号を再入力した後にのみ書き込みます）。画面は数秒ごとに再取得し、その間隔は設定ファイルに保存されています。Android アプリに準拠しており、コードとテストは書かれていますが、コンパイルも iPhone での動作確認も行っていません。バッテリーの各モジュールは状態をアイコン・言葉・色で示し、すべてのセルを電圧とバーで表示します。故障時は穏やかに点滅し、「視差効果を減らす」が有効なら静止します。
@@ -152,7 +153,7 @@ ARMOR-IOS-CONTROL は、[ARMOR-STUDIO](https://github.com/JuanenRac/ARMOR-STUDIO
 **必要なもの:** アプリのビルドには Xcode 15+ と iOS 16+ の Mac、テストには Swift 5.9+（macOS または Linux）、検査には Python 3.11。
 
 ```sh
-swift test                  # 586 tests of ArmorCore (macOS or Linux)
+swift test                  # 588 tests of ArmorCore (macOS or Linux)
 python tools/ios_lint.py    # structure, eight languages, contract (any system)
 xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on a Mac)
 ```
@@ -187,7 +188,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | アラームポリシーとアラームコード |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太陽光、バッテリー、電力網、クライアントの呼び出し |
 
-586 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 120、8 言語の 1425 フレーズ、サーバーパス 81。実機で動くテストはありません。
+588 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 120、8 言語の 1425 フレーズ、サーバーパス 81。実機で動くテストはありません。
 
 ## 🏗️ ビルドとリリース
 
@@ -214,11 +215,12 @@ Xcode プロジェクトは XcodeGen で `project.yml` から生成します。�
 ARMOR-IOS-CONTROL/
 ├── Sources/ArmorCore/                   アプリのルール：Swift パッケージ
 ├── App/                                 SwiftUI 画面と iPhone が必要な部分
-├── Tests/                               586 件のテストと実サーバーのデータ
+├── Tests/                               588 件のテストと実サーバーのデータ
 ├── docs/                                このリポジトリのガイド
 ├── tools/                               共通の CI チェックとプロジェクトツール
 ├── .github/                             CI ワークフローと Issue・Pull Request のテンプレート
 ├── images/                              バナー、アイコン、この README の 2 つの図
+├── NoticeService/                       設定時にプッシュの本文を隠すサービス
 ├── Radar/                               天気画面のレーダーページ
 ├── armor.project.json                   マニフェスト：バージョン、役割、成熟度、ビルドコマンド
 ├── CHANGELOG.md                         各バージョンの変更点

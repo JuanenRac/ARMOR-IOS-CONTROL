@@ -1527,5 +1527,9 @@
  "Módulos presentes": "在位模块",
  "Carga restante": "剩余容量",
  "Capacidad a plena carga": "满充容量",
- "Módulos que han dejado de responder: %s": "停止应答的模块：%s"
+ "Módulos que han dejado de responder: %s": "停止应答的模块：%s",
+ "Nuevo aviso": "新通知",
+ "Ocultar el texto de los avisos": "隐藏通知内容",
+ "El aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app.": "即使手机已解锁，通知也只提示有新通知；打开应用后才能看到内容和图片。",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "此安装无法应用于应用关闭时收到的通知：签名中不包含应用组。"
 }
