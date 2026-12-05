@@ -30,3 +30,19 @@ final class SolarSupplyTests: XCTestCase {
         XCTAssertEqual(try reading(["ratings": ["output_priority": "sbu"]]).outputPriority, "sbu")
     }
 }
+
+/// The very short view of the watch: a message of the contract, only of what is being read now.
+final class WatchSolarMessageTests: XCTestCase {
+    private func overview(_ extra: String) throws -> SolarOverview {
+        let text = "{\"devices\":[{\"node_id\":\"a\",\"device\":\"b\",\"kind\":\"inverter\",\(extra)\"reading\":{\"mode\":\"line\",\"grid_v\":230,\"load_on\":true,\"pv_w\":900}}],\"waiting\":[]}"
+        let json = try XCTUnwrap(JSONSerialization.jsonObject(with: Data(text.utf8)) as? JSON)
+        return SolarParser.overview(json)
+    }
+
+    func testTheViewOfOneInverterFitsTheLimitsAndAnExampleIsNotSent() throws {
+        let message = try XCTUnwrap(WatchRelay.solarMessage(try overview(""), { $0 }))
+        XCTAssertTrue(message.contains("\"type\":\"solar\""))
+        XCTAssertNil(WatchRelay.solarMessage(try overview("\"example\":true,"), { $0 }))
+        XCTAssertNil(WatchRelay.solarMessage(try overview("\"stale\":true,"), { $0 }))
+    }
+}

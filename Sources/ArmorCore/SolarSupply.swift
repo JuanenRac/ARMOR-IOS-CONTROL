@@ -8,6 +8,9 @@ public struct PvField: Equatable, Sendable {
 }
 
 public enum SolarSupply {
+    /// Marks the phrases of this file for the translation tables.
+    private static func tr(_ es: String) -> String { es }
+
     /// A unit with no AC side (a charge controller, a shunt) tells zero, or nothing, for all four.
     public static func hasAcSide(_ r: SolarInverterReading) -> Bool {
         [r.gridV, r.gridHz, r.outV, r.outHz].contains { ($0 ?? 0) != 0 }
@@ -22,6 +25,18 @@ public enum SolarSupply {
         if let out = r.outV, out < 50 { return .off }
         if (r.pvW ?? 0) <= 20 { return .battery }
         return (r.batteryA ?? 0) < -1 ? .solarBattery : .solar
+    }
+
+    /// The phrase of a supply, to translate; a dash when it cannot be told.
+    public static func phrase(_ supply: HouseSupply) -> String {
+        switch supply {
+        case .grid: return tr("Red (bypass)")
+        case .solar: return tr("Solar")
+        case .solarBattery: return tr("Solar y batería")
+        case .battery: return tr("Batería")
+        case .off: return tr("Salida apagada")
+        case .unknown: return "—"
+        }
     }
 
     /// One entry per panel field: the second exists only when the reading names its voltage. pvW is the sum of both.

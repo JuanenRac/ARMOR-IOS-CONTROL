@@ -12,7 +12,7 @@ final class SolarState: ObservableObject {
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
-        if let value = try? await model.controller.api.solar(origin) { overview = value }
+        if let value = try? await model.controller.api.solar(origin) { overview = value; model.sendSolarToWatch(value) }
         if let value = try? await model.controller.api.refusedBatteries(origin) { refused = value }
         if let value = try? await model.controller.api.solarExtras(origin) { extras = value }
     }
@@ -210,17 +210,6 @@ private struct InverterSection: View {
     let reading: SolarInverterReading
     @State private var showDetails = false
 
-    private func supplyText(_ supply: HouseSupply) -> String {
-        switch supply {
-        case .grid: return model.tr("Red (bypass)")
-        case .solar: return model.tr("Solar")
-        case .solarBattery: return model.tr("Solar y batería")
-        case .battery: return model.tr("Batería")
-        case .off: return model.tr("Salida apagada")
-        case .unknown: return "—"
-        }
-    }
-
     var body: some View {
         let r = reading
         let modelName = SolarText.model(device.model)
@@ -235,7 +224,7 @@ private struct InverterSection: View {
             }
             if !r.manufacturer.isEmpty { ValueLine(label: model.tr("Fabricante"), value: r.manufacturer + (r.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : "")) }
             let ac = SolarSupply.hasAcSide(r)
-            ValueLine(label: model.tr("La casa se alimenta de"), value: supplyText(SolarSupply.house(r, stale: device.stale)))
+            ValueLine(label: model.tr("La casa se alimenta de"), value: model.tr(SolarSupply.phrase(SolarSupply.house(r, stale: device.stale))))
             ValueLine(label: model.tr("Prioridad de la fuente de salida"), value: SolarDetail.priorityPhrase(r.outputPriority).map { model.tr($0) } ?? "—")
             ValueLine(label: model.tr("Entrada de red"), value: ac ? SolarText.volts(r.gridV) + " · " + SolarText.hertz(r.gridHz) : "—")
             ValueLine(label: model.tr("Salida AC"), value: ac ? SolarText.volts(r.outV) + " · " + SolarText.hertz(r.outHz) : "—")

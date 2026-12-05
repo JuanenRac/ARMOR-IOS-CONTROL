@@ -50,6 +50,8 @@ public enum WatchRelay {
     public static let otherTtlSeconds = 120
 
     private static let idMax = 64
+    /// Marks the phrases of this file for the translation tables.
+    private static func tr(_ es: String) -> String { es }
     private static let enabledKey = "watch_relay"
 
     /// The alerts that can still be confirmed from the watch.
@@ -102,6 +104,23 @@ public enum WatchRelay {
         guard enabled, let alert = alertMessage(notice) else { return [] }
         if let alarm = notice.alarmId, validId(alarm) { sent.remember(alertId: alertId(of: notice), alarmId: alarm, ttlSeconds: ttl(of: notice)) }
         return [relayMessage(true), alert]
+    }
+
+    /// The very short solar view for the watch: where the house is fed from, the panels, the energy of the day and the battery of one inverter, or a line per inverter. Only what is being read now
+    /// (no example, nothing old); nil when there is nothing to say. Display only. `translate` turns a Spanish phrase into the language of the person.
+    public static func solarMessage(_ overview: SolarOverview, _ translate: (String) -> String) -> String? {
+        let live = overview.devices.filter { $0.inverter != nil && !$0.stale && !$0.example }
+        guard let first = live.first, let r = first.inverter else { return nil }
+        var lines: [String]
+        if live.count == 1 {
+            lines = [translate(SolarSupply.phrase(SolarSupply.house(r, stale: false))), translate(tr("Total FV")) + " " + SolarText.watts(r.pvW)]
+            if let today = r.energy?.pvTodayWh { lines.append(translate(tr("Energía solar de hoy")) + " " + String(format: "%.2f kWh", today / 1000)) }
+            lines.append(translate(tr("Batería")) + " " + SolarText.percent(r.batteryPercent))
+        } else {
+            lines = live.compactMap { device in device.inverter.map { device.name + ": " + translate(SolarSupply.phrase(SolarSupply.house($0, stale: false))) + ", " + SolarText.watts($0.pvW) } }
+        }
+        return json(["type": "solar", "protocolVersion": protocolVersion, "title": String(translate(tr("La casa se alimenta de")).prefix(titleMax)),
+                     "text": String(lines.joined(separator: "\n").prefix(textMax)), "ttlSeconds": criticalTtlSeconds])
     }
 
     /// The alert id of a confirmation from the watch, or nil when the text is not one (strict: the type, the version and nothing else that is not expected).
