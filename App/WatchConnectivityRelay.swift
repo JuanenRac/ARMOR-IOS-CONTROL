@@ -14,6 +14,15 @@ final class WatchConnectivityRelay: NSObject, WatchTransport, WCSessionDelegate 
     var isEnabled = false
     /// Acknowledges an alarm with the session of the phone; true when the server took it.
     var acknowledge: ((String) async -> Bool)?
+    /// The watch app came within reach: a chance to give it what it cannot keep (the solar view).
+    var onReachable: (() async -> Void)?
+
+    /// Whether a message sent now would reach the watch app: it has to be paired, installed and live.
+    var canSend: Bool {
+        guard WCSession.isSupported() else { return false }
+        let session = WCSession.default
+        return session.activationState == .activated && session.isPaired && session.isWatchAppInstalled && session.isReachable
+    }
 
     func start() {
         guard WCSession.isSupported() else { return }
@@ -22,13 +31,15 @@ final class WatchConnectivityRelay: NSObject, WatchTransport, WCSessionDelegate 
     }
 
     func send(path: String, payload: String) {
-        guard WCSession.isSupported() else { return }
-        let session = WCSession.default
-        guard session.activationState == .activated, session.isPaired, session.isWatchAppInstalled, session.isReachable else { return }
-        session.sendMessage(["path": path, "text": payload], replyHandler: nil, errorHandler: nil)
+        guard canSend else { return }
+        WCSession.default.sendMessage(["path": path, "text": payload], replyHandler: nil, errorHandler: nil)
     }
 
     func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {}
+
+    func sessionReachabilityDidChange(_ session: WCSession) {
+        if session.isReachable { Task { await onReachable?() } }
+    }
 
     func sessionDidBecomeInactive(_ session: WCSession) {}
 

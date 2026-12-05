@@ -44,5 +44,9 @@ final class WatchSolarMessageTests: XCTestCase {
         XCTAssertTrue(message.contains("\"type\":\"solar\""))
         XCTAssertNil(WatchRelay.solarMessage(try overview("\"example\":true,"), { $0 }))
         XCTAssertNil(WatchRelay.solarMessage(try overview("\"stale\":true,"), { $0 }))
+        // the read away from the Solar screen: at once the first time, then only when half of the life of the view has gone
+        XCTAssertTrue(WatchRelay.solarDue(last: nil, now: 0))
+        XCTAssertFalse(WatchRelay.solarDue(last: 10, now: 10 + WatchRelay.solarEverySeconds - 1))
+        XCTAssertTrue(WatchRelay.solarDue(last: 10, now: 10 + WatchRelay.solarEverySeconds))
     }
 }
