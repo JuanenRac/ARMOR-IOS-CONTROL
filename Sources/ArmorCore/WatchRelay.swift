@@ -123,6 +123,15 @@ public enum WatchRelay {
                      "text": String(lines.joined(separator: "\n").prefix(textMax)), "ttlSeconds": criticalTtlSeconds])
     }
 
+    /// The least time between two reads of the solar equipment made only for the watch: half of the life of the view.
+    public static let solarEverySeconds: TimeInterval = TimeInterval(criticalTtlSeconds / 2)
+
+    /// Whether the solar equipment should be read again for the watch at `now` (a monotonic time in seconds), `last` being the last read or send (nil: none yet).
+    public static func solarDue(last: TimeInterval?, now: TimeInterval) -> Bool {
+        guard let last else { return true }
+        return now - last >= solarEverySeconds
+    }
+
     /// The alert id of a confirmation from the watch, or nil when the text is not one (strict: the type, the version and nothing else that is not expected).
     private struct Ack: Decodable {
         let type: String

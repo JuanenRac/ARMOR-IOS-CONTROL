@@ -63,6 +63,7 @@ final class AppModel: ObservableObject {
     @Published var speaksAlarms = false
     /// The alarms on an Apple Watch (off by default): only the title and the text of a notice the person would see go to a paired watch.
     @Published var watchRelayOn = false
+    private var watchSolarAt: TimeInterval?   // the last read or send of the solar view of the watch
 
     /// A screen asks the person to prove who they are again; the model waits for the answer.
     final class ElevationRequest: Identifiable {
@@ -340,7 +341,7 @@ final class AppModel: ObservableObject {
 
     /// The app that the Firebase file of the installation lets receive pushes: the delegate calls these.
     func installPushHooks() {
-        AppDelegate.onPush = { [weak self] in await self?.refresh() }
+        AppDelegate.onPush = { [weak self] in await self?.refresh(); await self?.refreshSolarForWatch() }
         AppDelegate.onToken = { [weak self] token in Task { @MainActor in self?.prefs.put("push_token", token); await self?.registerPush() } }
     }
 
@@ -358,6 +359,7 @@ final class AppModel: ObservableObject {
         pollTask = Task { [weak self] in
             while !Task.isCancelled {
                 await self?.refresh()
+                await self?.refreshSolarForWatch()
                 let base: Double = (self?.isAway ?? false) ? 10 : 5
                 let seconds = LiveNotices.pollDelay(base: base, lastNotice: self?.lastNoticeAt, now: Date())
                 try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
@@ -424,6 +426,7 @@ final class AppModel: ObservableObject {
         NotificationPresenter.shared.onOpenCamera = { [weak self] id in await self?.openCameraFromNotice(id) }
         WatchConnectivityRelay.shared.isEnabled = watchRelayOn
         WatchConnectivityRelay.shared.acknowledge = { [weak self] alarm in await self?.acknowledgeForWatch(alarm) ?? false }
+        WatchConnectivityRelay.shared.onReachable = { [weak self] in await self?.refreshSolarForWatch(force: true) }
         WatchConnectivityRelay.shared.start()
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
     }
@@ -498,8 +501,19 @@ final class AppModel: ObservableObject {
     /// The very short solar view of the watch, only while the option of the watch is on.
     func sendSolarToWatch(_ overview: SolarOverview) {
         guard watchRelayOn, let message = WatchRelay.solarMessage(overview, { self.tr($0) }) else { return }
+        watchSolarAt = ProcessInfo.processInfo.systemUptime
         WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: WatchRelay.relayMessage(true))
         WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: message)
+    }
+
+    /// The solar view for the watch away from the Solar screen: while the app polls, when a push wakes it and when the watch app comes within reach (`force`). The server is asked only while the
+    /// option is on, the watch app can be reached now and, unless forced, the view is due. iOS gives a closed app no regular time, so nothing else keeps it fresh.
+    func refreshSolarForWatch(force: Bool = false) async {
+        guard watchRelayOn, screen == .main, controller.state.signedIn, WatchConnectivityRelay.shared.canSend, let origin = activeOrigin else { return }
+        let now = ProcessInfo.processInfo.systemUptime
+        guard force || WatchRelay.solarDue(last: watchSolarAt, now: now) else { return }
+        watchSolarAt = now
+        if let overview = try? await controller.api.solar(origin) { sendSolarToWatch(overview) }
     }
 
     func setWatchRelay(_ on: Bool) {
