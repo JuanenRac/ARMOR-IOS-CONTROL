@@ -19,5 +19,7 @@ final class NoticeTextTests: XCTestCase {
         let hidden = NoticeText.shown(title: "Smoke", body: "Kitchen", hidden: true, translator: translator)
         XCTAssertEqual(hidden, NoticeText.Shown(title: "A.R.M.O.R.", body: "New notice"))
         XCTAssertEqual(NoticeText.replacement(Translator(language: "pt")).body, "Novo aviso")
+        XCTAssertEqual(NoticeText.spoken(title: "Smoke", body: "Kitchen", hidden: true, translator: translator), "New notice")
+        XCTAssertEqual(NoticeText.spoken(title: "Smoke", body: "Kitchen", hidden: false, translator: translator), "Smoke. Kitchen")
     }
 }

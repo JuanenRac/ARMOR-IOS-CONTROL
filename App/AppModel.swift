@@ -483,7 +483,7 @@ final class AppModel: ObservableObject {
             }
         }
         if AlarmSpeech.shouldSpeak(decision, enabled: speaksAlarms, voice: voice, severity: notice.severity) {
-            AlarmSpeaker.shared.say("\(notice.title). \(notice.text)", voice: voice, language: language)
+            AlarmSpeaker.shared.say(NoticeText.spoken(title: notice.title, body: notice.text, hidden: noticeTextHidden, translator: translator), voice: voice, language: language)
         }
     }
 

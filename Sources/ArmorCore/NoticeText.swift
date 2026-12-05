@@ -25,4 +25,9 @@ public enum NoticeText {
     public static func shown(title: String, body: String, hidden: Bool, translator: Translator) -> Shown {
         hidden ? replacement(translator) : Shown(title: title, body: body)
     }
+
+    /// What the voice says of a notice: the title and the text, or only the neutral words while the text is hidden.
+    public static func spoken(title: String, body: String, hidden: Bool, translator: Translator) -> String {
+        hidden ? replacement(translator).body : "\(title). \(body)"
+    }
 }
