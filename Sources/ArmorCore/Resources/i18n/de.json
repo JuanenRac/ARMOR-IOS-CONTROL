@@ -1532,5 +1532,9 @@
  "Módulos presentes": "Vorhandene Module",
  "Carga restante": "Restladung",
  "Capacidad a plena carga": "Kapazität bei voller Ladung",
- "Módulos que han dejado de responder: %s": "Module, die nicht mehr antworten: %s"
+ "Módulos que han dejado de responder: %s": "Module, die nicht mehr antworten: %s",
+ "Nuevo aviso": "Neue Meldung",
+ "Ocultar el texto de los avisos": "Text der Meldungen verbergen",
+ "El aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app.": "Die Meldung sagt nur, dass es eine neue gibt, auch bei entsperrtem Telefon; Text und Bild sieht man beim Öffnen der App.",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "Bei dieser Installation gilt dies nicht für Meldungen bei geschlossener App: Die Signatur enthält die App-Gruppe nicht."
 }

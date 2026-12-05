@@ -19,7 +19,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 LANGS = ("en", "de", "fr", "it", "ja", "zh", "pt")
 TABLES = ROOT / "Sources" / "ArmorCore" / "Resources" / "i18n"
-SWIFT_DIRS = (ROOT / "Sources", ROOT / "App")
+SWIFT_DIRS = (ROOT / "Sources", ROOT / "App", ROOT / "NoticeService")
 PHRASE = re.compile(r'\btrf?\(\s*"((?:[^"\\]|\\.)*)"')
 LITERAL = re.compile(r'"((?:[^"\\]|\\.)*)"')
 
@@ -150,6 +150,28 @@ def check_watch(problems: list[str]) -> None:
         text = flow.read_text(encoding="utf-8")
         if "xcodegen generate" in text and "JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH" not in text:
             problems.append(f"{flow.name} makes the Xcode project without fetching ARMOR-WATCH")
+
+
+def check_notice_service(problems: list[str]) -> None:
+    """The notification service extension travels inside the app, with its version and build number, and shares one app group with it."""
+    project = (ROOT / "project.yml").read_text(encoding="utf-8") if (ROOT / "project.yml").is_file() else ""
+    phone, _, rest = project.partition("\n  ArmorNoticeService:\n")
+    service = rest.partition("\n  ARMORTests:\n")[0]
+    if not service or "target: ArmorNoticeService" not in phone:
+        problems.append("project.yml has no ArmorNoticeService target embedded in the ARMOR target")
+        return
+    if "type: app-extension" not in service or "com.apple.usernotifications.service" not in service:
+        problems.append("ArmorNoticeService is not a notification service extension")
+    if "PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios.notices" not in service:
+        problems.append("the bundle identifier of the notice service is not inside the one of the app")
+    for key in ("CFBundleShortVersionString", "MARKETING_VERSION", "CURRENT_PROJECT_VERSION", "CFBundleVersion"):
+        own = re.search(rf'{key}: "([^"]+)"', service)
+        app = re.search(rf'{key}: "([^"]+)"', phone)
+        if not own or not app or own.group(1) != app.group(1):
+            problems.append(f"{key} of the notice service is not the one of the app")
+    group = re.search(r'appGroup = "([^"]+)"', (ROOT / "Sources" / "ArmorCore" / "NoticeText.swift").read_text(encoding="utf-8"))
+    if not group or phone.count(f"[{group.group(1)}]") != 1 or service.count(f"[{group.group(1)}]") != 1:
+        problems.append("the app group of the code is not in the entitlements of the app and of the notice service")
 
 
 # a Swift interpolation, with one level of parentheses inside: \(name) or \(Self.part(id))
@@ -299,6 +321,7 @@ def main() -> int:
     problems: list[str] = []
     check_structure(problems)
     check_watch(problems)
+    check_notice_service(problems)
     check_languages(problems)
     check_contract(problems)
     check_alarm_codes(problems)

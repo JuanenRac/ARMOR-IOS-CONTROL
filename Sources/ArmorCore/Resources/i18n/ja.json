@@ -1532,5 +1532,9 @@
  "Módulos presentes": "接続中のモジュール",
  "Carga restante": "残容量",
  "Capacidad a plena carga": "満充電容量",
- "Módulos que han dejado de responder: %s": "応答しなくなったモジュール: %s"
+ "Módulos que han dejado de responder: %s": "応答しなくなったモジュール: %s",
+ "Nuevo aviso": "新しい通知",
+ "Ocultar el texto de los avisos": "通知の本文を隠す",
+ "El aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app.": "電話のロックを解除していても、通知には新しいお知らせがあることだけが表示されます。本文と画像はアプリを開くと見られます。",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "このインストールでは、アプリを閉じているときに届く通知には適用できません。署名にアプリグループが含まれていません。"
 }

@@ -157,27 +157,27 @@
       "name": "Tests/",
       "span": 1,
       "tree": {
-        "en": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} tests and fixtures of a real server",
-        "es": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} pruebas y datos de un servidor real",
-        "de": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} Tests und Daten eines echten Servers",
-        "fr": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} tests et données d'un vrai serveur",
-        "it": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} test e dati di un server reale",
-        "ja": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} 件のテストと実サーバーのデータ",
-        "zh": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} 个测试和真实服务器的数据",
-        "pt": "{{fact:swift_tests:ARMOR-IOS-CONTROL|586}} testes e dados de um servidor real"
+        "en": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} tests and fixtures of a real server",
+        "es": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} pruebas y datos de un servidor real",
+        "de": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} Tests und Daten eines echten Servers",
+        "fr": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} tests et données d'un vrai serveur",
+        "it": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} test e dati di un server reale",
+        "ja": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} 件のテストと実サーバーのデータ",
+        "zh": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} 个测试和真实服务器的数据",
+        "pt": "{{fact:swift_tests:ARMOR-IOS-CONTROL|588}} testes e dados de um servidor real"
       },
       "rows": [
         {
           "name": "ArmorCoreTests/",
           "desc": {
-            "en": "73 files of tests",
-            "es": "73 ficheros de pruebas",
-            "de": "73 Testdateien",
-            "fr": "73 fichiers de tests",
-            "it": "73 file di test",
-            "ja": "73 個のテストファイル",
-            "zh": "73 个测试文件",
-            "pt": "73 ficheiros de testes"
+            "en": "74 files of tests",
+            "es": "74 ficheros de pruebas",
+            "de": "74 Testdateien",
+            "fr": "74 fichiers de tests",
+            "it": "74 file di test",
+            "ja": "74 個のテストファイル",
+            "zh": "74 个测试文件",
+            "pt": "74 ficheiros de testes"
           }
         }
       ]
@@ -283,6 +283,19 @@
             "ja": "バナー、アイコン、この README の 2 つの図",
             "zh": "横幅、图标和本 README 的两幅图",
             "pt": "faixa, ícone e as duas imagens deste README"
+          }
+        },
+        {
+          "name": "NoticeService/",
+          "desc": {
+            "en": "the service that hides the text of a push when asked",
+            "es": "el servicio que oculta el texto de un aviso push si se pide",
+            "de": "der Dienst, der auf Wunsch den Text eines Pushs verbirgt",
+            "fr": "le service qui masque le texte d'un push sur demande",
+            "it": "il servizio che nasconde il testo di un push su richiesta",
+            "ja": "設定時にプッシュの本文を隠すサービス",
+            "zh": "按设置隐藏推送内容的服务",
+            "pt": "o serviço que oculta o texto de um push quando pedido"
           }
         },
         {

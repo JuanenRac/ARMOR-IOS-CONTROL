@@ -1532,5 +1532,9 @@
  "Módulos presentes": "Módulos presentes",
  "Carga restante": "Carga restante",
  "Capacidad a plena carga": "Capacidade com carga completa",
- "Módulos que han dejado de responder: %s": "Módulos que deixaram de responder: %s"
+ "Módulos que han dejado de responder: %s": "Módulos que deixaram de responder: %s",
+ "Nuevo aviso": "Novo aviso",
+ "Ocultar el texto de los avisos": "Ocultar o texto dos avisos",
+ "El aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app.": "O aviso diz apenas que há um novo, mesmo com o telemóvel desbloqueado; o texto e a fotografia veem-se ao abrir a app.",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "Nesta instalação não se pode aplicar aos avisos que chegam com a app fechada: a assinatura não inclui o grupo de apps."
 }

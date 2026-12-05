@@ -33,12 +33,16 @@ targets:
       # the Apple Watch app travels inside the iPhone app (Embed Watch Content); it stays off until the person turns the option on in the phone
       - target: ArmorWatch
         embed: true
+      # changes a push before it is shown, only to hide its words when the person turned that on
+      - target: ArmorNoticeService
+        embed: true
     # push and time-sensitive notices; critical alerts need a permission Apple grants on request and are not asked for
     entitlements:
       path: Generated/ARMOR.entitlements
       properties:
         aps-environment: development
         com.apple.developer.usernotifications.time-sensitive: true
+        com.apple.security.application-groups: [group.es.electrohobby3d.armor]
     info:
       path: Generated/Info.plist
       properties:
@@ -71,6 +75,34 @@ targets:
         INFOPLIST_KEY_UILaunchScreen_Generation: YES
     scheme:
       testTargets: [ARMORTests, ARMORUITests]
+  ArmorNoticeService:
+    type: app-extension
+    platform: iOS
+    sources:
+      - path: NoticeService
+    dependencies:
+      - package: ArmorCore
+        product: ArmorCore
+    entitlements:
+      path: Generated/NoticeService.entitlements
+      properties:
+        com.apple.security.application-groups: [group.es.electrohobby3d.armor]
+    info:
+      path: Generated/NoticeServiceInfo.plist
+      properties:
+        CFBundleDisplayName: A.R.M.O.R.
+        CFBundleShortVersionString: "0.1.1"
+        CFBundleVersion: "7"
+        CFBundleDevelopmentRegion: es
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.usernotifications.service
+          NSExtensionPrincipalClass: "$(PRODUCT_MODULE_NAME).NotificationService"
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios.notices
+        MARKETING_VERSION: "0.1.1"
+        CURRENT_PROJECT_VERSION: "7"
+        SWIFT_VERSION: "5.9"
   ARMORTests:
     type: bundle.unit-test
     platform: iOS

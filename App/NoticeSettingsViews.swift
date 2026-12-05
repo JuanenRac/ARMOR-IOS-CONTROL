@@ -34,6 +34,9 @@ struct NoticeSettingsView: View {
             Section(footer: Text(model.tr("El móvil le pide la foto de la cámara a tu propio servidor cuando llega el aviso. No pasa por los servidores de Google."))) {
                 row(model.tr("Foto en los avisos de cámara"), note: nil, on: model.noticePhotoEnabled, disabled: settings.muted) { model.setNoticePhotoEnabled($0) }
             }
+            Section(footer: Text(model.noticeGroupAvailable ? "" : model.tr("En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps."))) {
+                row(model.tr("Ocultar el texto de los avisos"), note: model.tr("El aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app."), on: model.noticeTextHidden) { model.setNoticeTextHidden($0) }
+            }
             Section {
                 row(model.tr("Confirmar alarmas solo con el móvil desbloqueado"), note: model.tr("La acción Confirmar de un aviso pide desbloquear el móvil antes."), on: model.confirmNeedsUnlock) { model.setConfirmNeedsUnlock($0) }
             }

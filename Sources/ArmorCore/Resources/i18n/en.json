@@ -1532,5 +1532,9 @@
  "Módulos presentes": "Modules present",
  "Carga restante": "Charge left",
  "Capacidad a plena carga": "Capacity when full",
- "Módulos que han dejado de responder: %s": "Modules that stopped answering: %s"
+ "Módulos que han dejado de responder: %s": "Modules that stopped answering: %s",
+ "Nuevo aviso": "New notice",
+ "Ocultar el texto de los avisos": "Hide the text of the notices",
+ "El aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app.": "The notice only says there is a new one, also with the phone unlocked; the text and the picture are seen on opening the app.",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "In this installation it cannot apply to the notices that arrive with the app closed: the signature does not include the app group."
 }

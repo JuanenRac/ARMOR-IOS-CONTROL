@@ -1532,5 +1532,9 @@
  "Módulos presentes": "Modules présents",
  "Carga restante": "Charge restante",
  "Capacidad a plena carga": "Capacité à pleine charge",
- "Módulos que han dejado de responder: %s": "Modules qui ne répondent plus : %s"
+ "Módulos que han dejado de responder: %s": "Modules qui ne répondent plus : %s",
+ "Nuevo aviso": "Nouvelle notification",
+ "Ocultar el texto de los avisos": "Masquer le texte des notifications",
+ "El aviso solo dice que hay uno nuevo, también con el móvil desbloqueado; el texto y la foto se ven al abrir la app.": "La notification indique seulement qu'il y en a une nouvelle, même téléphone déverrouillé ; le texte et la photo se voient en ouvrant l'application.",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "Sur cette installation, cela ne peut pas s'appliquer aux notifications reçues application fermée : la signature n'inclut pas le groupe d'applications."
 }
