@@ -51,6 +51,24 @@ public struct SolarInverterReading: Equatable, Sendable {
     public var energy: EnergyCounters? = nil
     /// Everything else the unit tells (its settings, factory values, options, the battery it hears), as titled rows.
     public var details: [DetailSection] = []
+    /// The finer mode the unit reports (bypass, charging, hybrid, eco, battery_test), "" when it says no more, and its output current when it says it.
+    public var reportedMode: String = "", outA: Double? = nil
+    /// What the unit measures of the grid (gridW positive while taking from it) and of its battery, and a third panel input.
+    public var gridA: Double? = nil, gridW: Double? = nil, batteryW: Double? = nil, pv3V: Double? = nil, pv3A: Double? = nil, pv3W: Double? = nil
+    /// The panel current is the power over the voltage: the protocol has none.
+    public var pvACalculated: Bool = false
+    /// The required numbers the unit does not have: read as nil (shown as —), never as 0.
+    public var notReported: [String] = []
+}
+
+/// A temperature sensor of a module: bms, cells (label 1-5...), mos, ambient or probe, its reading and the battery's own word for it.
+public struct TemperatureSensor: Equatable, Sendable {
+    public let kind: String, label: String, celsius: Double, state: String
+}
+
+/// The hardware of a module as the shared rules tell it from its model and serial number (always deduced, never what the battery said).
+public struct ModuleHardware: Equatable, Sendable {
+    public var year: Int? = nil, plant: String = "", revision: String = "", board: String = "", part: String = "", cellsSeries: Int? = nil
 }
 
 /// The energy an inverter counts, in watt-hours: of its panels and of its load, today, this month, this year and in all.
@@ -107,6 +125,11 @@ public struct SolarModule: Equatable, Sendable {
     public var leftOut: [String] = []
     /// The cells (0-based) its BMS says it is balancing; empty when none or when the battery does not say which.
     public var cellsBalancing: [Int] = []
+    /// Every temperature sensor with what it measures, and the module's own lowest and highest cell temperature.
+    public var sensors: [TemperatureSensor] = []
+    public var temperatureLowC: Double? = nil, temperatureHighC: Double? = nil
+    /// What the shared rules tell from the model and the serial number; nil when nothing.
+    public var hardware: ModuleHardware? = nil
 }
 
 /// An entry of a battery's event log: the protection fields are the console's own words (a number and a mnemonic), never decoded.
@@ -142,6 +165,8 @@ public struct SolarBatteryReading: Equatable, Sendable {
     /// The numbers of the batteries that stopped answering, and how many the node counts out.
     public var absent: [Int] = []
     public var modulesAbsent = 0
+    /// What the shared rules say is wrong with the mix of modules (cells_mismatch, family_mismatch, master_older, voltage_mismatch).
+    public var mixNotes: [String] = []
     /// Watts at the battery: positive while charging.
     public var powerW: Double? { if let voltageV, let currentA { return voltageV * currentA }; return nil }
 }
@@ -271,7 +296,24 @@ public enum SolarParser {
         return DayCells(modules: modules, bankDeltaV: d.double("bank_delta_v") ?? 0, note: DayGap.parse(d))
     }
 
-    private static func inverter(_ r: JSON) -> SolarInverterReading {
+    private static let requiredNumbers: Set<String> = ["grid_v", "grid_hz", "out_v", "out_hz", "out_va", "out_w", "load_percent", "battery_v", "battery_a", "battery_percent", "pv_v", "pv_a", "pv_w", "heatsink_c"]
+
+    private static func inverter(_ json: JSON) -> SolarInverterReading {
+        // what the unit does not have is taken out before it is read: it is then nil, so "—", and never a 0 that looks measured
+        let notReported = strings(json["not_reported"]).filter { requiredNumbers.contains($0) }
+        var r = json
+        for name in notReported { r.removeValue(forKey: name) }
+        var reading = inverterOf(r)
+        let finer = r.str("reported_mode")
+        reading.reportedMode = ["bypass", "charging", "hybrid", "eco", "battery_test"].contains(finer) ? finer : ""
+        reading.outA = r.double("out_a"); reading.gridA = r.double("grid_a"); reading.gridW = r.double("grid_w"); reading.batteryW = r.double("battery_w")
+        reading.pv3V = r.double("pv3_v"); reading.pv3A = r.double("pv3_a"); reading.pv3W = r.double("pv3_w")
+        reading.pvACalculated = r.str("pv_a_source") == "calculated"
+        reading.notReported = notReported
+        return reading
+    }
+
+    private static func inverterOf(_ r: JSON) -> SolarInverterReading {
         let mode = r.str("mode", "unknown")
         let units = r.objects("units").map { SolarUnit(unit: $0.int("unit"), mode: $0.str("mode", "unknown"), serial: $0.str("serial"), faultCode: $0.str("fault_code"), outW: $0.double("out_w"), loadPercent: $0.double("load_percent"), batteryV: $0.double("battery_v")) }
         return SolarInverterReading(mode: mode, gridV: r.double("grid_v"), gridHz: r.double("grid_hz"), outV: r.double("out_v"), outHz: r.double("out_hz"), outVa: r.double("out_va"), outW: r.double("out_w"), loadPercent: r.double("load_percent"),
@@ -297,6 +339,20 @@ public enum SolarParser {
     }
 
     private static func module(_ m: JSON) -> SolarModule {
+        var module = moduleOf(m)
+        module.sensors = m.objects("temperature_sensors").compactMap { s -> TemperatureSensor? in
+            guard let c = s.double("c"), ["bms", "cells", "mos", "ambient", "probe"].contains(s.str("kind")) else { return nil }
+            return TemperatureSensor(kind: s.str("kind"), label: s.str("label"), celsius: c, state: s.str("state"))
+        }
+        module.temperatureLowC = m.double("temperature_low_c")
+        module.temperatureHighC = m.double("temperature_high_c")
+        if let h = m.object("hardware") {
+            module.hardware = ModuleHardware(year: whole(h, "year"), plant: h.str("plant"), revision: h.str("revision"), board: h.str("board"), part: h.str("part"), cellsSeries: whole(h, "cells_series"))
+        }
+        return module
+    }
+
+    private static func moduleOf(_ m: JSON) -> SolarModule {
         var counters: [String: Int] = [:]
         for (key, value) in (m.object("counters") ?? [:]) {
             if let number = (value as? Int) ?? (value as? Double).map({ Int($0) }), number >= 0 { counters[key] = number }
@@ -321,12 +377,14 @@ public enum SolarParser {
         let stack = r.objects("stack").map(module).filter { $0.present }
         let each: Double? = stack.contains { $0.fullCapacityAh == nil } ? sharedCapacity(stack) : nil
         let full: Double? = each.map { $0 * Double(stack.count) } ?? r.double("full_capacity_ah")
-        return SolarBatteryReading(modules: r.int("modules"), model: r.str("model"), state: r.str("state"), voltageV: r.double("voltage_v"), currentA: r.double("current_a"), temperatureMinC: r.double("temperature_min_c"),
+        var reading = SolarBatteryReading(modules: r.int("modules"), model: r.str("model"), state: r.str("state"), voltageV: r.double("voltage_v"), currentA: r.double("current_a"), temperatureMinC: r.double("temperature_min_c"),
                             temperatureMaxC: r.double("temperature_max_c"), cellMinV: r.double("cell_min_v"), cellMaxV: r.double("cell_max_v"), socPercent: whole(r, "soc_percent"), alarm: r.bool("alarm"),
                             capacityAh: r.double("capacity_ah"), fullCapacityAh: full, energyKwh: r.double("energy_kwh"), cycles: whole(r, "cycles"),
                             stack: stack, healthPercent: whole(r, "health_percent"), fullEstimated: each != nil,
                             manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", stackSays: stackSays(r.object("bms_system")),
                             details: SolarDetail.battery(r), absent: SolarDetail.absent(r), modulesAbsent: r.int("modules_absent"))
+        reading.mixNotes = strings(r["mix_notes"]).filter { ["cells_mismatch", "family_mismatch", "master_older", "voltage_mismatch"].contains($0) }
+        return reading
     }
 }
 
@@ -411,6 +469,53 @@ public enum SolarText {
         case "power_saving": return t.tr("Ahorro de energía")
         case "shutdown": return t.tr("Apagado")
         default: return t.tr("Sin dato")
+        }
+    }
+
+    /// The finer mode the inverter reports, in words; "" when it says none.
+    public static func reportedMode(_ mode: String, _ t: Translator) -> String {
+        switch mode {
+        case "bypass": return t.tr("Bypass")
+        case "charging": return t.tr("Cargando")
+        case "hybrid": return t.tr("Híbrido")
+        case "eco": return t.tr("Eco")
+        case "battery_test": return t.tr("Prueba de batería")
+        default: return ""
+        }
+    }
+
+    /// The name of a temperature sensor: what it measures and its label ("Celdas 1-5").
+    public static func sensorName(_ sensor: TemperatureSensor, _ t: Translator) -> String {
+        let kind: String
+        switch sensor.kind {
+        case "bms": kind = t.tr("Placa BMS")
+        case "cells": kind = t.tr("Celdas")
+        case "mos": kind = t.tr("MOS")
+        case "ambient": kind = t.tr("Ambiente")
+        default: kind = t.tr("Sonda")
+        }
+        return sensor.label.isEmpty ? kind : kind + " " + sensor.label
+    }
+
+    /// The hardware the shared rules tell, as one line (only what is known).
+    public static func hardware(_ h: ModuleHardware, _ t: Translator) -> String {
+        var parts: [String] = []
+        if let year = h.year { parts.append(t.trf("año %s", year)) }
+        if !h.plant.isEmpty { parts.append(t.trf("planta %s", h.plant)) }
+        if !h.revision.isEmpty { parts.append(t.trf("revisión %s", h.revision)) }
+        if !h.board.isEmpty { parts.append(t.trf("placa %s", h.board)) }
+        if !h.part.isEmpty { parts.append(t.trf("chip %s", h.part)) }
+        if let cells = h.cellsSeries { parts.append(t.trf("%s celdas en serie", cells)) }
+        return parts.joined(separator: " · ")
+    }
+
+    /// What is wrong with the mix of a stack, in words.
+    public static func mixNote(_ note: String, _ t: Translator) -> String {
+        switch note {
+        case "cells_mismatch": return t.tr("Módulos con distinto número de celdas en serie")
+        case "family_mismatch": return t.tr("Familias que no deben compartir pila")
+        case "master_older": return t.tr("La maestra es más antigua que otro módulo")
+        default: return t.tr("Módulos de 24 V y 48 V juntos")
         }
     }
 

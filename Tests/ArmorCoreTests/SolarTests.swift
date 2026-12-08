@@ -34,6 +34,34 @@ final class SolarTests: XCTestCase {
         XCTAssertEqual(SolarText.stackLimits(says, t), "al cargar 53.2 V, 50.0 A")
     }
 
+    func testTheViewOfTheSystemTellsWhatIsMeasuredAndNeverAnInventedZero() throws {
+        let r = try XCTUnwrap(SolarParser.device(json("""
+        {"node_id":"a","device":"g","kind":"inverter","reading":{"kind":"inverter","mode":"line","reported_mode":"bypass","grid_v":231,"grid_hz":50,"out_v":0,"out_hz":0,"out_va":0,"out_w":900,
+         "load_percent":0,"battery_v":0,"battery_a":0,"battery_percent":0,"pv_v":300,"pv_a":3,"pv_w":900,"heatsink_c":40,"ac_charging":false,"pv_charging":true,"load_on":true,"warnings":[],
+         "grid_a":3.9,"grid_w":-900,"out_a":4.1,"pv3_v":120,"pv3_w":120,"pv_a_source":"calculated","not_reported":["battery_v","battery_a","battery_percent","out_v","out_hz","serial"]}}
+        """))?.inverter)
+        XCTAssertEqual(r.reportedMode, "bypass")
+        XCTAssertEqual(r.gridW, -900)
+        XCTAssertEqual(r.gridA, 3.9)
+        XCTAssertEqual(r.outA, 4.1)
+        XCTAssertTrue(r.pvACalculated)
+        XCTAssertNil(r.batteryV)
+        XCTAssertNil(r.batteryPercent)
+        XCTAssertNil(r.outV)
+        XCTAssertEqual(r.notReported, ["battery_v", "battery_a", "battery_percent", "out_v", "out_hz"])
+        let stack = try XCTUnwrap(SolarParser.device(json("""
+        {"node_id":"a","device":"b","kind":"battery","reading":{"kind":"battery","modules":1,"mix_notes":["master_older","colour"],"stack":[{"n":1,"present":true,"temperature_low_c":21,"temperature_high_c":23,
+         "temperature_sensors":[{"kind":"bms","c":24},{"kind":"cells","label":"1-5","c":21,"state":"High"},{"kind":"air","c":20}],
+         "hardware":{"source":"deduced_serial","year":2022,"plant":"P","revision":"C2","part":"STM32F107VCT6","cells_series":15}}]}}
+        """))?.battery)
+        XCTAssertEqual(stack.mixNotes, ["master_older"])
+        XCTAssertEqual(stack.stack[0].sensors.count, 2)
+        XCTAssertEqual(stack.stack[0].sensors[1].label, "1-5")
+        XCTAssertEqual(stack.stack[0].temperatureHighC, 23)
+        XCTAssertEqual(stack.stack[0].hardware?.part, "STM32F107VCT6")
+        XCTAssertEqual(stack.stack[0].hardware?.year, 2022)
+    }
+
     func testABatteryThatHasNotSaidItsCapacityCountsAsTheOthersWhenTheyAreAllAlike() throws {
         func overview(_ withSheet: Set<Int>, _ other: String = "") -> SolarOverview {
             let stack = (1...8).map { n -> String in

@@ -171,7 +171,14 @@ struct ModuleSection: View {
                     ForEach(view.cells) { cell in CellTile(cell: cell, stale: device.stale, settings: settings) }
                 }
             }
-            if !module.temperaturesC.isEmpty {
+            if !module.sensors.isEmpty {
+                // every sensor with what it measures: the board, each group of cells, the transistors
+                Text(module.sensors.map { SolarText.sensorName($0, model.translator) + " " + SolarText.celsius($0.celsius) + (!$0.state.isEmpty && $0.state != "Normal" ? " (" + $0.state + ")" : "") }.joined(separator: " · "))
+                    .font(.caption2).foregroundColor(Theme.muted)
+                if let low = module.temperatureLowC, let high = module.temperatureHighC {
+                    Text(model.tr("Mín. / máx. de las celdas") + ": " + SolarText.celsius(low) + " / " + SolarText.celsius(high)).font(.caption2).foregroundColor(Theme.muted)
+                }
+            } else if !module.temperaturesC.isEmpty {
                 Text(model.tr("Sensores: ") + module.temperaturesC.map { SolarText.celsius($0) }.joined(separator: " · ")).font(.caption2).foregroundColor(Theme.muted)
             }
             if let today = device.dayCells?.modules.first(where: { $0.number == module.number }) {
@@ -246,6 +253,7 @@ struct ModuleSection: View {
         if module.chip == "tm4c123" { ValueLine(label: model.tr("Chip"), value: "TM4C123BH6PZI7") }
         if module.chip == "unknown" { ValueLine(label: model.tr("Chip"), value: model.tr("No se puede saber")) }
         if !module.board.isEmpty { ValueLine(label: model.tr("Placa (Board)"), value: module.board) }
+        if let hardware = module.hardware { ValueLine(label: model.tr("Hardware (deducido del número de serie)"), value: SolarText.hardware(hardware, model.translator)) }
         if !module.specification.isEmpty { ValueLine(label: model.tr("Especificación"), value: module.specification) }
         if !module.bootVersion.isEmpty { ValueLine(label: model.tr("Versión de arranque"), value: module.bootVersion) }
         if !module.commVersion.isEmpty { ValueLine(label: model.tr("Versión de comunicación"), value: module.commVersion) }

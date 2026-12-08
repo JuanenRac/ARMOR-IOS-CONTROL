@@ -226,16 +226,18 @@ private struct InverterSection: View {
             let ac = SolarSupply.hasAcSide(r)
             ValueLine(label: model.tr("La casa se alimenta de"), value: model.tr(SolarSupply.phrase(SolarSupply.house(r, stale: device.stale))))
             ValueLine(label: model.tr("Prioridad de la fuente de salida"), value: SolarDetail.priorityPhrase(r.outputPriority).map { model.tr($0) } ?? "—")
-            ValueLine(label: model.tr("Entrada de red"), value: ac ? SolarText.volts(r.gridV) + " · " + SolarText.hertz(r.gridHz) : "—")
-            ValueLine(label: model.tr("Salida AC"), value: ac ? SolarText.volts(r.outV) + " · " + SolarText.hertz(r.outHz) : "—")
+            if !r.reportedMode.isEmpty { ValueLine(label: model.tr("Modo que informa"), value: SolarText.reportedMode(r.reportedMode, model.translator)) }
+            ValueLine(label: model.tr("Entrada de red"), value: ac ? SolarText.volts(r.gridV) + " · " + SolarText.amps(r.gridA) + " · " + SolarText.watts(r.gridW) + " · " + SolarText.hertz(r.gridHz) : "—")
+            ValueLine(label: model.tr("Salida AC"), value: ac ? SolarText.volts(r.outV) + " · " + SolarText.amps(r.outA) + " · " + SolarText.hertz(r.outHz) : "—")
             ValueLine(label: model.tr("Consumo"), value: SolarText.watts(r.outW) + " · " + SolarText.percent(r.loadPercent))
             ForEach(SolarSupply.pvFields(r), id: \.field) { field in
-                ValueLine(label: model.trf("Campo FV %s", field.field), value: SolarText.volts(field.volts) + " · " + SolarText.amps(field.amps) + " · " + SolarText.watts(field.watts))
+                ValueLine(label: model.trf("Campo FV %s", field.field), value: SolarText.volts(field.volts) + " · " + SolarText.amps(field.amps) + (r.pvACalculated ? " (" + model.tr("calculada") + ")" : "") + " · " + SolarText.watts(field.watts))
             }
             ValueLine(label: model.tr("Total FV"), value: SolarText.watts(r.pvW))
             ValueLine(label: model.tr("Energía solar de hoy"), value: r.energy?.pvTodayWh.map { String(format: "%.2f kWh", $0 / 1000) } ?? "—")
-            ValueLine(label: model.tr("Batería"), value: SolarText.percent(r.batteryPercent) + " · " + SolarText.volts(r.batteryV, 2) + " · " + SolarText.amps(r.batteryA),
+            ValueLine(label: model.tr("Batería"), value: SolarText.percent(r.batteryPercent) + " · " + SolarText.volts(r.batteryV, 2) + " · " + SolarText.amps(r.batteryA) + (r.batteryW.map { " · " + SolarText.watts($0) } ?? ""),
                       color: socColor(r.batteryPercent.map { Int($0.rounded()) }))
+            if !r.notReported.isEmpty { ValueLine(label: model.tr("No lo da el equipo"), value: r.notReported.joined(separator: ", ")) }
             ValueLine(label: model.tr("Temperatura"), value: SolarText.celsius(r.heatsinkC))
             if let e = r.energy {
                 if let panels = SolarText.periods(e.pvTodayWh, e.pvMonthWh, e.pvYearWh, e.pvTotalWh, model.translator) { ValueLine(label: model.tr("Energía de los paneles"), value: panels) }
@@ -315,6 +317,7 @@ private struct SolarBatterySection: View {
                 if r.capacityAh != nil { ValueLine(label: model.tr("Capacidad"), value: capacityLine(r)) }
                 if let cycles = r.cycles { ValueLine(label: model.tr("Ciclos"), value: String(cycles)) }
                 if let health = r.healthPercent { ValueLine(label: model.tr("Salud (capacidad frente a nueva)"), value: "\(health) %") }
+                ForEach(r.mixNotes, id: \.self) { note in ValueLine(label: model.tr("Mezcla de módulos"), value: SolarText.mixNote(note, model.translator), color: Theme.amber) }
                 if let says = r.stackSays {
                     if let figures = SolarText.stackFigures(says, model.translator) { ValueLine(label: model.tr("Según la pila"), value: figures) }
                     if let limits = SolarText.stackLimits(says, model.translator) { ValueLine(label: model.tr("Límites recomendados"), value: limits) }
