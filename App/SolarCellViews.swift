@@ -240,8 +240,10 @@ struct ModuleSection: View {
 
     @ViewBuilder private func identityLines(_ module: SolarModule) -> some View {
         if !module.serial.isEmpty { ValueLine(label: model.tr("Número de serie"), value: module.serial) }
-        if module.chip == "newer" { ValueLine(label: model.tr("Chip"), value: model.tr("Chip nuevo")) }
-        if module.chip == "older" { ValueLine(label: model.tr("Chip"), value: model.tr("Chip antiguo")) }
+        // the chip by its name, not the word of the message
+        if module.chip == "newer" { ValueLine(label: model.tr("Chip"), value: model.tr("N32G455VEL7 (serie E2/C3)")) }
+        if module.chip == "older" { ValueLine(label: model.tr("Chip"), value: "STM32F107") }
+        if module.chip == "tm4c123" { ValueLine(label: model.tr("Chip"), value: "TM4C123BH6PZI7") }
         if module.chip == "unknown" { ValueLine(label: model.tr("Chip"), value: model.tr("No se puede saber")) }
         if !module.board.isEmpty { ValueLine(label: model.tr("Placa (Board)"), value: module.board) }
         if !module.specification.isEmpty { ValueLine(label: model.tr("Especificación"), value: module.specification) }

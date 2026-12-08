@@ -97,7 +97,7 @@ public struct SolarModule: Equatable, Sendable {
     public let consoleBaud: Int?
     /// The state of health of each cell, in cell order, and the cells (0-based) the battery's console does not call Normal.
     public let sohCounts: [Int], sohAbnormal: [Int]
-    /// From the console's info: the serial number (private data, never written to a log), the Board, the chip the node tells from them ("older", "newer" or "unknown") and the other lines.
+    /// From the console's info: the serial number (private data, never written to a log), the Board, the chip the node tells from them ("older", "newer", "tm4c123" or "unknown") and the other lines.
     public let serial: String, board: String, chip: String, specification: String, bootVersion: String, commVersion: String, releaseDate: String
     public var manufacturer: String = "", manufacturerDeduced: Bool = false
     /// What the battery says is not normal, and the cells (0-based) it does not read: they come as 0 V and are a fault, not a voltage.
