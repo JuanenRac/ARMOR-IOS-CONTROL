@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The copy of the shared contract is the current one (the finer mode and output current of an inverter, the grid direction, the history of a battery).
+- The CI fetches the sibling repositories from the server and the owner it runs on, so it also works on a copy of the ecosystem hosted somewhere else.
 - **The text and the picture of a notice can be kept hidden:** a new switch in the notice settings (off by default) makes a notice say only that something arrived, with no camera picture. When the phone's own settings hide previews, the notice now says so instead of showing nothing.
 
 - **What an inverter measures and never an invented zero** (port of the Android app): the detail of an inverter shows the mode the unit reports (bypass, eco, hybrid...), the grid with its voltage, current, power and frequency, the output current, the battery power it reports and a third panel input, and marks a panel current worked out from power and voltage as calculated. The numbers an equipment does not have (`not_reported`) are read as missing and shown as —, with a line naming them.

@@ -44,7 +44,7 @@ jobs:
           persist-credentials: false
       # The readers of the messages are tried against the vectors of the shared contracts, which live next to this repository; here they are fetched and their absence is a failure, not a skipped test.
       - name: Fetch the shared contracts
-        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-COMMON.git ../ARMOR-COMMON
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-COMMON.git" ../ARMOR-COMMON
       - name: Run the unit tests
         env:
           ARMOR_REQUIRE_SIBLINGS: "1"
@@ -59,7 +59,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Fetch the Apple Watch app (it is built inside this one)
-        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-WATCH.git" ../ARMOR-WATCH
       - name: Make the Xcode project
         run: |
           brew install xcodegen
@@ -103,7 +103,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Fetch the Apple Watch app (it is built inside this one)
-        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-WATCH.git" ../ARMOR-WATCH
       - name: Make the Xcode project
         run: |
           brew install xcodegen

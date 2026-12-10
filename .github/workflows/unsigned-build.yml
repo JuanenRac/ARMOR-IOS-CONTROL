@@ -31,7 +31,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Fetch the Apple Watch app (it is built inside this one)
-        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-WATCH.git" ../ARMOR-WATCH
       - name: Make the Xcode project
         run: |
           brew install xcodegen
@@ -85,7 +85,7 @@ jobs:
         with:
           persist-credentials: false
       - name: Fetch the Apple Watch app (it is built inside this one)
-        run: git clone --depth 1 https://github.com/JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH
+        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-WATCH.git" ../ARMOR-WATCH
       - name: Make the Xcode project
         run: |
           brew install xcodegen

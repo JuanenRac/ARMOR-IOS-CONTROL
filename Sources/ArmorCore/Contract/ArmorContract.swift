@@ -188,10 +188,12 @@ public enum Contract {
         "node_maintenance": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","active","reason","firmware"],"properties":{"kind":{"type":"string","const":"node_maintenance"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"active":{"type":"boolean"},"reason":{"type":"string","enum":["restart","pause","standby","update","upload","operator"]},"expected_s":{"type":"integer","minimum":1,"maximum":3600},"firmware":{"type":"string","pattern":"^[0-9]+[.][0-9]+[.][0-9]+([.][0-9]+)?(?![\\s\\S])"},"requested_by":{"type":"string","pattern":"^[A-Za-z0-9._@ -]{1,64}(?![\\s\\S])"}}}"#,
         "radar_event": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","boot","seq","event"],"properties":{"kind":{"type":"string","const":"radar_event"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"boot":{"type":"integer","minimum":0,"maximum":4294967295},"seq":{"type":"integer","minimum":1,"maximum":4294967295},"event":{"type":"string","enum":["zone_occupied","zone_clear","loiter","tripwire","path_violation","masking","masking_end","sensor_bluetooth_open","sensor_bluetooth_closed","wifi_jam","wifi_jam_end","bridge_opened","bridge_closed"]},"name":{"type":"string","minLength":1,"maxLength":24},"sensor_id":{"type":"integer","minimum":1,"maximum":3},"track_id":{"type":"integer","minimum":1,"maximum":255},"movement":{"type":"string","enum":["still","walking","running"]},"value":{"type":"integer","minimum":0},"count":{"type":"integer","minimum":0},"direction":{"type":"string","enum":["in","out"]},"from":{"type":"string","minLength":1,"maxLength":24},"by":{"type":"string","pattern":"^[A-Za-z0-9._-]{1,32}(?![\\s\\S])"}}}"#,
         "server_alert": #"{"type":"object","additionalProperties":false,"required":["service","event","at","mode"],"properties":{"service":{"type":"string","const":"armor-server"},"event":{"type":"string","enum":["alert.raised","alert.cleared","node.offline","node.stale","camera.offline","alarm.raised","alarm.escalated","automation.notify","login.remote","alert.test"]},"at":{"type":"string","minLength":1,"maxLength":40},"mode":{"type":"string","enum":["armed","disarmed"]},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"camera_id":{"type":"string","minLength":1,"maxLength":80},"targets":{"type":"integer","minimum":0},"minutes":{"type":"integer","minimum":0},"alarm_id":{"type":"string","minLength":1,"maxLength":80},"severity":{"type":"string","enum":["critical","high","warning"]},"code":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,63}(?![\\s\\S])"},"device_id":{"type":"string","minLength":1,"maxLength":80},"solar_id":{"type":"string","minLength":1,"maxLength":80},"electrical_id":{"type":"string","minLength":1,"maxLength":80},"alarm_node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"network_id":{"type":"string","minLength":1,"maxLength":80},"silent":{"type":"boolean","const":true},"automation":{"type":"string","minLength":1,"maxLength":80},"login_user":{"type":"string","minLength":1,"maxLength":80},"login_from":{"type":"string","minLength":1,"maxLength":64},"login_country":{"type":"string","pattern":"^[A-Z]{2}(?![\\s\\S])"},"login_country_new":{"type":"boolean","const":true}}}"#,
-        "solar_battery": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","device","timestamp_ms","modules","stack"],"properties":{"kind":{"type":"string","const":"battery"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"modules":{"type":"integer","minimum":0,"maximum":16},"state":{"type":"string","enum":["charging","discharging","idle"]},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-16000,"maximum":16000},"temperature_min_c":{"type":"number","minimum":-50,"maximum":200},"temperature_max_c":{"type":"number","minimum":-50,"maximum":200},"cell_min_v":{"type":"number","minimum":0,"maximum":10},"cell_max_v":{"type":"number","minimum":0,"maximum":10},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"alarm":{"type":"boolean"},"modules_absent":{"type":"integer","minimum":1,"maximum":16},"stack":{"type":"array","maxItems":16,"items":{"type":"object","additionalProperties":false,"required":["n","present"],"properties":{"n":{"type":"integer","minimum":1,"maximum":16},"present":{"type":"boolean"},"absent":{"type":"boolean"},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-1000,"maximum":1000},"temperature_c":{"type":"number","minimum":-50,"maximum":200},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"state":{"type":"string","minLength":1,"maxLength":16},"cells_v":{"type":"array","maxItems":32,"items":{"type":"number","minimum":0,"maximum":10}},"counters":{"type":"object","maxProperties":48,"propertyNames":{"pattern":"^[a-z][a-z0-9_]{0,31}(?![\\s\\S])"},"additionalProperties":{"type":"integer","minimum":0,"maximum":9999999999}},"temperatures_c":{"type":"array","maxItems":8,"items":{"type":"number","minimum":-50,"maximum":200}},"capacity_ah":{"type":"number","minimum":0,"maximum":100000},"full_capacity_ah":{"type":"number","minimum":0,"maximum":100000},"cycles":{"type":"integer","minimum":0,"maximum":1000000},"health_percent":{"type":"integer","minimum":0,"maximum":100},"model":{"type":"string","minLength":1,"maxLength":24},"cell_count":{"type":"integer","minimum":1,"maximum":32},"max_charge_a":{"type":"number","minimum":0,"maximum":1000},"max_discharge_a":{"type":"number","minimum":0,"maximum":1000},"console_baud":{"type":"integer","minimum":300,"maximum":1000000},"soh_counts":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":1000000}},"soh_abnormal":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":31}},"last_event":{"type":"object","additionalProperties":false,"required":["index","time"],"properties":{"index":{"type":"integer","minimum":0,"maximum":1000000},"time":{"type":"string","minLength":1,"maxLength":40},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-1000,"maximum":1000},"temperature_c":{"type":"number","minimum":-50,"maximum":200},"percent":{"type":"integer","minimum":0,"maximum":100},"base_state":{"type":"string","minLength":1,"maxLength":40},"voltage_state":{"type":"string","minLength":1,"maxLength":40},"current_state":{"type":"string","minLength":1,"maxLength":40},"temperature_state":{"type":"string","minLength":1,"maxLength":40},"coulomb_state":{"type":"string","minLength":1,"maxLength":40},"power_events":{"type":"string","minLength":1,"maxLength":40},"battery_events":{"type":"string","minLength":1,"maxLength":40},"system_fault":{"type":"string","minLength":1,"maxLength":40}}},"flags":{"type":"array","maxItems":48,"items":{"type":"object","additionalProperties":false,"required":["column","word"],"properties":{"column":{"type":"string","enum":["base","voltage","current","temperature","cell_voltage","cell_temperature","mosfet_temperature","system"]},"word":{"type":"string","minLength":1,"maxLength":16},"cell":{"type":"integer","minimum":0,"maximum":31}}}},"left_out":{"type":"array","maxItems":12,"items":{"type":"string","enum":["voltage","current","temperature","temperatures","cells","soc","capacity","cycles","health","limits","cell_count"]}},"cells_unread":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":31}},"cells_balancing":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":31}},"manufacturer":{"type":"string","minLength":1,"maxLength":32},"manufacturer_source":{"type":"string","enum":["reported","deduced"]},"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}(?![\\s\\S])"},"board":{"type":"string","pattern":"^[A-Za-z0-9._-]{1,16}(?![\\s\\S])"},"chip":{"type":"string","enum":["older","newer","unknown","tm4c123"]},"specification":{"type":"string","minLength":1,"maxLength":24},"boot_version":{"type":"string","minLength":1,"maxLength":24},"comm_version":{"type":"string","minLength":1,"maxLength":24},"release_date":{"type":"string","minLength":1,"maxLength":24},"board_version":{"type":"string","minLength":1,"maxLength":24},"main_soft_version":{"type":"string","minLength":1,"maxLength":24},"soft_version":{"type":"string","minLength":1,"maxLength":24}}}},"manufacturer":{"type":"string","minLength":1,"maxLength":32},"manufacturer_source":{"type":"string","enum":["reported","deduced"]},"model":{"type":"string","minLength":1,"maxLength":24},"capacity_ah":{"type":"number","minimum":0,"maximum":100000},"full_capacity_ah":{"type":"number","minimum":0,"maximum":100000},"energy_kwh":{"type":"number","minimum":0,"maximum":10000},"cycles":{"type":"integer","minimum":0,"maximum":1000000},"health_percent":{"type":"integer","minimum":0,"maximum":100},"power_w":{"type":"number","minimum":-1000000,"maximum":1000000},"balancing":{"type":"integer","minimum":0,"maximum":512},"protecting":{"type":"boolean"},"charge_mos":{"type":"integer","minimum":0,"maximum":255},"discharge_mos":{"type":"integer","minimum":0,"maximum":255},"bms_system":{"type":"object","additionalProperties":false,"properties":{"modules_total":{"type":"integer","minimum":0,"maximum":64},"modules_present":{"type":"integer","minimum":0,"maximum":64},"modules_sleep":{"type":"integer","minimum":0,"maximum":64},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"health_percent":{"type":"integer","minimum":0,"maximum":100},"remaining_ah":{"type":"number","minimum":0,"maximum":100000},"full_capacity_ah":{"type":"number","minimum":0,"maximum":100000},"charge_voltage_v":{"type":"number","minimum":0,"maximum":1000},"discharge_voltage_v":{"type":"number","minimum":0,"maximum":1000},"charge_current_a":{"type":"number","minimum":0,"maximum":16000},"discharge_current_a":{"type":"number","minimum":0,"maximum":16000}}}}}"#,
+        "solar_battery": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","device","timestamp_ms","modules","stack"],"properties":{"kind":{"type":"string","const":"battery"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"modules":{"type":"integer","minimum":0,"maximum":16},"state":{"type":"string","enum":["charging","discharging","idle"]},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-16000,"maximum":16000},"temperature_min_c":{"type":"number","minimum":-50,"maximum":200},"temperature_max_c":{"type":"number","minimum":-50,"maximum":200},"cell_min_v":{"type":"number","minimum":0,"maximum":10},"cell_max_v":{"type":"number","minimum":0,"maximum":10},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"alarm":{"type":"boolean"},"modules_absent":{"type":"integer","minimum":1,"maximum":16},"stack":{"type":"array","maxItems":16,"items":{"type":"object","additionalProperties":false,"required":["n","present"],"properties":{"n":{"type":"integer","minimum":1,"maximum":16},"present":{"type":"boolean"},"absent":{"type":"boolean"},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-1000,"maximum":1000},"temperature_c":{"type":"number","minimum":-50,"maximum":200},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"state":{"type":"string","minLength":1,"maxLength":16},"cells_v":{"type":"array","maxItems":32,"items":{"type":"number","minimum":0,"maximum":10}},"counters":{"type":"object","maxProperties":48,"propertyNames":{"pattern":"^[a-z][a-z0-9_]{0,31}(?![\\s\\S])"},"additionalProperties":{"type":"integer","minimum":0,"maximum":9999999999}},"temperatures_c":{"type":"array","maxItems":8,"items":{"type":"number","minimum":-50,"maximum":200}},"temperature_low_c":{"type":"number","minimum":-50,"maximum":200},"temperature_high_c":{"type":"number","minimum":-50,"maximum":200},"temperature_sensors":{"type":"array","maxItems":8,"items":{"type":"object","additionalProperties":false,"required":["kind","c"],"properties":{"kind":{"type":"string","enum":["bms","cells","mos","ambient","probe"]},"label":{"type":"string","pattern":"^[0-9A-Za-z -]{1,12}(?![\\s\\S])"},"c":{"type":"number","minimum":-50,"maximum":200},"state":{"type":"string","minLength":1,"maxLength":16}}}},"cells_coulomb_percent":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":100}},"capacity_ah":{"type":"number","minimum":0,"maximum":100000},"full_capacity_ah":{"type":"number","minimum":0,"maximum":100000},"cycles":{"type":"integer","minimum":0,"maximum":1000000},"health_percent":{"type":"integer","minimum":0,"maximum":100},"model":{"type":"string","minLength":1,"maxLength":24},"cell_count":{"type":"integer","minimum":1,"maximum":32},"max_charge_a":{"type":"number","minimum":0,"maximum":1000},"max_discharge_a":{"type":"number","minimum":0,"maximum":1000},"console_baud":{"type":"integer","minimum":300,"maximum":1000000},"soh_counts":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":1000000}},"soh_abnormal":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":31}},"last_event":{"type":"object","additionalProperties":false,"required":["index","time"],"properties":{"index":{"type":"integer","minimum":0,"maximum":1000000},"time":{"type":"string","minLength":1,"maxLength":40},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-1000,"maximum":1000},"temperature_c":{"type":"number","minimum":-50,"maximum":200},"percent":{"type":"integer","minimum":0,"maximum":100},"base_state":{"type":"string","minLength":1,"maxLength":40},"voltage_state":{"type":"string","minLength":1,"maxLength":40},"current_state":{"type":"string","minLength":1,"maxLength":40},"temperature_state":{"type":"string","minLength":1,"maxLength":40},"coulomb_state":{"type":"string","minLength":1,"maxLength":40},"power_events":{"type":"string","minLength":1,"maxLength":40},"battery_events":{"type":"string","minLength":1,"maxLength":40},"system_fault":{"type":"string","minLength":1,"maxLength":40}}},"flags":{"type":"array","maxItems":48,"items":{"type":"object","additionalProperties":false,"required":["column","word"],"properties":{"column":{"type":"string","enum":["base","voltage","current","temperature","cell_voltage","cell_temperature","mosfet_temperature","system"]},"word":{"type":"string","minLength":1,"maxLength":16},"cell":{"type":"integer","minimum":0,"maximum":31}}}},"left_out":{"type":"array","maxItems":12,"items":{"type":"string","enum":["voltage","current","temperature","temperatures","cells","soc","capacity","cycles","health","limits","cell_count"]}},"cells_unread":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":31}},"cells_balancing":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":31}},"manufacturer":{"type":"string","minLength":1,"maxLength":32},"manufacturer_source":{"type":"string","enum":["reported","deduced"]},"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}(?![\\s\\S])"},"board":{"type":"string","pattern":"^[A-Za-z0-9._-]{1,16}(?![\\s\\S])"},"chip":{"type":"string","enum":["older","newer","unknown","tm4c123"]},"console_port":{"type":"integer","minimum":1,"maximum":10},"hardware":{"type":"object","additionalProperties":false,"required":["source"],"properties":{"source":{"type":"string","enum":["reported","deduced_serial"]},"year":{"type":"integer","minimum":2010,"maximum":2099},"plant":{"type":"string","pattern":"^[A-Z](?![\\s\\S])"},"revision":{"type":"string","pattern":"^[A-Z][0-9]?(?![\\s\\S])"},"board":{"type":"string","pattern":"^[A-Za-z0-9._ -]{1,32}(?![\\s\\S])"},"cells_series":{"type":"integer","minimum":1,"maximum":32},"part":{"type":"string","pattern":"^[A-Z0-9]{4,20}(?![\\s\\S])"},"family":{"type":"string","pattern":"^[a-z0-9_]{1,24}(?![\\s\\S])"}}},"specification":{"type":"string","minLength":1,"maxLength":24},"boot_version":{"type":"string","minLength":1,"maxLength":24},"comm_version":{"type":"string","minLength":1,"maxLength":24},"release_date":{"type":"string","minLength":1,"maxLength":24},"board_version":{"type":"string","minLength":1,"maxLength":24},"main_soft_version":{"type":"string","minLength":1,"maxLength":24},"soft_version":{"type":"string","minLength":1,"maxLength":24}}}},"manufacturer":{"type":"string","minLength":1,"maxLength":32},"manufacturer_source":{"type":"string","enum":["reported","deduced"]},"mix_notes":{"type":"array","maxItems":8,"items":{"type":"string","enum":["cells_mismatch","family_mismatch","master_older","voltage_mismatch"]}},"model":{"type":"string","minLength":1,"maxLength":24},"capacity_ah":{"type":"number","minimum":0,"maximum":100000},"full_capacity_ah":{"type":"number","minimum":0,"maximum":100000},"energy_kwh":{"type":"number","minimum":0,"maximum":10000},"cycles":{"type":"integer","minimum":0,"maximum":1000000},"health_percent":{"type":"integer","minimum":0,"maximum":100},"power_w":{"type":"number","minimum":-1000000,"maximum":1000000},"balancing":{"type":"integer","minimum":0,"maximum":512},"protecting":{"type":"boolean"},"charge_mos":{"type":"integer","minimum":0,"maximum":255},"discharge_mos":{"type":"integer","minimum":0,"maximum":255},"bms_system":{"type":"object","additionalProperties":false,"properties":{"modules_total":{"type":"integer","minimum":0,"maximum":64},"modules_present":{"type":"integer","minimum":0,"maximum":64},"modules_sleep":{"type":"integer","minimum":0,"maximum":64},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"health_percent":{"type":"integer","minimum":0,"maximum":100},"remaining_ah":{"type":"number","minimum":0,"maximum":100000},"full_capacity_ah":{"type":"number","minimum":0,"maximum":100000},"charge_voltage_v":{"type":"number","minimum":0,"maximum":1000},"discharge_voltage_v":{"type":"number","minimum":0,"maximum":1000},"charge_current_a":{"type":"number","minimum":0,"maximum":16000},"discharge_current_a":{"type":"number","minimum":0,"maximum":16000},"charge_allowed":{"type":"boolean"},"discharge_allowed":{"type":"boolean"},"force_charge":{"type":"boolean"}}}}}"#,
         "solar_battery_command": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","port","action"],"properties":{"kind":{"type":"string","const":"solar_battery_command"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"port":{"type":"integer","minimum":1,"maximum":10},"action":{"type":"string","enum":["arm","execute","cancel","stage"]},"op":{"type":"string","enum":["set_clock","clear_stats","clear_log","clear_data","restart","shutdown","soc_capacity","mosfail_test","soc_reset","pcb_setup","limits_set","limits_default","protections_set","protections_default","output_set","fault_clear","write_barcode","eeprom_erase","firmware_update","expert_command"]},"params":{"type":"object","additionalProperties":false,"properties":{"which":{"type":"string","enum":["event","history"]},"group":{"type":"string","enum":["module_voltage","cell_voltage","temperature"]},"values":{"type":"object","additionalProperties":false,"properties":{"pov":{"type":"integer","minimum":-40000,"maximum":100000},"povr":{"type":"integer","minimum":-40000,"maximum":100000},"phv":{"type":"integer","minimum":-40000,"maximum":100000},"phvr":{"type":"integer","minimum":-40000,"maximum":100000},"plv":{"type":"integer","minimum":-40000,"maximum":100000},"plvr":{"type":"integer","minimum":-40000,"maximum":100000},"puv":{"type":"integer","minimum":-40000,"maximum":100000},"puvr":{"type":"integer","minimum":-40000,"maximum":100000},"pslp":{"type":"integer","minimum":-40000,"maximum":100000},"bov":{"type":"integer","minimum":-40000,"maximum":100000},"bovr":{"type":"integer","minimum":-40000,"maximum":100000},"bhv":{"type":"integer","minimum":-40000,"maximum":100000},"bhvr":{"type":"integer","minimum":-40000,"maximum":100000},"blv":{"type":"integer","minimum":-40000,"maximum":100000},"blvr":{"type":"integer","minimum":-40000,"maximum":100000},"buv":{"type":"integer","minimum":-40000,"maximum":100000},"buvr":{"type":"integer","minimum":-40000,"maximum":100000},"bslp":{"type":"integer","minimum":-40000,"maximum":100000},"cot":{"type":"integer","minimum":-40000,"maximum":100000},"cotr":{"type":"integer","minimum":-40000,"maximum":100000},"cht":{"type":"integer","minimum":-40000,"maximum":100000},"chtr":{"type":"integer","minimum":-40000,"maximum":100000},"clt":{"type":"integer","minimum":-40000,"maximum":100000},"cltr":{"type":"integer","minimum":-40000,"maximum":100000},"cut":{"type":"integer","minimum":-40000,"maximum":100000},"cutr":{"type":"integer","minimum":-40000,"maximum":100000}}},"items":{"type":"object","additionalProperties":false,"properties":{"bov":{"type":"string","enum":["en","dis"]},"bhv":{"type":"string","enum":["en","dis"]},"blv":{"type":"string","enum":["en","dis"]},"buv":{"type":"string","enum":["en","dis"]},"bslp":{"type":"string","enum":["en","dis"]},"pov":{"type":"string","enum":["en","dis"]},"phv":{"type":"string","enum":["en","dis"]},"plv":{"type":"string","enum":["en","dis"]},"puv":{"type":"string","enum":["en","dis"]},"pslp":{"type":"string","enum":["en","dis"]},"coc":{"type":"string","enum":["en","dis"]},"coc2":{"type":"string","enum":["en","dis"]},"doc":{"type":"string","enum":["en","dis"]},"doc2":{"type":"string","enum":["en","dis"]}}},"accept_risk":{"type":"boolean"},"output":{"type":"string","enum":["cfet","dfet","buzz","heat"]},"state":{"type":"string","enum":["on","off"]},"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{10,24}(?![\\s\\S])"},"restore_barcode":{"type":"boolean"},"image_size":{"type":"integer","minimum":65536,"maximum":524288},"image_crc32":{"type":"integer","minimum":0,"maximum":4294967295},"image_version":{"type":"string","minLength":1,"maxLength":12},"clear_eeprom":{"type":"boolean"},"line":{"type":"string","minLength":1,"maxLength":48}}},"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{8,24}(?![\\s\\S])"},"token":{"type":"string","pattern":"^[0-9a-f]{32}(?![\\s\\S])"},"stage":{"type":"object","additionalProperties":false,"required":["id","index","total","size","crc32","data"],"properties":{"id":{"type":"string","pattern":"^[a-z0-9]{8,32}(?![\\s\\S])"},"index":{"type":"integer","minimum":0,"maximum":2047},"total":{"type":"integer","minimum":1,"maximum":2048},"size":{"type":"integer","minimum":65536,"maximum":524288},"crc32":{"type":"integer","minimum":0,"maximum":4294967295},"data":{"type":"string","minLength":4,"maxLength":344,"pattern":"^[A-Za-z0-9+/]+={0,2}(?![\\s\\S])"}}}}}"#,
         "solar_battery_result": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","port","action","stage","accepted","refusal"],"properties":{"kind":{"type":"string","const":"solar_battery_result"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"port":{"type":"integer","minimum":1,"maximum":10},"action":{"type":"string","enum":["arm","execute","cancel","stage"]},"op":{"type":"string","maxLength":32},"stage":{"type":"string","enum":["armed","started","progress","cancel_requested","final","rejected","staged"]},"accepted":{"type":"boolean"},"refusal":{"type":"string","enum":["none","disabled","invalid_params","unknown_op","not_pylontech","no_battery","unknown_model","unknown_firmware","serial_mismatch","serial_unreadable","not_idle","critical_alarm","busy","cooldown","locked","not_armed","bad_token","expired","chip_unknown","image_missing","image_mismatch","unsupported_model","no_official_value","risk_not_accepted","expert_blocked","no_password","battery_changed","clock_not_set","not_cancellable","no_memory","no_answer","login_failed","preflight_failed","stage_invalid","stage_order","stage_data","stage_size","stage_crc"]},"token":{"type":"string","pattern":"^[0-9a-f]{32}(?![\\s\\S])"},"canonical":{"type":"string","maxLength":600},"summary":{"type":"string","maxLength":300},"risk":{"type":"string","enum":["low","medium","high","irreversible"]},"atomic":{"type":"boolean"},"battery":{"type":"object","additionalProperties":false,"required":["model","serial","soft_version","board"],"properties":{"model":{"type":"string","maxLength":24},"serial":{"type":"string","maxLength":32},"soft_version":{"type":"string","maxLength":24},"board":{"type":"string","maxLength":24},"capacity_ah":{"type":"integer","minimum":0,"maximum":1000}}},"snapshot_before":{"type":"string","maxLength":4000},"outcome":{"type":"string","enum":["running","ok","failed","partial","retry","rejected"]},"code":{"type":"string","maxLength":96},"steps_done":{"type":"integer","minimum":0,"maximum":200},"steps_total":{"type":"integer","minimum":0,"maximum":200},"writes_done":{"type":"integer","minimum":0,"maximum":200},"packets_sent":{"type":"integer","minimum":0,"maximum":2048},"packets_total":{"type":"integer","minimum":0,"maximum":2048},"truncated":{"type":"boolean"},"before":{"type":"string","maxLength":4000},"after":{"type":"string","maxLength":4000},"transcript":{"type":"string","maxLength":8000},"received":{"type":"integer","minimum":0,"maximum":524288}}}"#,
-        "solar_inverter": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","device","timestamp_ms","mode","grid_v","grid_hz","out_v","out_hz","out_va","out_w","load_percent","battery_v","battery_a","battery_percent","pv_v","pv_a","pv_w","heatsink_c","ac_charging","pv_charging","load_on","warnings"],"properties":{"kind":{"type":"string","const":"inverter"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"mode":{"type":"string","enum":["power_on","standby","line","battery","fault","power_saving","shutdown","unknown"]},"grid_v":{"type":"number","minimum":0,"maximum":600},"grid_hz":{"type":"number","minimum":0,"maximum":100},"out_v":{"type":"number","minimum":0,"maximum":600},"out_hz":{"type":"number","minimum":0,"maximum":100},"out_va":{"type":"number","minimum":0,"maximum":100000},"out_w":{"type":"number","minimum":0,"maximum":100000},"load_percent":{"type":"number","minimum":0,"maximum":200},"battery_v":{"type":"number","minimum":0,"maximum":1000},"battery_a":{"type":"number","minimum":-1000,"maximum":1000},"battery_percent":{"type":"number","minimum":0,"maximum":100},"pv_v":{"type":"number","minimum":0,"maximum":1500},"pv_a":{"type":"number","minimum":0,"maximum":500},"pv_w":{"type":"number","minimum":0,"maximum":100000},"heatsink_c":{"type":"number","minimum":-50,"maximum":200},"ac_charging":{"type":"boolean"},"pv_charging":{"type":"boolean"},"load_on":{"type":"boolean"},"warnings":{"type":"array","maxItems":32,"items":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,39}(?![\\s\\S])"}},"warnings_known":{"type":"boolean"},"clamped":{"type":"array","maxItems":16,"items":{"type":"string","maxLength":32}},"pv2_v":{"type":"number","minimum":0,"maximum":1500},"pv2_a":{"type":"number","minimum":0,"maximum":500},"pv2_w":{"type":"number","minimum":0,"maximum":100000},"total_out_w":{"type":"number","minimum":0,"maximum":1000000},"total_out_va":{"type":"number","minimum":0,"maximum":1000000},"total_load_percent":{"type":"number","minimum":0,"maximum":200},"total_charging_a":{"type":"number","minimum":0,"maximum":10000},"units":{"type":"array","maxItems":10,"items":{"type":"object","additionalProperties":false,"required":["unit","mode"],"properties":{"unit":{"type":"integer","minimum":0,"maximum":9},"serial":{"type":"string","maxLength":24},"mode":{"type":"string","enum":["power_on","standby","line","battery","fault","power_saving","shutdown","unknown"]},"fault_code":{"type":"string","pattern":"^[0-9]{2}(?![\\s\\S])"},"grid_v":{"type":"number","minimum":0,"maximum":600},"out_v":{"type":"number","minimum":0,"maximum":600},"out_va":{"type":"number","minimum":0,"maximum":100000},"out_w":{"type":"number","minimum":0,"maximum":100000},"load_percent":{"type":"number","minimum":0,"maximum":200},"battery_v":{"type":"number","minimum":0,"maximum":1000},"battery_percent":{"type":"number","minimum":0,"maximum":100},"pv_v":{"type":"number","minimum":0,"maximum":1500},"charging_a":{"type":"number","minimum":0,"maximum":1000}}}},"bus_v":{"type":"number","minimum":0,"maximum":1500},"serial":{"type":"string","pattern":"^[0-9A-Za-z]{8,20}(?![\\s\\S])"},"manufacturer":{"type":"string","minLength":1,"maxLength":32},"manufacturer_source":{"type":"string","enum":["reported","deduced"]},"firmware":{"type":"string","pattern":"^[0-9A-Za-z._-]{1,24}(?![\\s\\S])"},"pv_energy_total_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"ratings":{"type":"object","additionalProperties":false,"properties":{"grid_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_hz":{"type":"number","minimum":0,"maximum":100},"out_rating_va":{"type":"number","minimum":0,"maximum":1000000},"out_rating_w":{"type":"number","minimum":0,"maximum":1000000},"battery_rating_v":{"type":"number","minimum":0,"maximum":600},"battery_recharge_v":{"type":"number","minimum":0,"maximum":600},"battery_under_v":{"type":"number","minimum":0,"maximum":600},"battery_bulk_v":{"type":"number","minimum":0,"maximum":600},"battery_float_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_ac_charge_a":{"type":"number","minimum":0,"maximum":2000},"battery_type":{"type":"string","enum":["agm","flooded","user"]},"input_range":{"type":"string","enum":["appliance","ups"]},"output_priority":{"type":"string","enum":["utility_first","solar_first","sbu"]},"charger_priority":{"type":"string","enum":["utility_first","solar_first","solar_and_utility","solar_only"]}}},"energy":{"type":"object","additionalProperties":false,"properties":{"day":{"type":"string","pattern":"^20[0-9]{6}(?![\\s\\S])"},"pv_today_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"pv_month_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"pv_year_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_today_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_month_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_year_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_total_wh":{"type":"number","minimum":0,"maximum":1000000000000.0}}},"options_on":{"type":"array","maxItems":10,"items":{"type":"string","enum":["buzzer","overload_bypass","feed_to_grid","power_saving","lcd_return_default","overload_restart","temperature_restart","lcd_backlight","source_interrupt_alarm","fault_record"]}},"options_off":{"type":"array","maxItems":10,"items":{"type":"string","enum":["buzzer","overload_bypass","feed_to_grid","power_saving","lcd_return_default","overload_restart","temperature_restart","lcd_backlight","source_interrupt_alarm","fault_record"]}},"defaults":{"type":"object","additionalProperties":false,"properties":{"out_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_hz":{"type":"number","minimum":0,"maximum":100},"battery_recharge_v":{"type":"number","minimum":0,"maximum":600},"battery_under_v":{"type":"number","minimum":0,"maximum":600},"battery_bulk_v":{"type":"number","minimum":0,"maximum":600},"battery_float_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_ac_charge_a":{"type":"number","minimum":0,"maximum":2000},"battery_type":{"type":"string","enum":["agm","flooded","user"]},"input_range":{"type":"string","enum":["appliance","ups"]},"output_priority":{"type":"string","enum":["utility_first","solar_first","sbu"]},"charger_priority":{"type":"string","enum":["utility_first","solar_first","solar_and_utility","solar_only"]}}},"charge_current_options_a":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":2000}},"ac_charge_current_options_a":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":2000}},"bms":{"type":"object","additionalProperties":false,"properties":{"connected":{"type":"boolean"},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"force_charge":{"type":"boolean"},"stop_discharge":{"type":"boolean"},"stop_charge":{"type":"boolean"},"bulk_v":{"type":"number","minimum":0,"maximum":600},"float_v":{"type":"number","minimum":0,"maximum":600},"cutoff_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_discharge_a":{"type":"number","minimum":0,"maximum":2000}}}}}"#,
+        "solar_history_command": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","port"],"properties":{"kind":{"type":"string","const":"solar_history_command"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"port":{"type":"integer","minimum":1,"maximum":10},"from_item":{"type":"integer","minimum":0,"maximum":9999},"max_points":{"type":"integer","minimum":1,"maximum":512}}}"#,
+        "solar_history_result": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","port","state","part","points"],"properties":{"kind":{"type":"string","const":"solar_history_result"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"port":{"type":"integer","minimum":1,"maximum":10},"state":{"type":"string","enum":["running","done","timeout","error"]},"error":{"type":"string","enum":["no_port","not_pylontech","busy","not_allowed","no_answer","disabled"]},"part":{"type":"integer","minimum":0,"maximum":127},"total":{"type":"integer","minimum":0,"maximum":512},"save_every_s":{"type":"integer","minimum":1,"maximum":86400},"points":{"type":"array","maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["item","date","time","voltage_v","current_a","temperature_c","cell_low_v","cell_high_v"],"properties":{"item":{"type":"integer","minimum":0,"maximum":99999},"date":{"type":"string","pattern":"^[0-9]{2}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"},"time":{"type":"string","pattern":"^[0-9]{2}:[0-9]{2}:[0-9]{2}(?![\\s\\S])"},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-1000,"maximum":1000},"temperature_c":{"type":"number","minimum":-100,"maximum":200},"temperature_low_c":{"type":"number","minimum":-100,"maximum":200},"temperature_high_c":{"type":"number","minimum":-100,"maximum":200},"cell_low_v":{"type":"number","minimum":0,"maximum":10},"cell_high_v":{"type":"number","minimum":0,"maximum":10},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"base_state":{"type":"string","pattern":"^[A-Za-z0-9._-]{1,16}(?![\\s\\S])"},"error_code":{"type":"string","pattern":"^0x[0-9A-Fa-f]{1,8}(?![\\s\\S])"},"mosfet_state":{"type":"string","pattern":"^[A-Za-z0-9._-]{1,16}(?![\\s\\S])"}}}}}}"#,
+        "solar_inverter": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","device","timestamp_ms","mode","grid_v","grid_hz","out_v","out_hz","out_va","out_w","load_percent","battery_v","battery_a","battery_percent","pv_v","pv_a","pv_w","heatsink_c","ac_charging","pv_charging","load_on","warnings"],"properties":{"kind":{"type":"string","const":"inverter"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"mode":{"type":"string","enum":["power_on","standby","line","battery","fault","power_saving","shutdown","unknown"]},"reported_mode":{"type":"string","enum":["bypass","charging","hybrid","eco","battery_test"]},"out_a":{"type":"number","minimum":0,"maximum":2000},"grid_a":{"type":"number","minimum":0,"maximum":2000},"grid_w":{"type":"number","minimum":-1000000,"maximum":1000000},"grid_direction":{"type":"string","enum":["import","export","idle"]},"battery_w":{"type":"number","minimum":-1000000,"maximum":1000000},"pv_a_source":{"type":"string","enum":["reported","calculated"]},"pv3_v":{"type":"number","minimum":0,"maximum":1500},"pv3_a":{"type":"number","minimum":0,"maximum":500},"pv3_w":{"type":"number","minimum":0,"maximum":100000},"not_reported":{"type":"array","maxItems":16,"items":{"type":"string","enum":["grid_v","grid_hz","out_v","out_hz","out_va","out_w","load_percent","battery_v","battery_a","battery_percent","pv_v","pv_a","pv_w","heatsink_c"]}},"grid_v":{"type":"number","minimum":0,"maximum":600},"grid_hz":{"type":"number","minimum":0,"maximum":100},"out_v":{"type":"number","minimum":0,"maximum":600},"out_hz":{"type":"number","minimum":0,"maximum":100},"out_va":{"type":"number","minimum":0,"maximum":100000},"out_w":{"type":"number","minimum":0,"maximum":100000},"load_percent":{"type":"number","minimum":0,"maximum":200},"battery_v":{"type":"number","minimum":0,"maximum":1000},"battery_a":{"type":"number","minimum":-1000,"maximum":1000},"battery_percent":{"type":"number","minimum":0,"maximum":100},"pv_v":{"type":"number","minimum":0,"maximum":1500},"pv_a":{"type":"number","minimum":0,"maximum":500},"pv_w":{"type":"number","minimum":0,"maximum":100000},"heatsink_c":{"type":"number","minimum":-50,"maximum":200},"ac_charging":{"type":"boolean"},"pv_charging":{"type":"boolean"},"load_on":{"type":"boolean"},"warnings":{"type":"array","maxItems":32,"items":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,39}(?![\\s\\S])"}},"warnings_known":{"type":"boolean"},"clamped":{"type":"array","maxItems":16,"items":{"type":"string","maxLength":32}},"pv2_v":{"type":"number","minimum":0,"maximum":1500},"pv2_a":{"type":"number","minimum":0,"maximum":500},"pv2_w":{"type":"number","minimum":0,"maximum":100000},"total_out_w":{"type":"number","minimum":0,"maximum":1000000},"total_out_va":{"type":"number","minimum":0,"maximum":1000000},"total_load_percent":{"type":"number","minimum":0,"maximum":200},"total_charging_a":{"type":"number","minimum":0,"maximum":10000},"units":{"type":"array","maxItems":10,"items":{"type":"object","additionalProperties":false,"required":["unit","mode"],"properties":{"unit":{"type":"integer","minimum":0,"maximum":9},"serial":{"type":"string","maxLength":24},"mode":{"type":"string","enum":["power_on","standby","line","battery","fault","power_saving","shutdown","unknown"]},"fault_code":{"type":"string","pattern":"^[0-9]{2}(?![\\s\\S])"},"grid_v":{"type":"number","minimum":0,"maximum":600},"out_v":{"type":"number","minimum":0,"maximum":600},"out_va":{"type":"number","minimum":0,"maximum":100000},"out_w":{"type":"number","minimum":0,"maximum":100000},"load_percent":{"type":"number","minimum":0,"maximum":200},"battery_v":{"type":"number","minimum":0,"maximum":1000},"battery_percent":{"type":"number","minimum":0,"maximum":100},"pv_v":{"type":"number","minimum":0,"maximum":1500},"charging_a":{"type":"number","minimum":0,"maximum":1000}}}},"bus_v":{"type":"number","minimum":0,"maximum":1500},"serial":{"type":"string","pattern":"^[0-9A-Za-z]{8,20}(?![\\s\\S])"},"manufacturer":{"type":"string","minLength":1,"maxLength":32},"manufacturer_source":{"type":"string","enum":["reported","deduced"]},"firmware":{"type":"string","pattern":"^[0-9A-Za-z._-]{1,24}(?![\\s\\S])"},"pv_energy_total_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"ratings":{"type":"object","additionalProperties":false,"properties":{"grid_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_hz":{"type":"number","minimum":0,"maximum":100},"out_rating_va":{"type":"number","minimum":0,"maximum":1000000},"out_rating_w":{"type":"number","minimum":0,"maximum":1000000},"battery_rating_v":{"type":"number","minimum":0,"maximum":600},"battery_recharge_v":{"type":"number","minimum":0,"maximum":600},"battery_under_v":{"type":"number","minimum":0,"maximum":600},"battery_bulk_v":{"type":"number","minimum":0,"maximum":600},"battery_float_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_ac_charge_a":{"type":"number","minimum":0,"maximum":2000},"battery_type":{"type":"string","enum":["agm","flooded","user"]},"input_range":{"type":"string","enum":["appliance","ups"]},"output_priority":{"type":"string","enum":["utility_first","solar_first","sbu"]},"charger_priority":{"type":"string","enum":["utility_first","solar_first","solar_and_utility","solar_only"]}}},"energy":{"type":"object","additionalProperties":false,"properties":{"day":{"type":"string","pattern":"^20[0-9]{6}(?![\\s\\S])"},"pv_today_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"pv_month_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"pv_year_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_today_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_month_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_year_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_total_wh":{"type":"number","minimum":0,"maximum":1000000000000.0}}},"options_on":{"type":"array","maxItems":10,"items":{"type":"string","enum":["buzzer","overload_bypass","feed_to_grid","power_saving","lcd_return_default","overload_restart","temperature_restart","lcd_backlight","source_interrupt_alarm","fault_record"]}},"options_off":{"type":"array","maxItems":10,"items":{"type":"string","enum":["buzzer","overload_bypass","feed_to_grid","power_saving","lcd_return_default","overload_restart","temperature_restart","lcd_backlight","source_interrupt_alarm","fault_record"]}},"defaults":{"type":"object","additionalProperties":false,"properties":{"out_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_hz":{"type":"number","minimum":0,"maximum":100},"battery_recharge_v":{"type":"number","minimum":0,"maximum":600},"battery_under_v":{"type":"number","minimum":0,"maximum":600},"battery_bulk_v":{"type":"number","minimum":0,"maximum":600},"battery_float_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_ac_charge_a":{"type":"number","minimum":0,"maximum":2000},"battery_type":{"type":"string","enum":["agm","flooded","user"]},"input_range":{"type":"string","enum":["appliance","ups"]},"output_priority":{"type":"string","enum":["utility_first","solar_first","sbu"]},"charger_priority":{"type":"string","enum":["utility_first","solar_first","solar_and_utility","solar_only"]}}},"charge_current_options_a":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":2000}},"ac_charge_current_options_a":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":2000}},"bms":{"type":"object","additionalProperties":false,"properties":{"connected":{"type":"boolean"},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"force_charge":{"type":"boolean"},"stop_discharge":{"type":"boolean"},"stop_charge":{"type":"boolean"},"bulk_v":{"type":"number","minimum":0,"maximum":600},"float_v":{"type":"number","minimum":0,"maximum":600},"cutoff_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_discharge_a":{"type":"number","minimum":0,"maximum":2000}}}}}"#,
         "solar_system": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","inverters","batteries","alerts"],"properties":{"kind":{"type":"string","const":"system"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"inverters":{"type":"integer","minimum":0,"maximum":16},"batteries":{"type":"integer","minimum":0,"maximum":16},"pv_w":{"type":"number","minimum":0,"maximum":1000000},"load_w":{"type":"number","minimum":0,"maximum":1000000},"soc_percent":{"type":"number","minimum":0,"maximum":100},"balance_w":{"type":"number","minimum":-1000000,"maximum":1000000},"alerts":{"type":"array","maxItems":16,"items":{"type":"object","additionalProperties":false,"required":["code","device"],"properties":{"code":{"type":"string","enum":["soc_low","cell_over_voltage","temperature_high","temperature_low"]},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"}}}}}}"#,
         "system_event": #"{"type":"object","additionalProperties":false,"required":["id","at","type","category","action"],"properties":{"id":{"type":"integer","minimum":1},"at":{"type":"string","minLength":1,"maxLength":40},"type":{"type":"string","const":"system"},"category":{"type":"string","enum":["node","broker","settings","service","update","alarm","backup","batteries"]},"action":{"type":"string","enum":["appeared","returned","disappeared","firmware_changed","connected","disconnected","created","changed","removed","started","stopped","restarted","checked","installed","rolled_back","armed","disarmed","silenced","acknowledged","arm_requested","disarm_requested","silence_requested","backup_made","backup_restored","battery_requested","battery_operation","control_requested","control_acknowledged","control_refused","control_applied","control_back","control_lost","maintenance_started","maintenance_ended","maintenance_expired","dirty_boot","sensor_bluetooth_open","sensor_bluetooth_closed","radar_event","diagnostic_token_issued","diagnostic_token_revoked","diagnostic_token_used","diagnostic_token_denied"]},"subject":{"type":"string","minLength":1,"maxLength":80},"by":{"type":"string","minLength":1,"maxLength":60},"version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?(?![\\s\\S])"},"previous_version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?(?![\\s\\S])"},"profile":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"outcome":{"type":"string","enum":["allowed","denied","failed"]}}}"#,
         "telemetry": #"{"type":"object","additionalProperties":false,"required":["node_id","timestamp_ms","lux","targets"],"properties":{"kind":{"type":"string","const":"telemetry"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"lux":{"type":"number","minimum":0,"maximum":200000},"targets":{"type":"array","maxItems":15,"items":{"type":"object","additionalProperties":false,"required":["sensor_id","track_id","x_mm","y_mm","speed_mm_s"],"properties":{"sensor_id":{"type":"integer","minimum":1,"maximum":3},"track_id":{"type":"integer","minimum":1},"x_mm":{"type":"number"},"y_mm":{"type":"number"},"speed_mm_s":{"type":"number"}}}}}}"#,
@@ -430,6 +432,17 @@ public enum Contract {
         public var device: String
         public var timestamp_ms: Int64
         public var mode: String
+        public var reported_mode: String?
+        public var out_a: Double?
+        public var grid_a: Double?
+        public var grid_w: Double?
+        public var grid_direction: String?
+        public var battery_w: Double?
+        public var pv_a_source: String?
+        public var pv3_v: Double?
+        public var pv3_a: Double?
+        public var pv3_w: Double?
+        public var not_reported: [String]?
         public var grid_v: Double
         public var grid_hz: Double
         public var out_v: Double
@@ -472,12 +485,23 @@ public enum Contract {
         public var charge_current_options_a: [Int64]?
         public var ac_charge_current_options_a: [Int64]?
         public var bms: SolarInverterBms?
-        public init(kind: String = "inverter", node_id: String, device: String, timestamp_ms: Int64, mode: String, grid_v: Double, grid_hz: Double, out_v: Double, out_hz: Double, out_va: Double, out_w: Double, load_percent: Double, battery_v: Double, battery_a: Double, battery_percent: Double, pv_v: Double, pv_a: Double, pv_w: Double, heatsink_c: Double, ac_charging: Bool, pv_charging: Bool, load_on: Bool, warnings: [String], warnings_known: Bool? = nil, clamped: [String]? = nil, pv2_v: Double? = nil, pv2_a: Double? = nil, pv2_w: Double? = nil, total_out_w: Double? = nil, total_out_va: Double? = nil, total_load_percent: Double? = nil, total_charging_a: Double? = nil, units: [SolarInverterUnits]? = nil, bus_v: Double? = nil, serial: String? = nil, manufacturer: String? = nil, manufacturer_source: String? = nil, firmware: String? = nil, pv_energy_total_wh: Double? = nil, ratings: SolarInverterRatings? = nil, energy: SolarInverterEnergy? = nil, options_on: [String]? = nil, options_off: [String]? = nil, defaults: SolarInverterDefaults? = nil, charge_current_options_a: [Int64]? = nil, ac_charge_current_options_a: [Int64]? = nil, bms: SolarInverterBms? = nil) {
+        public init(kind: String = "inverter", node_id: String, device: String, timestamp_ms: Int64, mode: String, reported_mode: String? = nil, out_a: Double? = nil, grid_a: Double? = nil, grid_w: Double? = nil, grid_direction: String? = nil, battery_w: Double? = nil, pv_a_source: String? = nil, pv3_v: Double? = nil, pv3_a: Double? = nil, pv3_w: Double? = nil, not_reported: [String]? = nil, grid_v: Double, grid_hz: Double, out_v: Double, out_hz: Double, out_va: Double, out_w: Double, load_percent: Double, battery_v: Double, battery_a: Double, battery_percent: Double, pv_v: Double, pv_a: Double, pv_w: Double, heatsink_c: Double, ac_charging: Bool, pv_charging: Bool, load_on: Bool, warnings: [String], warnings_known: Bool? = nil, clamped: [String]? = nil, pv2_v: Double? = nil, pv2_a: Double? = nil, pv2_w: Double? = nil, total_out_w: Double? = nil, total_out_va: Double? = nil, total_load_percent: Double? = nil, total_charging_a: Double? = nil, units: [SolarInverterUnits]? = nil, bus_v: Double? = nil, serial: String? = nil, manufacturer: String? = nil, manufacturer_source: String? = nil, firmware: String? = nil, pv_energy_total_wh: Double? = nil, ratings: SolarInverterRatings? = nil, energy: SolarInverterEnergy? = nil, options_on: [String]? = nil, options_off: [String]? = nil, defaults: SolarInverterDefaults? = nil, charge_current_options_a: [Int64]? = nil, ac_charge_current_options_a: [Int64]? = nil, bms: SolarInverterBms? = nil) {
             self.kind = kind
             self.node_id = node_id
             self.device = device
             self.timestamp_ms = timestamp_ms
             self.mode = mode
+            self.reported_mode = reported_mode
+            self.out_a = out_a
+            self.grid_a = grid_a
+            self.grid_w = grid_w
+            self.grid_direction = grid_direction
+            self.battery_w = battery_w
+            self.pv_a_source = pv_a_source
+            self.pv3_v = pv3_v
+            self.pv3_a = pv3_a
+            self.pv3_w = pv3_w
+            self.not_reported = not_reported
             self.grid_v = grid_v
             self.grid_hz = grid_hz
             self.out_v = out_v
@@ -520,6 +544,19 @@ public enum Contract {
             self.charge_current_options_a = charge_current_options_a
             self.ac_charge_current_options_a = ac_charge_current_options_a
             self.bms = bms
+        }
+    }
+
+    public struct SolarModuleTemperatureSensors {
+        public var kind: String
+        public var label: String?
+        public var c: Double
+        public var state: String?
+        public init(kind: String, label: String? = nil, c: Double, state: String? = nil) {
+            self.kind = kind
+            self.label = label
+            self.c = c
+            self.state = state
         }
     }
 
@@ -567,6 +604,27 @@ public enum Contract {
         }
     }
 
+    public struct SolarModuleHardware {
+        public var source: String
+        public var year: Int64?
+        public var plant: String?
+        public var revision: String?
+        public var board: String?
+        public var cells_series: Int64?
+        public var part: String?
+        public var family: String?
+        public init(source: String, year: Int64? = nil, plant: String? = nil, revision: String? = nil, board: String? = nil, cells_series: Int64? = nil, part: String? = nil, family: String? = nil) {
+            self.source = source
+            self.year = year
+            self.plant = plant
+            self.revision = revision
+            self.board = board
+            self.cells_series = cells_series
+            self.part = part
+            self.family = family
+        }
+    }
+
     public struct SolarModule {
         public var n: Int64
         public var present: Bool
@@ -579,6 +637,10 @@ public enum Contract {
         public var cells_v: [Double]?
         public var counters: [String: Int64]?
         public var temperatures_c: [Double]?
+        public var temperature_low_c: Double?
+        public var temperature_high_c: Double?
+        public var temperature_sensors: [SolarModuleTemperatureSensors]?
+        public var cells_coulomb_percent: [Int64]?
         public var capacity_ah: Double?
         public var full_capacity_ah: Double?
         public var cycles: Int64?
@@ -600,6 +662,8 @@ public enum Contract {
         public var serial: String?
         public var board: String?
         public var chip: String?
+        public var console_port: Int64?
+        public var hardware: SolarModuleHardware?
         public var specification: String?
         public var boot_version: String?
         public var comm_version: String?
@@ -607,7 +671,7 @@ public enum Contract {
         public var board_version: String?
         public var main_soft_version: String?
         public var soft_version: String?
-        public init(n: Int64, present: Bool, absent: Bool? = nil, voltage_v: Double? = nil, current_a: Double? = nil, temperature_c: Double? = nil, soc_percent: Int64? = nil, state: String? = nil, cells_v: [Double]? = nil, counters: [String: Int64]? = nil, temperatures_c: [Double]? = nil, capacity_ah: Double? = nil, full_capacity_ah: Double? = nil, cycles: Int64? = nil, health_percent: Int64? = nil, model: String? = nil, cell_count: Int64? = nil, max_charge_a: Double? = nil, max_discharge_a: Double? = nil, console_baud: Int64? = nil, soh_counts: [Int64]? = nil, soh_abnormal: [Int64]? = nil, last_event: SolarModuleLastEvent? = nil, flags: [SolarModuleFlags]? = nil, left_out: [String]? = nil, cells_unread: [Int64]? = nil, cells_balancing: [Int64]? = nil, manufacturer: String? = nil, manufacturer_source: String? = nil, serial: String? = nil, board: String? = nil, chip: String? = nil, specification: String? = nil, boot_version: String? = nil, comm_version: String? = nil, release_date: String? = nil, board_version: String? = nil, main_soft_version: String? = nil, soft_version: String? = nil) {
+        public init(n: Int64, present: Bool, absent: Bool? = nil, voltage_v: Double? = nil, current_a: Double? = nil, temperature_c: Double? = nil, soc_percent: Int64? = nil, state: String? = nil, cells_v: [Double]? = nil, counters: [String: Int64]? = nil, temperatures_c: [Double]? = nil, temperature_low_c: Double? = nil, temperature_high_c: Double? = nil, temperature_sensors: [SolarModuleTemperatureSensors]? = nil, cells_coulomb_percent: [Int64]? = nil, capacity_ah: Double? = nil, full_capacity_ah: Double? = nil, cycles: Int64? = nil, health_percent: Int64? = nil, model: String? = nil, cell_count: Int64? = nil, max_charge_a: Double? = nil, max_discharge_a: Double? = nil, console_baud: Int64? = nil, soh_counts: [Int64]? = nil, soh_abnormal: [Int64]? = nil, last_event: SolarModuleLastEvent? = nil, flags: [SolarModuleFlags]? = nil, left_out: [String]? = nil, cells_unread: [Int64]? = nil, cells_balancing: [Int64]? = nil, manufacturer: String? = nil, manufacturer_source: String? = nil, serial: String? = nil, board: String? = nil, chip: String? = nil, console_port: Int64? = nil, hardware: SolarModuleHardware? = nil, specification: String? = nil, boot_version: String? = nil, comm_version: String? = nil, release_date: String? = nil, board_version: String? = nil, main_soft_version: String? = nil, soft_version: String? = nil) {
             self.n = n
             self.present = present
             self.absent = absent
@@ -619,6 +683,10 @@ public enum Contract {
             self.cells_v = cells_v
             self.counters = counters
             self.temperatures_c = temperatures_c
+            self.temperature_low_c = temperature_low_c
+            self.temperature_high_c = temperature_high_c
+            self.temperature_sensors = temperature_sensors
+            self.cells_coulomb_percent = cells_coulomb_percent
             self.capacity_ah = capacity_ah
             self.full_capacity_ah = full_capacity_ah
             self.cycles = cycles
@@ -640,6 +708,8 @@ public enum Contract {
             self.serial = serial
             self.board = board
             self.chip = chip
+            self.console_port = console_port
+            self.hardware = hardware
             self.specification = specification
             self.boot_version = boot_version
             self.comm_version = comm_version
@@ -662,7 +732,10 @@ public enum Contract {
         public var discharge_voltage_v: Double?
         public var charge_current_a: Double?
         public var discharge_current_a: Double?
-        public init(modules_total: Int64? = nil, modules_present: Int64? = nil, modules_sleep: Int64? = nil, soc_percent: Int64? = nil, health_percent: Int64? = nil, remaining_ah: Double? = nil, full_capacity_ah: Double? = nil, charge_voltage_v: Double? = nil, discharge_voltage_v: Double? = nil, charge_current_a: Double? = nil, discharge_current_a: Double? = nil) {
+        public var charge_allowed: Bool?
+        public var discharge_allowed: Bool?
+        public var force_charge: Bool?
+        public init(modules_total: Int64? = nil, modules_present: Int64? = nil, modules_sleep: Int64? = nil, soc_percent: Int64? = nil, health_percent: Int64? = nil, remaining_ah: Double? = nil, full_capacity_ah: Double? = nil, charge_voltage_v: Double? = nil, discharge_voltage_v: Double? = nil, charge_current_a: Double? = nil, discharge_current_a: Double? = nil, charge_allowed: Bool? = nil, discharge_allowed: Bool? = nil, force_charge: Bool? = nil) {
             self.modules_total = modules_total
             self.modules_present = modules_present
             self.modules_sleep = modules_sleep
@@ -674,6 +747,9 @@ public enum Contract {
             self.discharge_voltage_v = discharge_voltage_v
             self.charge_current_a = charge_current_a
             self.discharge_current_a = discharge_current_a
+            self.charge_allowed = charge_allowed
+            self.discharge_allowed = discharge_allowed
+            self.force_charge = force_charge
         }
     }
 
@@ -696,6 +772,7 @@ public enum Contract {
         public var stack: [SolarModule]
         public var manufacturer: String?
         public var manufacturer_source: String?
+        public var mix_notes: [String]?
         public var model: String?
         public var capacity_ah: Double?
         public var full_capacity_ah: Double?
@@ -708,7 +785,7 @@ public enum Contract {
         public var charge_mos: Int64?
         public var discharge_mos: Int64?
         public var bms_system: SolarBatteryBmsSystem?
-        public init(kind: String = "battery", node_id: String, device: String, timestamp_ms: Int64, modules: Int64, state: String? = nil, voltage_v: Double? = nil, current_a: Double? = nil, temperature_min_c: Double? = nil, temperature_max_c: Double? = nil, cell_min_v: Double? = nil, cell_max_v: Double? = nil, soc_percent: Int64? = nil, alarm: Bool? = nil, modules_absent: Int64? = nil, stack: [SolarModule], manufacturer: String? = nil, manufacturer_source: String? = nil, model: String? = nil, capacity_ah: Double? = nil, full_capacity_ah: Double? = nil, energy_kwh: Double? = nil, cycles: Int64? = nil, health_percent: Int64? = nil, power_w: Double? = nil, balancing: Int64? = nil, protecting: Bool? = nil, charge_mos: Int64? = nil, discharge_mos: Int64? = nil, bms_system: SolarBatteryBmsSystem? = nil) {
+        public init(kind: String = "battery", node_id: String, device: String, timestamp_ms: Int64, modules: Int64, state: String? = nil, voltage_v: Double? = nil, current_a: Double? = nil, temperature_min_c: Double? = nil, temperature_max_c: Double? = nil, cell_min_v: Double? = nil, cell_max_v: Double? = nil, soc_percent: Int64? = nil, alarm: Bool? = nil, modules_absent: Int64? = nil, stack: [SolarModule], manufacturer: String? = nil, manufacturer_source: String? = nil, mix_notes: [String]? = nil, model: String? = nil, capacity_ah: Double? = nil, full_capacity_ah: Double? = nil, energy_kwh: Double? = nil, cycles: Int64? = nil, health_percent: Int64? = nil, power_w: Double? = nil, balancing: Int64? = nil, protecting: Bool? = nil, charge_mos: Int64? = nil, discharge_mos: Int64? = nil, bms_system: SolarBatteryBmsSystem? = nil) {
             self.kind = kind
             self.node_id = node_id
             self.device = device
@@ -727,6 +804,7 @@ public enum Contract {
             self.stack = stack
             self.manufacturer = manufacturer
             self.manufacturer_source = manufacturer_source
+            self.mix_notes = mix_notes
             self.model = model
             self.capacity_ah = capacity_ah
             self.full_capacity_ah = full_capacity_ah
@@ -1141,6 +1219,85 @@ public enum Contract {
             self.after = after
             self.transcript = transcript
             self.received = received
+        }
+    }
+
+    public struct SolarHistoryCommand {
+        public var kind: String
+        public var node_id: String
+        public var timestamp_ms: Int64
+        public var command_id: String
+        public var port: Int64
+        public var from_item: Int64?
+        public var max_points: Int64?
+        public init(kind: String = "solar_history_command", node_id: String, timestamp_ms: Int64, command_id: String, port: Int64, from_item: Int64? = nil, max_points: Int64? = nil) {
+            self.kind = kind
+            self.node_id = node_id
+            self.timestamp_ms = timestamp_ms
+            self.command_id = command_id
+            self.port = port
+            self.from_item = from_item
+            self.max_points = max_points
+        }
+    }
+
+    public struct SolarHistoryPoint {
+        public var item: Int64
+        public var date: String
+        public var time: String
+        public var voltage_v: Double
+        public var current_a: Double
+        public var temperature_c: Double
+        public var temperature_low_c: Double?
+        public var temperature_high_c: Double?
+        public var cell_low_v: Double
+        public var cell_high_v: Double
+        public var soc_percent: Int64?
+        public var base_state: String?
+        public var error_code: String?
+        public var mosfet_state: String?
+        public init(item: Int64, date: String, time: String, voltage_v: Double, current_a: Double, temperature_c: Double, temperature_low_c: Double? = nil, temperature_high_c: Double? = nil, cell_low_v: Double, cell_high_v: Double, soc_percent: Int64? = nil, base_state: String? = nil, error_code: String? = nil, mosfet_state: String? = nil) {
+            self.item = item
+            self.date = date
+            self.time = time
+            self.voltage_v = voltage_v
+            self.current_a = current_a
+            self.temperature_c = temperature_c
+            self.temperature_low_c = temperature_low_c
+            self.temperature_high_c = temperature_high_c
+            self.cell_low_v = cell_low_v
+            self.cell_high_v = cell_high_v
+            self.soc_percent = soc_percent
+            self.base_state = base_state
+            self.error_code = error_code
+            self.mosfet_state = mosfet_state
+        }
+    }
+
+    public struct SolarHistoryResult {
+        public var kind: String
+        public var node_id: String
+        public var timestamp_ms: Int64
+        public var command_id: String
+        public var port: Int64
+        public var state: String
+        public var error: String?
+        public var part: Int64
+        public var total: Int64?
+        public var save_every_s: Int64?
+        public var points: [SolarHistoryPoint]
+        public init(kind: String = "solar_history_result", node_id: String, timestamp_ms: Int64, command_id: String, port: Int64, state: String, error: String? = nil, part: Int64, total: Int64? = nil, save_every_s: Int64? = nil, points: [SolarHistoryPoint]) {
+            self.kind = kind
+            self.node_id = node_id
+            self.timestamp_ms = timestamp_ms
+            self.command_id = command_id
+            self.port = port
+            self.state = state
+            self.error = error
+            self.part = part
+            self.total = total
+            self.save_every_s = save_every_s
+            self.points = points
         }
     }
 
@@ -2782,6 +2939,10 @@ public enum Contract {
     public static func parseSolarBatteryCommand(_ document: [String: Any]) -> SolarBatteryCommand? { check("solar_battery_command", document) == nil ? SolarBatteryCommand(reading: document) : nil }
     /// The `solar_battery_result` message, or nil when the document does not satisfy its schema.
     public static func parseSolarBatteryResult(_ document: [String: Any]) -> SolarBatteryResult? { check("solar_battery_result", document) == nil ? SolarBatteryResult(reading: document) : nil }
+    /// The `solar_history_command` message, or nil when the document does not satisfy its schema.
+    public static func parseSolarHistoryCommand(_ document: [String: Any]) -> SolarHistoryCommand? { check("solar_history_command", document) == nil ? SolarHistoryCommand(reading: document) : nil }
+    /// The `solar_history_result` message, or nil when the document does not satisfy its schema.
+    public static func parseSolarHistoryResult(_ document: [String: Any]) -> SolarHistoryResult? { check("solar_history_result", document) == nil ? SolarHistoryResult(reading: document) : nil }
     /// The `solar_inverter` message, or nil when the document does not satisfy its schema.
     public static func parseSolarInverter(_ document: [String: Any]) -> SolarInverter? { check("solar_inverter", document) == nil ? SolarInverter(reading: document) : nil }
     /// The `solar_system` message, or nil when the document does not satisfy its schema.
@@ -2833,6 +2994,8 @@ public enum Contract {
         case "solar_battery": return parseSolarBattery(document)
         case "solar_battery_command": return parseSolarBatteryCommand(document)
         case "solar_battery_result": return parseSolarBatteryResult(document)
+        case "solar_history_command": return parseSolarHistoryCommand(document)
+        case "solar_history_result": return parseSolarHistoryResult(document)
         case "solar_inverter": return parseSolarInverter(document)
         case "solar_system": return parseSolarSystem(document)
         case "system_event": return parseSystemEvent(document)
@@ -2880,6 +3043,8 @@ public enum Contract {
         case "solar_battery": return parseSolarBattery(document)?.toJSON()
         case "solar_battery_command": return parseSolarBatteryCommand(document)?.toJSON()
         case "solar_battery_result": return parseSolarBatteryResult(document)?.toJSON()
+        case "solar_history_command": return parseSolarHistoryCommand(document)?.toJSON()
+        case "solar_history_result": return parseSolarHistoryResult(document)?.toJSON()
         case "solar_inverter": return parseSolarInverter(document)?.toJSON()
         case "solar_system": return parseSolarSystem(document)?.toJSON()
         case "system_event": return parseSystemEvent(document)?.toJSON()
@@ -3192,6 +3357,17 @@ extension Contract.SolarInverter {
         self.device = Contract.str(document, "device")
         self.timestamp_ms = Contract.int(document, "timestamp_ms")
         self.mode = Contract.str(document, "mode")
+        if document["reported_mode"] != nil { self.reported_mode = Contract.str(document, "reported_mode") } else { self.reported_mode = nil }
+        if document["out_a"] != nil { self.out_a = Contract.num(document, "out_a") } else { self.out_a = nil }
+        if document["grid_a"] != nil { self.grid_a = Contract.num(document, "grid_a") } else { self.grid_a = nil }
+        if document["grid_w"] != nil { self.grid_w = Contract.num(document, "grid_w") } else { self.grid_w = nil }
+        if document["grid_direction"] != nil { self.grid_direction = Contract.str(document, "grid_direction") } else { self.grid_direction = nil }
+        if document["battery_w"] != nil { self.battery_w = Contract.num(document, "battery_w") } else { self.battery_w = nil }
+        if document["pv_a_source"] != nil { self.pv_a_source = Contract.str(document, "pv_a_source") } else { self.pv_a_source = nil }
+        if document["pv3_v"] != nil { self.pv3_v = Contract.num(document, "pv3_v") } else { self.pv3_v = nil }
+        if document["pv3_a"] != nil { self.pv3_a = Contract.num(document, "pv3_a") } else { self.pv3_a = nil }
+        if document["pv3_w"] != nil { self.pv3_w = Contract.num(document, "pv3_w") } else { self.pv3_w = nil }
+        if document["not_reported"] != nil { self.not_reported = Contract.listAt(document, "not_reported").map(Contract.asStr) } else { self.not_reported = nil }
         self.grid_v = Contract.num(document, "grid_v")
         self.grid_hz = Contract.num(document, "grid_hz")
         self.out_v = Contract.num(document, "out_v")
@@ -3244,6 +3420,17 @@ extension Contract.SolarInverter {
         out["device"] = self.device
         out["timestamp_ms"] = self.timestamp_ms
         out["mode"] = self.mode
+        if let value = self.reported_mode { out["reported_mode"] = value }
+        if let value = self.out_a { out["out_a"] = value }
+        if let value = self.grid_a { out["grid_a"] = value }
+        if let value = self.grid_w { out["grid_w"] = value }
+        if let value = self.grid_direction { out["grid_direction"] = value }
+        if let value = self.battery_w { out["battery_w"] = value }
+        if let value = self.pv_a_source { out["pv_a_source"] = value }
+        if let value = self.pv3_v { out["pv3_v"] = value }
+        if let value = self.pv3_a { out["pv3_a"] = value }
+        if let value = self.pv3_w { out["pv3_w"] = value }
+        if let value = self.not_reported { out["not_reported"] = value }
         out["grid_v"] = self.grid_v
         out["grid_hz"] = self.grid_hz
         out["out_v"] = self.out_v
@@ -3286,6 +3473,26 @@ extension Contract.SolarInverter {
         if let value = self.charge_current_options_a { out["charge_current_options_a"] = value }
         if let value = self.ac_charge_current_options_a { out["ac_charge_current_options_a"] = value }
         if let value = self.bms { out["bms"] = value.toJSON() }
+        return out
+    }
+}
+
+extension Contract.SolarModuleTemperatureSensors {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        if document["label"] != nil { self.label = Contract.str(document, "label") } else { self.label = nil }
+        self.c = Contract.num(document, "c")
+        if document["state"] != nil { self.state = Contract.str(document, "state") } else { self.state = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        if let value = self.label { out["label"] = value }
+        out["c"] = self.c
+        if let value = self.state { out["state"] = value }
         return out
     }
 }
@@ -3348,6 +3555,34 @@ extension Contract.SolarModuleFlags {
     }
 }
 
+extension Contract.SolarModuleHardware {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.source = Contract.str(document, "source")
+        if document["year"] != nil { self.year = Contract.int(document, "year") } else { self.year = nil }
+        if document["plant"] != nil { self.plant = Contract.str(document, "plant") } else { self.plant = nil }
+        if document["revision"] != nil { self.revision = Contract.str(document, "revision") } else { self.revision = nil }
+        if document["board"] != nil { self.board = Contract.str(document, "board") } else { self.board = nil }
+        if document["cells_series"] != nil { self.cells_series = Contract.int(document, "cells_series") } else { self.cells_series = nil }
+        if document["part"] != nil { self.part = Contract.str(document, "part") } else { self.part = nil }
+        if document["family"] != nil { self.family = Contract.str(document, "family") } else { self.family = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["source"] = self.source
+        if let value = self.year { out["year"] = value }
+        if let value = self.plant { out["plant"] = value }
+        if let value = self.revision { out["revision"] = value }
+        if let value = self.board { out["board"] = value }
+        if let value = self.cells_series { out["cells_series"] = value }
+        if let value = self.part { out["part"] = value }
+        if let value = self.family { out["family"] = value }
+        return out
+    }
+}
+
 extension Contract.SolarModule {
     /// The message from a document that has passed its schema.
     public init(reading document: [String: Any]) {
@@ -3362,6 +3597,10 @@ extension Contract.SolarModule {
         if document["cells_v"] != nil { self.cells_v = Contract.listAt(document, "cells_v").map(Contract.asNum) } else { self.cells_v = nil }
         if document["counters"] != nil { self.counters = Contract.objAt(document, "counters").mapValues(Contract.asInt) } else { self.counters = nil }
         if document["temperatures_c"] != nil { self.temperatures_c = Contract.listAt(document, "temperatures_c").map(Contract.asNum) } else { self.temperatures_c = nil }
+        if document["temperature_low_c"] != nil { self.temperature_low_c = Contract.num(document, "temperature_low_c") } else { self.temperature_low_c = nil }
+        if document["temperature_high_c"] != nil { self.temperature_high_c = Contract.num(document, "temperature_high_c") } else { self.temperature_high_c = nil }
+        if document["temperature_sensors"] != nil { self.temperature_sensors = Contract.listAt(document, "temperature_sensors").map { Contract.SolarModuleTemperatureSensors(reading: Contract.objOf($0)) } } else { self.temperature_sensors = nil }
+        if document["cells_coulomb_percent"] != nil { self.cells_coulomb_percent = Contract.listAt(document, "cells_coulomb_percent").map(Contract.asInt) } else { self.cells_coulomb_percent = nil }
         if document["capacity_ah"] != nil { self.capacity_ah = Contract.num(document, "capacity_ah") } else { self.capacity_ah = nil }
         if document["full_capacity_ah"] != nil { self.full_capacity_ah = Contract.num(document, "full_capacity_ah") } else { self.full_capacity_ah = nil }
         if document["cycles"] != nil { self.cycles = Contract.int(document, "cycles") } else { self.cycles = nil }
@@ -3383,6 +3622,8 @@ extension Contract.SolarModule {
         if document["serial"] != nil { self.serial = Contract.str(document, "serial") } else { self.serial = nil }
         if document["board"] != nil { self.board = Contract.str(document, "board") } else { self.board = nil }
         if document["chip"] != nil { self.chip = Contract.str(document, "chip") } else { self.chip = nil }
+        if document["console_port"] != nil { self.console_port = Contract.int(document, "console_port") } else { self.console_port = nil }
+        if document["hardware"] != nil { self.hardware = Contract.SolarModuleHardware(reading: Contract.objAt(document, "hardware")) } else { self.hardware = nil }
         if document["specification"] != nil { self.specification = Contract.str(document, "specification") } else { self.specification = nil }
         if document["boot_version"] != nil { self.boot_version = Contract.str(document, "boot_version") } else { self.boot_version = nil }
         if document["comm_version"] != nil { self.comm_version = Contract.str(document, "comm_version") } else { self.comm_version = nil }
@@ -3406,6 +3647,10 @@ extension Contract.SolarModule {
         if let value = self.cells_v { out["cells_v"] = value }
         if let value = self.counters { out["counters"] = value }
         if let value = self.temperatures_c { out["temperatures_c"] = value }
+        if let value = self.temperature_low_c { out["temperature_low_c"] = value }
+        if let value = self.temperature_high_c { out["temperature_high_c"] = value }
+        if let value = self.temperature_sensors { out["temperature_sensors"] = value.map { $0.toJSON() } }
+        if let value = self.cells_coulomb_percent { out["cells_coulomb_percent"] = value }
         if let value = self.capacity_ah { out["capacity_ah"] = value }
         if let value = self.full_capacity_ah { out["full_capacity_ah"] = value }
         if let value = self.cycles { out["cycles"] = value }
@@ -3427,6 +3672,8 @@ extension Contract.SolarModule {
         if let value = self.serial { out["serial"] = value }
         if let value = self.board { out["board"] = value }
         if let value = self.chip { out["chip"] = value }
+        if let value = self.console_port { out["console_port"] = value }
+        if let value = self.hardware { out["hardware"] = value.toJSON() }
         if let value = self.specification { out["specification"] = value }
         if let value = self.boot_version { out["boot_version"] = value }
         if let value = self.comm_version { out["comm_version"] = value }
@@ -3452,6 +3699,9 @@ extension Contract.SolarBatteryBmsSystem {
         if document["discharge_voltage_v"] != nil { self.discharge_voltage_v = Contract.num(document, "discharge_voltage_v") } else { self.discharge_voltage_v = nil }
         if document["charge_current_a"] != nil { self.charge_current_a = Contract.num(document, "charge_current_a") } else { self.charge_current_a = nil }
         if document["discharge_current_a"] != nil { self.discharge_current_a = Contract.num(document, "discharge_current_a") } else { self.discharge_current_a = nil }
+        if document["charge_allowed"] != nil { self.charge_allowed = Contract.flag(document, "charge_allowed") } else { self.charge_allowed = nil }
+        if document["discharge_allowed"] != nil { self.discharge_allowed = Contract.flag(document, "discharge_allowed") } else { self.discharge_allowed = nil }
+        if document["force_charge"] != nil { self.force_charge = Contract.flag(document, "force_charge") } else { self.force_charge = nil }
     }
 
     /// The document the message was read from, with the members the schema names and no other.
@@ -3468,6 +3718,9 @@ extension Contract.SolarBatteryBmsSystem {
         if let value = self.discharge_voltage_v { out["discharge_voltage_v"] = value }
         if let value = self.charge_current_a { out["charge_current_a"] = value }
         if let value = self.discharge_current_a { out["discharge_current_a"] = value }
+        if let value = self.charge_allowed { out["charge_allowed"] = value }
+        if let value = self.discharge_allowed { out["discharge_allowed"] = value }
+        if let value = self.force_charge { out["force_charge"] = value }
         return out
     }
 }
@@ -3493,6 +3746,7 @@ extension Contract.SolarBattery {
         self.stack = Contract.listAt(document, "stack").map { Contract.SolarModule(reading: Contract.objOf($0)) }
         if document["manufacturer"] != nil { self.manufacturer = Contract.str(document, "manufacturer") } else { self.manufacturer = nil }
         if document["manufacturer_source"] != nil { self.manufacturer_source = Contract.str(document, "manufacturer_source") } else { self.manufacturer_source = nil }
+        if document["mix_notes"] != nil { self.mix_notes = Contract.listAt(document, "mix_notes").map(Contract.asStr) } else { self.mix_notes = nil }
         if document["model"] != nil { self.model = Contract.str(document, "model") } else { self.model = nil }
         if document["capacity_ah"] != nil { self.capacity_ah = Contract.num(document, "capacity_ah") } else { self.capacity_ah = nil }
         if document["full_capacity_ah"] != nil { self.full_capacity_ah = Contract.num(document, "full_capacity_ah") } else { self.full_capacity_ah = nil }
@@ -3528,6 +3782,7 @@ extension Contract.SolarBattery {
         out["stack"] = self.stack.map { $0.toJSON() }
         if let value = self.manufacturer { out["manufacturer"] = value }
         if let value = self.manufacturer_source { out["manufacturer_source"] = value }
+        if let value = self.mix_notes { out["mix_notes"] = value }
         if let value = self.model { out["model"] = value }
         if let value = self.capacity_ah { out["capacity_ah"] = value }
         if let value = self.full_capacity_ah { out["full_capacity_ah"] = value }
@@ -4040,6 +4295,106 @@ extension Contract.SolarBatteryResult {
         if let value = self.after { out["after"] = value }
         if let value = self.transcript { out["transcript"] = value }
         if let value = self.received { out["received"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarHistoryCommand {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        self.node_id = Contract.str(document, "node_id")
+        self.timestamp_ms = Contract.int(document, "timestamp_ms")
+        self.command_id = Contract.str(document, "command_id")
+        self.port = Contract.int(document, "port")
+        if document["from_item"] != nil { self.from_item = Contract.int(document, "from_item") } else { self.from_item = nil }
+        if document["max_points"] != nil { self.max_points = Contract.int(document, "max_points") } else { self.max_points = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        out["node_id"] = self.node_id
+        out["timestamp_ms"] = self.timestamp_ms
+        out["command_id"] = self.command_id
+        out["port"] = self.port
+        if let value = self.from_item { out["from_item"] = value }
+        if let value = self.max_points { out["max_points"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarHistoryPoint {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.item = Contract.int(document, "item")
+        self.date = Contract.str(document, "date")
+        self.time = Contract.str(document, "time")
+        self.voltage_v = Contract.num(document, "voltage_v")
+        self.current_a = Contract.num(document, "current_a")
+        self.temperature_c = Contract.num(document, "temperature_c")
+        if document["temperature_low_c"] != nil { self.temperature_low_c = Contract.num(document, "temperature_low_c") } else { self.temperature_low_c = nil }
+        if document["temperature_high_c"] != nil { self.temperature_high_c = Contract.num(document, "temperature_high_c") } else { self.temperature_high_c = nil }
+        self.cell_low_v = Contract.num(document, "cell_low_v")
+        self.cell_high_v = Contract.num(document, "cell_high_v")
+        if document["soc_percent"] != nil { self.soc_percent = Contract.int(document, "soc_percent") } else { self.soc_percent = nil }
+        if document["base_state"] != nil { self.base_state = Contract.str(document, "base_state") } else { self.base_state = nil }
+        if document["error_code"] != nil { self.error_code = Contract.str(document, "error_code") } else { self.error_code = nil }
+        if document["mosfet_state"] != nil { self.mosfet_state = Contract.str(document, "mosfet_state") } else { self.mosfet_state = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["item"] = self.item
+        out["date"] = self.date
+        out["time"] = self.time
+        out["voltage_v"] = self.voltage_v
+        out["current_a"] = self.current_a
+        out["temperature_c"] = self.temperature_c
+        if let value = self.temperature_low_c { out["temperature_low_c"] = value }
+        if let value = self.temperature_high_c { out["temperature_high_c"] = value }
+        out["cell_low_v"] = self.cell_low_v
+        out["cell_high_v"] = self.cell_high_v
+        if let value = self.soc_percent { out["soc_percent"] = value }
+        if let value = self.base_state { out["base_state"] = value }
+        if let value = self.error_code { out["error_code"] = value }
+        if let value = self.mosfet_state { out["mosfet_state"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarHistoryResult {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        self.node_id = Contract.str(document, "node_id")
+        self.timestamp_ms = Contract.int(document, "timestamp_ms")
+        self.command_id = Contract.str(document, "command_id")
+        self.port = Contract.int(document, "port")
+        self.state = Contract.str(document, "state")
+        if document["error"] != nil { self.error = Contract.str(document, "error") } else { self.error = nil }
+        self.part = Contract.int(document, "part")
+        if document["total"] != nil { self.total = Contract.int(document, "total") } else { self.total = nil }
+        if document["save_every_s"] != nil { self.save_every_s = Contract.int(document, "save_every_s") } else { self.save_every_s = nil }
+        self.points = Contract.listAt(document, "points").map { Contract.SolarHistoryPoint(reading: Contract.objOf($0)) }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        out["node_id"] = self.node_id
+        out["timestamp_ms"] = self.timestamp_ms
+        out["command_id"] = self.command_id
+        out["port"] = self.port
+        out["state"] = self.state
+        if let value = self.error { out["error"] = value }
+        out["part"] = self.part
+        if let value = self.total { out["total"] = value }
+        if let value = self.save_every_s { out["save_every_s"] = value }
+        out["points"] = self.points.map { $0.toJSON() }
         return out
     }
 }
