@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The README is made again from its shared source, with the current number of tests.
 - The copy of the shared contract is the current one (the finer mode and output current of an inverter, the grid direction, the history of a battery).
 - The CI fetches the sibling repositories from the server and the owner it runs on, so it also works on a copy of the ecosystem hosted somewhere else.
 - **The text and the picture of a notice can be kept hidden:** a new switch in the notice settings (off by default) makes a notice say only that something arrived, with no camera picture. When the phone's own settings hide previews, the notice now says so instead of showing nothing.
