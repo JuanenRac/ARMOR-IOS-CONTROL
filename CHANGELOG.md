@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The text and the picture of a notice can be kept hidden:** a new switch in the notice settings (off by default) makes a notice say only that something arrived, with no camera picture. When the phone's own settings hide previews, the notice now says so instead of showing nothing.
+
 - **What an inverter measures and never an invented zero** (port of the Android app): the detail of an inverter shows the mode the unit reports (bypass, eco, hybrid...), the grid with its voltage, current, power and frequency, the output current, the battery power it reports and a third panel input, and marks a panel current worked out from power and voltage as calculated. The numbers an equipment does not have (`not_reported`) are read as missing and shown as —, with a line naming them.
 - **Every temperature sensor of a battery module with what it measures** (BMS board, each group of cells, MOS) with its state when it is not Normal and the lowest and highest of its cells; the hardware the shared rules tell from the model and the serial number; and what is wrong with the mix of a stack. In the eight languages, with a test.
 

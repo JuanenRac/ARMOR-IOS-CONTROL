@@ -1550,5 +1550,8 @@
  "Familias que no deben compartir pila": "同じスタックにできないファミリー",
  "La maestra es más antigua que otro módulo": "マスターが他のモジュールより古い",
  "Módulos de 24 V y 48 V juntos": "24 V と 48 V のモジュールが混在",
- "Mezcla de módulos": "モジュールの組み合わせ"
+ "Mezcla de módulos": "モジュールの組み合わせ",
+ "Hay un aviso nuevo": "新しい通知があります",
+ "Ocultar el texto y la foto de los avisos": "通知の本文と写真を隠す",
+ "Desactivado por defecto. Activado, el aviso solo dice que ha llegado algo; abre la aplicación para ver qué es.": "既定でオフです。オンにすると、通知は何かが届いたことだけを伝えます。内容はアプリを開いて確認してください。"
 }

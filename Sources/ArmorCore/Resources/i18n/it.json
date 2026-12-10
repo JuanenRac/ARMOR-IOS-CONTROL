@@ -1550,5 +1550,8 @@
  "Familias que no deben compartir pila": "Famiglie che non devono condividere una pila",
  "La maestra es más antigua que otro módulo": "Il master è più vecchio di un altro modulo",
  "Módulos de 24 V y 48 V juntos": "Moduli da 24 V e 48 V insieme",
- "Mezcla de módulos": "Miscela di moduli"
+ "Mezcla de módulos": "Miscela di moduli",
+ "Hay un aviso nuevo": "C'è un nuovo avviso",
+ "Ocultar el texto y la foto de los avisos": "Nascondi testo e foto degli avvisi",
+ "Desactivado por defecto. Activado, el aviso solo dice que ha llegado algo; abre la aplicación para ver qué es.": "Disattivato per impostazione predefinita. Attivo, l'avviso dice solo che è arrivato qualcosa; apri l'app per vedere cosa."
 }

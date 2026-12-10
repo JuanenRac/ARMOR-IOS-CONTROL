@@ -60,6 +60,18 @@ public enum NoticeActions {
 }
 
 /// Whether the "Confirm" action of an alarm notice asks for the phone to be unlocked first. On by default (as in the Android app); the person can turn it off.
+/// What a notice says on a locked phone. By default the whole text (and the picture, if asked for); the person can keep them out, and the notice then only says that something arrived.
+public enum NoticePrivacy {
+    private static let key = "notice_hide_text"
+    public static func hidden(_ store: KeyValueStore) -> Bool { store.get(key) == "1" }
+    public static func setHidden(_ store: KeyValueStore, _ on: Bool) { if on { store.put(key, "1") } else { store.remove(key) } }
+
+    /// The title and the text a notice carries: those of the alarm, or the generic ones when the person keeps them hidden.
+    public static func shown(title: String, text: String, hidden: Bool, generic: (title: String, text: String)) -> (title: String, text: String) {
+        hidden ? generic : (title, text)
+    }
+}
+
 public enum AlarmConfirmLock {
     private static let key = "alarm_confirm_needs_unlock"
     public static func required(_ store: KeyValueStore) -> Bool { store.get(key) != "0" }

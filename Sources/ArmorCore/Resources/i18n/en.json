@@ -1550,5 +1550,8 @@
  "Familias que no deben compartir pila": "Families that must not share a stack",
  "La maestra es más antigua que otro módulo": "The master is older than another module",
  "Módulos de 24 V y 48 V juntos": "24 V and 48 V modules together",
- "Mezcla de módulos": "Mix of modules"
+ "Mezcla de módulos": "Mix of modules",
+ "Hay un aviso nuevo": "There is a new notice",
+ "Ocultar el texto y la foto de los avisos": "Hide the text and picture of notices",
+ "Desactivado por defecto. Activado, el aviso solo dice que ha llegado algo; abre la aplicación para ver qué es.": "Off by default. When on, the notice only says that something arrived; open the app to see what it is."
 }

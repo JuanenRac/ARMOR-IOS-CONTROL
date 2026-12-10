@@ -1550,5 +1550,8 @@
  "Familias que no deben compartir pila": "不应共用电池组的系列",
  "La maestra es más antigua que otro módulo": "主机比其他模块旧",
  "Módulos de 24 V y 48 V juntos": "24 V 与 48 V 模块混用",
- "Mezcla de módulos": "模块组合"
+ "Mezcla de módulos": "模块组合",
+ "Hay un aviso nuevo": "有一条新通知",
+ "Ocultar el texto y la foto de los avisos": "隐藏通知的文字和照片",
+ "Desactivado por defecto. Activado, el aviso solo dice que ha llegado algo; abre la aplicación para ver qué es.": "默认关闭。开启后，通知只提示有新内容；请打开应用查看。"
 }

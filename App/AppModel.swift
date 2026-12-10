@@ -404,14 +404,23 @@ final class AppModel: ObservableObject {
         let confirm = UNNotificationAction(identifier: NoticeActions.acknowledgeActionId, title: tr("Confirmar"), options: confirmNeedsUnlock ? [.authenticationRequired] : [])
         // a notice about a camera offers to open it: the app comes to the front on the Cameras place with that camera in full screen
         let open = UNNotificationAction(identifier: NoticeActions.openCameraActionId, title: tr("Abrir cámara"), options: [.foreground])
+        // when the settings of the phone hide the previews, the notice says this instead of nothing
+        let placeholder = tr("Hay un aviso nuevo")
         UNUserNotificationCenter.current().setNotificationCategories([
-            UNNotificationCategory(identifier: NoticeActions.categoryId, actions: [confirm], intentIdentifiers: [], options: []),
-            UNNotificationCategory(identifier: NoticeActions.openCameraCategoryId, actions: [open], intentIdentifiers: [], options: []),
-            UNNotificationCategory(identifier: NoticeActions.ackAndOpenCategoryId, actions: [confirm, open], intentIdentifiers: [], options: []),
+            UNNotificationCategory(identifier: NoticeActions.categoryId, actions: [confirm], intentIdentifiers: [], hiddenPreviewsBodyPlaceholder: placeholder, options: []),
+            UNNotificationCategory(identifier: NoticeActions.openCameraCategoryId, actions: [open], intentIdentifiers: [], hiddenPreviewsBodyPlaceholder: placeholder, options: []),
+            UNNotificationCategory(identifier: NoticeActions.ackAndOpenCategoryId, actions: [confirm, open], intentIdentifiers: [], hiddenPreviewsBodyPlaceholder: placeholder, options: []),
         ])
     }
 
     var confirmNeedsUnlock: Bool { AlarmConfirmLock.required(prefs) }
+
+    var noticeTextHidden: Bool { NoticePrivacy.hidden(prefs) }
+
+    func setNoticeTextHidden(_ on: Bool) {
+        NoticePrivacy.setHidden(prefs, on)
+        objectWillChange.send()
+    }
 
     func setConfirmNeedsUnlock(_ on: Bool) {
         AlarmConfirmLock.setRequired(prefs, on)
@@ -438,8 +447,10 @@ final class AppModel: ObservableObject {
         for message in WatchRelay.messages(for: notice, enabled: watchRelayOn && decision != .hide) { WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: message) }
         if decision == .hide { return }
         let content = UNMutableNotificationContent()
-        content.title = notice.title
-        content.body = notice.text
+        let hidden = noticeTextHidden
+        let words = NoticePrivacy.shown(title: notice.title, text: notice.text, hidden: hidden, generic: (title: "A.R.M.O.R.", text: tr("Hay un aviso nuevo")))
+        content.title = words.title
+        content.body = words.text
         content.threadIdentifier = "armor-alarms"
         if let category = NoticeActions.category(alarmId: notice.alarmId, cameraId: notice.cameraId) { content.categoryIdentifier = category; content.userInfo = NoticeActions.userInfo(alarmId: notice.alarmId, cameraId: notice.cameraId) }
         let critical = notice.severity == "critical"
@@ -458,7 +469,7 @@ final class AppModel: ObservableObject {
         let request = UNNotificationRequest(identifier: "armor-\(notice.id)", content: content, trigger: nil)   // the event id: a push for the same event replaces it
         UNUserNotificationCenter.current().add(request)
         // The picture of the camera, when the person asked for it: the notice is shown at once and replaced, without sound, by the same notice with the picture if the server gives it.
-        if let camera = notice.cameraId, NoticePhoto.wanted(enabled: noticePhotoEnabled, notice: notice) {
+        if !hidden, let camera = notice.cameraId, NoticePhoto.wanted(enabled: noticePhotoEnabled, notice: notice) {
             Task { [weak self] in
                 guard let self, let attachment = await self.noticePhotoAttachment(camera), let again = content.mutableCopy() as? UNMutableNotificationContent else { return }
                 again.attachments = [attachment]; again.sound = nil; again.interruptionLevel = .passive
