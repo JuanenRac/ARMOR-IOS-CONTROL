@@ -222,7 +222,11 @@ private struct InverterSection: View {
                 Spacer()
                 SolarMarks(device: device)
             }
-            if !r.manufacturer.isEmpty { ValueLine(label: model.tr("Fabricante"), value: r.manufacturer + (r.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : "")) }
+            if !r.manufacturer.isEmpty { ValueLine(label: model.tr("Fabricante"), value: r.manufacturer + (r.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : r.manufacturerConfigured ? " (" + model.tr("puesto en el nodo") + ")" : "")) }
+            if !r.gridDirection.isEmpty { ValueLine(label: model.tr("Sentido de la red"), value: r.gridDirection == "import" ? model.tr("Tomando de la red") : r.gridDirection == "export" ? model.tr("Entregando a la red") : model.tr("En reposo")) }
+            ForEach(r.phases, id: \.number) { phase in
+                ValueLine(label: model.tr("Fase %s").replacingOccurrences(of: "%s", with: String(phase.number)), value: [phase.voltageV.map { String(format: "%.1f V", $0) }, phase.currentA.map { String(format: "%.1f A", $0) }, phase.va.map { "\(Int($0)) VA" }].compactMap { $0 }.joined(separator: " · "))
+            }
             let ac = SolarSupply.hasAcSide(r)
             ValueLine(label: model.tr("La casa se alimenta de"), value: model.tr(SolarSupply.phrase(SolarSupply.house(r, stale: device.stale))))
             ValueLine(label: model.tr("Prioridad de la fuente de salida"), value: SolarDetail.priorityPhrase(r.outputPriority).map { model.tr($0) } ?? "—")
@@ -294,7 +298,8 @@ private struct SolarBatterySection: View {
                     Text(device.name).font(.headline).foregroundColor(device.stale ? Theme.muted : .white)
                     let modelName = SolarText.model(device.model)
                     Text([SolarText.batteryState(r.state, model.translator), modelName.isEmpty ? r.model : modelName,
-                          r.manufacturer.isEmpty ? "" : r.manufacturer + (r.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : "")].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundColor(Theme.muted)
+                          r.manufacturer.isEmpty ? "" : r.manufacturer + (r.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : r.manufacturerConfigured ? " (" + model.tr("puesto en el nodo") + ")" : ""),
+                          ["lfp": "LiFePO4", "lto": "LTO", "li-ion": "Li-ion"][r.chemistry].map { $0 + (r.nominalV.map { " \($0) V" } ?? "") } ?? ""].filter { !$0.isEmpty }.joined(separator: " · ")).font(.caption).foregroundColor(Theme.muted)
                 }
                 Spacer()
                 VStack(alignment: .trailing) {

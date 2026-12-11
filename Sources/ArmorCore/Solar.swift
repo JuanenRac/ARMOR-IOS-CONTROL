@@ -57,6 +57,8 @@ public struct SolarInverterReading: Equatable, Sendable {
     public var gridA: Double? = nil, gridW: Double? = nil, batteryW: Double? = nil, pv3V: Double? = nil, pv3A: Double? = nil, pv3W: Double? = nil
     /// The panel current is the power over the voltage: the protocol has none.
     public var pvACalculated: Bool = false
+    /// Which way the power flows at the grid (import, export, idle; "" when not told), the phases of a three-phase unit and whether the owner wrote the maker on the node.
+    public var gridDirection: String = "", phases: [SolarPhase] = [], manufacturerConfigured: Bool = false
     /// The required numbers the unit does not have: read as nil (shown as —), never as 0.
     public var notReported: [String] = []
 }
@@ -130,6 +132,19 @@ public struct SolarModule: Equatable, Sendable {
     public var temperatureLowC: Double? = nil, temperatureHighC: Double? = nil
     /// What the shared rules tell from the model and the serial number; nil when nothing.
     public var hardware: ModuleHardware? = nil
+    /// The node port whose console it answers on, the date it was made and the date and time of its own clock.
+    public var consolePort: Int? = nil, manufactureDate: String = "", batteryTime: String = "", manufacturerConfigured: Bool = false
+}
+
+/// One phase of a three-phase inverter: only what it said of it.
+public struct SolarPhase: Equatable, Sendable {
+    public let number: Int
+    public let voltageV: Double?, currentA: Double?, va: Double?
+}
+
+/// The voltages of a cell the node's port warns and alarms at.
+public struct PortCellLimits: Equatable, Sendable {
+    public let lowAlarmV: Double, lowWarnV: Double, highWarnV: Double, highAlarmV: Double
 }
 
 /// An entry of a battery's event log: the protection fields are the console's own words (a number and a mnemonic), never decoded.
@@ -167,6 +182,8 @@ public struct SolarBatteryReading: Equatable, Sendable {
     public var modulesAbsent = 0
     /// What the shared rules say is wrong with the mix of modules (cells_mismatch, family_mismatch, master_older, voltage_mismatch).
     public var mixNotes: [String] = []
+    /// The chemistry of the node's port (lfp, lto, li-ion; "" when it is the usual one and not told), its nominal voltage and its cell limits.
+    public var chemistry: String = "", nominalV: Int? = nil, cellLimits: PortCellLimits? = nil, manufacturerConfigured: Bool = false
     /// Watts at the battery: positive while charging.
     public var powerW: Double? { if let voltageV, let currentA { return voltageV * currentA }; return nil }
 }
@@ -316,11 +333,15 @@ public enum SolarParser {
     private static func inverterOf(_ r: JSON) -> SolarInverterReading {
         let mode = r.str("mode", "unknown")
         let units = r.objects("units").map { SolarUnit(unit: $0.int("unit"), mode: $0.str("mode", "unknown"), serial: $0.str("serial"), faultCode: $0.str("fault_code"), outW: $0.double("out_w"), loadPercent: $0.double("load_percent"), batteryV: $0.double("battery_v")) }
-        return SolarInverterReading(mode: mode, gridV: r.double("grid_v"), gridHz: r.double("grid_hz"), outV: r.double("out_v"), outHz: r.double("out_hz"), outVa: r.double("out_va"), outW: r.double("out_w"), loadPercent: r.double("load_percent"),
+        var reading = SolarInverterReading(mode: mode, gridV: r.double("grid_v"), gridHz: r.double("grid_hz"), outV: r.double("out_v"), outHz: r.double("out_hz"), outVa: r.double("out_va"), outW: r.double("out_w"), loadPercent: r.double("load_percent"),
                                     batteryV: r.double("battery_v"), batteryA: r.double("battery_a"), batteryPercent: r.double("battery_percent"), pvV: r.double("pv_v"), pvA: r.double("pv_a"), pvW: r.double("pv_w"), heatsinkC: r.double("heatsink_c"),
                                     acCharging: r.bool("ac_charging"), pvCharging: r.bool("pv_charging"), loadOn: r.bool("load_on"), warnings: strings(r["warnings"]),
                                     pv2V: r.double("pv2_v"), pv2A: r.double("pv2_a"), pv2W: r.double("pv2_w"), units: units, totalOutW: r.double("total_out_w"),
                                     manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", outputPriority: r.object("ratings")?.str("output_priority") ?? "", energy: energy(r), details: SolarDetail.inverter(r))
+        reading.gridDirection = ["import", "export", "idle"].contains(r.str("grid_direction")) ? r.str("grid_direction") : ""
+        reading.phases = r.objects("phases").map { SolarPhase(number: $0.int("n"), voltageV: $0.double("voltage_v"), currentA: $0.double("current_a"), va: $0.double("va")) }.filter { (1...3).contains($0.number) }
+        reading.manufacturerConfigured = r.str("manufacturer_source") == "configured"
+        return reading
     }
 
     private static func energy(_ r: JSON) -> EnergyCounters? {
@@ -346,6 +367,10 @@ public enum SolarParser {
         }
         module.temperatureLowC = m.double("temperature_low_c")
         module.temperatureHighC = m.double("temperature_high_c")
+        module.consolePort = whole(m, "console_port").flatMap { (1...10).contains($0) ? $0 : nil }
+        module.manufactureDate = m.str("manufacture_date")
+        module.batteryTime = m.str("battery_time")
+        module.manufacturerConfigured = m.str("manufacturer_source") == "configured"
         if let h = m.object("hardware") {
             module.hardware = ModuleHardware(year: whole(h, "year"), plant: h.str("plant"), revision: h.str("revision"), board: h.str("board"), part: h.str("part"), cellsSeries: whole(h, "cells_series"))
         }
@@ -383,6 +408,12 @@ public enum SolarParser {
                             stack: stack, healthPercent: whole(r, "health_percent"), fullEstimated: each != nil,
                             manufacturer: r.str("manufacturer"), manufacturerDeduced: r.str("manufacturer_source") == "deduced", stackSays: stackSays(r.object("bms_system")),
                             details: SolarDetail.battery(r), absent: SolarDetail.absent(r), modulesAbsent: r.int("modules_absent"))
+        reading.chemistry = ["lfp", "lto", "li-ion"].contains(r.str("chemistry")) ? r.str("chemistry") : ""
+        reading.nominalV = whole(r, "nominal_v")
+        if let l = r.object("cell_limits"), let lowAlarm = l.double("low_alarm_v"), let lowWarn = l.double("low_warn_v"), let highWarn = l.double("high_warn_v"), let highAlarm = l.double("high_alarm_v"), highAlarm > lowAlarm {
+            reading.cellLimits = PortCellLimits(lowAlarmV: lowAlarm, lowWarnV: lowWarn, highWarnV: highWarn, highAlarmV: highAlarm)
+        }
+        reading.manufacturerConfigured = r.str("manufacturer_source") == "configured"
         reading.mixNotes = strings(r["mix_notes"]).filter { ["cells_mismatch", "family_mismatch", "master_older", "voltage_mismatch"].contains($0) }
         return reading
     }

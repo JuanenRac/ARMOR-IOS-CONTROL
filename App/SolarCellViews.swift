@@ -262,7 +262,10 @@ struct ModuleSection: View {
 
     @ViewBuilder private func detailLines(_ module: SolarModule) -> some View {
         if !module.model.isEmpty { ValueLine(label: model.tr("Modelo"), value: module.model) }
-        if !module.manufacturer.isEmpty { ValueLine(label: model.tr("Fabricante"), value: module.manufacturer + (module.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : "")) }
+        if !module.manufacturer.isEmpty { ValueLine(label: model.tr("Fabricante"), value: module.manufacturer + (module.manufacturerDeduced ? " (" + model.tr("deducido") + ")" : module.manufacturerConfigured ? " (" + model.tr("puesto en el nodo") + ")" : "")) }
+        if let port = module.consolePort { ValueLine(label: model.tr("Puerto de consola del nodo"), value: String(port)) }
+        if !module.manufactureDate.isEmpty { ValueLine(label: model.tr("Fecha de fabricación"), value: module.manufactureDate) }
+        if !module.batteryTime.isEmpty { ValueLine(label: model.tr("Reloj de la batería"), value: module.batteryTime) }
         identityLines(module)
         let versions = [module.boardVersion, module.mainSoftVersion, module.softVersion].filter { !$0.isEmpty }
         if !versions.isEmpty { ValueLine(label: model.tr("Firmware"), value: versions.joined(separator: " · ")) }

@@ -153,8 +153,13 @@ public enum SolarCells {
 
     /// The whole bank: its worst module, a fault when the battery itself says a protection is acting, and the extremes of all its cells.
     public static func bank(deviceModel: String, reading: SolarBatteryReading, settings: SolarViewSettings) -> BankView {
+        // the limits of the node's port (LTO, Li-ion or the owner's own) judge the cells whatever the make of the battery
+        var judged = settings
+        if let own = reading.cellLimits {
+            judged.cell = CellLimits(barEmptyV: own.lowAlarmV, barFullV: own.highAlarmV, lowV: own.lowWarnV, highV: own.highWarnV, faultLowV: own.lowAlarmV, faultHighV: own.highAlarmV)
+        }
         let modules: [ModuleView] = reading.stack.map { item in
-            let view = module(item, lfp: isLfp(deviceModel: deviceModel, readingModel: item.model.isEmpty ? reading.model : item.model), settings: settings)
+            let view = module(item, lfp: reading.cellLimits != nil || isLfp(deviceModel: deviceModel, readingModel: item.model.isEmpty ? reading.model : item.model), settings: judged)
             guard sheetUnanswered(item, in: reading.stack) else { return view }
             var trouble = view.trouble
             trouble.noSheet = true

@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **More of what the solar node reads is shown:** the chemistry and nominal voltage of a battery port, with its cells judged by that port's own limits instead of those of LFP; the console port, date of manufacture and own clock of a module; a maker written in the node's settings; which way the power flows at the grid and each phase of a three-phase inverter. In the eight languages.
+
 ## [0.1.2] - Safer lock screen notices and the new fields of the solar system
 
 - The README is made again from its shared source, with the current number of tests.
