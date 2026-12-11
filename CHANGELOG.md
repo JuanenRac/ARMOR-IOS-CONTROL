@@ -4,14 +4,14 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.2] - Safer lock screen notices and the new fields of the solar system
+
 - The README is made again from its shared source, with the current number of tests.
 - The copy of the shared contract is the current one (the finer mode and output current of an inverter, the grid direction, the history of a battery).
 - The CI fetches the sibling repositories from the server and the owner it runs on, so it also works on a copy of the ecosystem hosted somewhere else.
 - **The text and the picture of a notice can be kept hidden:** a new switch in the notice settings (off by default) makes a notice say only that something arrived, with no camera picture. When the phone's own settings hide previews, the notice now says so instead of showing nothing.
-
 - **What an inverter measures and never an invented zero** (port of the Android app): the detail of an inverter shows the mode the unit reports (bypass, eco, hybrid...), the grid with its voltage, current, power and frequency, the output current, the battery power it reports and a third panel input, and marks a panel current worked out from power and voltage as calculated. The numbers an equipment does not have (`not_reported`) are read as missing and shown as —, with a line naming them.
 - **Every temperature sensor of a battery module with what it measures** (BMS board, each group of cells, MOS) with its state when it is not Normal and the lowest and highest of its cells; the hardware the shared rules tell from the model and the serial number; and what is wrong with the mix of a stack. In the eight languages, with a test.
-
 - **The chip of a battery module by its name:** the details of a module show STM32F107, N32G455VEL7 (serial E2/C3) or TM4C123BH6PZI7 (US2000B, US2000 Plus and US3000A) instead of "old chip"/"new chip", in the eight languages; the contract copy accepts `chip: "tm4c123"`.
 - **A very short solar view for the watch:** while the watch option is on, what the Solar screen reads is sent to the watch (where the house is fed from, panel power, energy of the day, battery; one line per inverter when there are several). It is also sent away from the Solar screen: at most every five minutes while the app is open, when a push wakes it and when the watch app comes within reach, only with the watch option on and the watch app reachable. iOS gives a closed app no regular time, so with no push nothing is sent from the background. Examples and old readings are not sent. Not tried on a watch.
 - **An inverter says where the house is fed from and shows both sides of it:** grid in bypass, solar, solar and battery, battery or output off, with the configured output priority; voltage and frequency of the grid input and of the AC output; each panel field with volts, amperes and watts, the panel total and the energy of the day. What the unit does not tell is a dash. Display only; nothing is written to an inverter. Not tried on an iPhone.
