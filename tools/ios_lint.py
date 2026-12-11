@@ -111,6 +111,10 @@ def check_structure(problems: list[str]) -> None:
         problems.append("fewer than eight test files in Tests/ArmorCoreTests")
 
 
+# the workflows clone the watch from the server and the owner they run on, next to this folder
+WATCH_CLONE = re.compile(r'git clone [^\n]*/ARMOR-WATCH\.git"? \.\./ARMOR-WATCH(?![\w-])')
+
+
 def check_watch(problems: list[str]) -> None:
     """The Apple Watch app (the sources live in ARMOR-WATCH) travels inside the app of the phone: the project describes it, embeds it and gives it the same identity and build number and the version of ARMOR-WATCH."""
     project = (ROOT / "project.yml").read_text(encoding="utf-8") if (ROOT / "project.yml").is_file() else ""
@@ -148,7 +152,7 @@ def check_watch(problems: list[str]) -> None:
     # every job that makes the Xcode project needs the sources of the watch next to this folder
     for flow in sorted((ROOT / ".github" / "workflows").glob("*.yml")):
         text = flow.read_text(encoding="utf-8")
-        if "xcodegen generate" in text and "JuanenRac/ARMOR-WATCH.git ../ARMOR-WATCH" not in text:
+        if "xcodegen generate" in text and not WATCH_CLONE.search(text):
             problems.append(f"{flow.name} makes the Xcode project without fetching ARMOR-WATCH")
 
 
