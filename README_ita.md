@@ -22,14 +22,14 @@
   <img src="https://img.shields.io/badge/Language-Swift-f05138.svg" alt="Linguaggio">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Lingue">
-  <img src="https://img.shields.io/badge/Tests-589%20passing-2ea44f.svg" alt="Test">
+  <img src="https://img.shields.io/badge/Tests-623%20passing-2ea44f.svg" alt="Test">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Versione">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturità">
 </p>
 
 ---
 
-**Controllo di onestà - cosa funziona oggi:** le regole dell'app (collegamento al server, lettura delle risposte, scelta dell'indirizzo, blocco del telefono, cassaforte della sessione, fiducia nel certificato, politica degli allarmi, casi d'uso, taglio dell'MJPEG) sono il pacchetto Swift `ArmorCore`, coperto da 589 test unitari che girano con `swift test` su macOS o Linux, e `tools/ios_lint.py` controlla la struttura, le otto tabelle delle lingue e il contratto senza Mac. Ciò che **non** è ancora provato: le schermate SwiftUI e le parti che richiedono un iPhone (Face ID, portachiavi, regole del certificato, telecamera dal vivo, push con Firebase) non sono state compilate in Xcode né eseguite su un dispositivo. L'app funziona inoltre da un capo all'altro con un server simulato e un orologio simulato, tagli e guasti compresi (prova: simulatore).
+**Controllo di onestà - cosa funziona oggi:** le regole dell'app (collegamento al server, lettura delle risposte, scelta dell'indirizzo, blocco del telefono, cassaforte della sessione, fiducia nel certificato, politica degli allarmi, casi d'uso, taglio dell'MJPEG) sono il pacchetto Swift `ArmorCore`, coperto da 623 test unitari che girano con `swift test` su macOS o Linux, e `tools/ios_lint.py` controlla la struttura, le otto tabelle delle lingue e il contratto senza Mac. Ciò che **non** è ancora provato: le schermate SwiftUI e le parti che richiedono un iPhone (Face ID, portachiavi, regole del certificato, telecamera dal vivo, push con Firebase) non sono state compilate in Xcode né eseguite su un dispositivo. L'app funziona inoltre da un capo all'altro con un server simulato e un orologio simulato, tagli e guasti compresi (prova: simulatore).
 
 ---
 
@@ -41,7 +41,7 @@
 | Maturità | Impalcatura |
 | Ruolo | Client operatore per iPhone di ARMOR-SERVER (famiglia: Clients, padre: ARMOR-SERVER) |
 | Tecnologia | Swift 5.9+ / SwiftUI, iOS 16+ |
-| Test | 589 (`swift test`) |
+| Test | 623 (`swift test`) |
 | Lingue | 8 (1425 frasi per lingua, verificate da `ios_lint.py`) |
 | Gira su | Un iPhone con iOS 16+; i test girano su macOS o Linux |
 | Su hardware reale | Non ancora eseguito su un iPhone né su un Apple Watch; le regole sono testate su Linux e l'app funziona con un server e un orologio simulati |
@@ -59,7 +59,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 | Area | Stato | Cosa significa qui |
 |---|---|---|
 | Software | 🟡 | Le regole dell'app sono un pacchetto Swift (`ArmorCore`) e l'app SwiftUI è compilata per il simulatore dalla CI su macOS; non ha girato su un iPhone. |
-| Test | 🟡 | Superano 589 test unitari con `swift test` su macOS o Linux, e `tools/ios_lint.py` controlla la struttura, le tabelle delle otto lingue e il contratto senza un Mac; nessun test gira su un dispositivo. |
+| Test | 🟡 | Superano 623 test unitari con `swift test` su macOS o Linux, e `tools/ios_lint.py` controlla la struttura, le tabelle delle otto lingue e il contratto senza un Mac; nessun test gira su un dispositivo. |
 | Interfaccia | 🟠 | Le schermate SwiftUI sono compilate per il simulatore dalla CI su macOS ma non sono state eseguite su un iPhone. |
 | Hardware | 🟠 | Non ha girato su un iPhone né su un Apple Watch; l'app funziona da un capo all'altro con un server simulato e un orologio simulato, tagli e guasti compresi (prova: simulatore), e la prova su un iPhone e un orologio reali resta da fare. |
 | Sicurezza | 🟠 | Il blocco del telefono, il deposito della sessione e la fiducia nel certificato sono regole provate su Linux; Face ID, il portachiavi e le regole del certificato non sono stati eseguiti su un dispositivo. |
@@ -94,6 +94,7 @@ Ogni riga è una parte di questo repository e il semaforo dice a che punto è og
 * **Un telefono fidato, spento finché non lo accendi:** quando l'amministratore lo consente in Studio, un interruttore in Altro > Blocco con il telefono fa creare al telefono una coppia di chiavi nel Secure Enclave (non si può esportare e funziona solo a telefono sbloccato), registrare la metà pubblica sul server e rinnovare la sessione firmando una sfida monouso invece di chiedere di nuovo la password e il codice. Un telefono che il server non conosce più dimentica il suo identificativo, un telefono bloccato riprova più tardi, e spegnere l'interruttore o uscire fa dimenticare il telefono al server. Segue l'app Android; le regole sono provate con un server finto e una chiave finta, e il Secure Enclave in sé non è stato provato su un iPhone.
 * **Gli allarmi su un Apple Watch, spenti per impostazione predefinita:** un interruttore nelle impostazioni della voce degli allarmi invia gli avvisi che vedresti (solo il titolo e il testo, mai uno che hai scelto di nascondere) a un orologio associato che esegue l'app Apple Watch di ARMOR-WATCH, il quale può confermare un allarme con un tocco; il telefono agisce su quella conferma solo per un avviso appena inviato, una volta, con la propria sessione. I messaggi sono quelli del contratto di ARMOR-WATCH, gli stessi che l'app Android invia a un orologio Wear OS, e sono provati su un Mac in CI; l'app Apple Watch viaggia dentro questa app (il progetto Xcode la incorpora e la CI compila entrambe per il simulatore) e nulla è mai stato eseguito con un orologio reale.
 * **Grafici solari richiudibili:** la schermata Solare disegna lo storico che ARMOR-SERVER conserva dell'intero banco, di ogni pacco, di ogni batteria con le sue celle e di ogni inverter, da 1 ora a 30 giorni, in sezioni che il telefono ricorda. Compilato e provato solo dalla CI; non eseguito su un iPhone.
+* **Modalità manutenzione delle batterie (amministratori e operatori; non ancora compilata: in attesa di un Mac):** Altro > Modalità manutenzione delle batterie mette un gruppo in servizio mentre un modulo viene tolto per un po', per sempre, sostituito, aggiunto o spostato in un altro gruppo o nodo, così un gruppo che smette di riferire non viene scambiato per guasto. Apri una sessione (il modulo dall'elenco o dalla sua etichetta, letta con la fotocamera), segui le fasi, leggi gli avvisi prima del primo passo, rispondi alle domande del nodo e registri una batteria nuova solo leggendo la sua etichetta (mai digitata, e mai due volte: un seriale che è altrove viene rifiutato). Una batteria che si sposta sono due sessioni collegate, e una rimasta in viaggio viene elencata e segnalata in alto. Una batteria senza seriale leggibile riceve una chiave che inventi tu, che inizia con `SYN-`. L'Apple Watch è avvisato di ogni evento e lo schermo te lo ricorda ogni ora quando il tempo è scaduto (mai un allarme). Non viene mai inviato nulla a una batteria.
 
 ## 🧩 Ruolo in A.R.M.O.R.
 
@@ -153,7 +154,7 @@ Nell'app: i due indirizzi, *Ricordami*, il blocco del telefono e la lingua (le o
 **Requisiti:** un Mac con Xcode 15+ e iOS 16+ per compilare l'app; Swift 5.9+ (macOS o Linux) per i test; Python 3.11 per le verifiche.
 
 ```sh
-swift test                  # 589 tests of ArmorCore (macOS or Linux)
+swift test                  # 623 tests of ArmorCore (macOS or Linux)
 python tools/ios_lint.py    # structure, eight languages, contract (any system)
 xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on a Mac)
 ```
@@ -188,7 +189,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La politica degli allarmi e i codici di allarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solare, batterie, rete elettrica e chiamate del client |
 
-I 589 test usano dati di un server reale. `tools/ios_lint.py` passa senza Mac: 120 file Swift, 1425 frasi in 8 lingue, 81 percorsi del server. Nessun test gira su un dispositivo.
+I 623 test usano dati di un server reale. `tools/ios_lint.py` passa senza Mac: 120 file Swift, 1425 frasi in 8 lingue, 81 percorsi del server. Nessun test gira su un dispositivo.
 
 ## 🏗️ Compilazione e rilascio
 
@@ -215,7 +216,7 @@ Il progetto Xcode si genera da `project.yml` con XcodeGen: scegli un team di fir
 ARMOR-IOS-CONTROL/
 ├── Sources/ArmorCore/                   le regole dell'app: un pacchetto Swift
 ├── App/                                 le schermate SwiftUI e le parti che richiedono un iPhone
-├── Tests/                               589 test e dati di un server reale
+├── Tests/                               623 test e dati di un server reale
 ├── docs/                                le guide di questo repository
 ├── tools/                               i controlli CI condivisi e gli strumenti del progetto
 ├── .github/                             workflow CI e modelli per issue e pull request

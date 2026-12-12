@@ -22,14 +22,14 @@
   <img src="https://img.shields.io/badge/Language-Swift-f05138.svg" alt="Language">
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
-  <img src="https://img.shields.io/badge/Tests-589%20passing-2ea44f.svg" alt="Tests">
+  <img src="https://img.shields.io/badge/Tests-623%20passing-2ea44f.svg" alt="Tests">
   <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
 ---
 
-**诚实性检查 - 今天真正能运行的部分：** 应用的规则（服务器连接、响应解析、地址选择、手机锁、会话保险库、证书信任、警报策略、用例、MJPEG 切分）是 Swift 包 `ArmorCore`，由 589 个单元测试覆盖，可在 macOS 或 Linux 上用 `swift test` 运行；`tools/ios_lint.py` 无需 Mac 即可检查结构、八张语言表和接口契约。**尚未**证明的部分：SwiftUI 界面以及需要 iPhone 的部分（Face ID、钥匙串、证书规则、实时摄像头、通过 Firebase 的推送）尚未在 Xcode 中构建，也未在设备上运行。应用还可对模拟服务器和模拟手表端到端运行，包括断线和故障（证据：模拟器）。
+**诚实性检查 - 今天真正能运行的部分：** 应用的规则（服务器连接、响应解析、地址选择、手机锁、会话保险库、证书信任、警报策略、用例、MJPEG 切分）是 Swift 包 `ArmorCore`，由 623 个单元测试覆盖，可在 macOS 或 Linux 上用 `swift test` 运行；`tools/ios_lint.py` 无需 Mac 即可检查结构、八张语言表和接口契约。**尚未**证明的部分：SwiftUI 界面以及需要 iPhone 的部分（Face ID、钥匙串、证书规则、实时摄像头、通过 Firebase 的推送）尚未在 Xcode 中构建，也未在设备上运行。应用还可对模拟服务器和模拟手表端到端运行，包括断线和故障（证据：模拟器）。
 
 ---
 
@@ -41,7 +41,7 @@
 | 成熟度 | 雏形 |
 | 角色 | ARMOR-SERVER 的 iPhone 操作客户端（家族：Clients，上级：ARMOR-SERVER） |
 | 技术栈 | Swift 5.9+ / SwiftUI, iOS 16+ |
-| 测试 | 589 (`swift test`) |
+| 测试 | 623 (`swift test`) |
 | 语言 | 8（每种语言 1425 条短语，由 `ios_lint.py` 检查） |
 | 运行位置 | iOS 16+ 的 iPhone；测试在 macOS 或 Linux 上运行 |
 | 真实硬件 | 尚未在 iPhone 或 Apple Watch 上运行；规则在 Linux 上测试，应用对模拟服务器和模拟手表运行 |
@@ -59,7 +59,7 @@
 | 领域 | 状态 | 在这里的含义 |
 |---|---|---|
 | 软件 | 🟡 | 应用的规则是一个 Swift 包（`ArmorCore`），SwiftUI 应用由 macOS 上的 CI 为模拟器构建；它没有在 iPhone 上运行过。 |
-| 测试 | 🟡 | 589 项单元测试在 macOS 或 Linux 上通过 `swift test` 运行，`tools/ios_lint.py` 无需 Mac 即可检查结构、八种语言表和契约；没有任何测试在设备上运行。 |
+| 测试 | 🟡 | 623 项单元测试在 macOS 或 Linux 上通过 `swift test` 运行，`tools/ios_lint.py` 无需 Mac 即可检查结构、八种语言表和契约；没有任何测试在设备上运行。 |
 | 界面 | 🟠 | SwiftUI 界面由 macOS 上的 CI 为模拟器构建，但没有在 iPhone 上运行过。 |
 | 硬件 | 🟠 | 尚未在 iPhone 或 Apple Watch 上运行过；应用已对模拟服务器和模拟手表端到端运行，包括断线和故障（证据：模拟器），真实 iPhone 和手表上的测试仍待进行。 |
 | 安全 | 🟠 | 手机锁定、会话保险库和对证书的信任是在 Linux 上测试的规则；Face ID、钥匙串和证书规则尚未在设备上运行过。 |
@@ -94,6 +94,7 @@
 * **受信任的手机，开启前默认关闭：** 当管理员在 Studio 中允许时，更多 > 用手机锁定 中的开关会让手机在安全隔区（Secure Enclave）内生成一对密钥（无法导出，且仅在手机解锁时可用），把公钥一半注册到服务器，并通过签署一次性挑战来续期会话，而不必再次询问密码和验证码。服务器不再认识的手机会忘记自己的编号，已锁定的手机稍后重试，关闭开关或退出登录会让服务器忘记该手机。它与 Android 应用保持一致；规则用假的服务器和假的密钥测试，安全隔区本身尚未在 iPhone 上试用。
 * **Apple Watch 上的警报，默认关闭：** 警报语音设置中的开关会把你会看到的通知（只有标题和正文，你选择隐藏的绝不发送）发送到已配对、运行 ARMOR-WATCH 的 Apple Watch 应用的手表，手表可以轻点一下确认警报；iPhone 只对自己刚刚发送的警报处理这一确认，仅一次，并使用自己的会话。消息采用 ARMOR-WATCH 契约，与 Android 应用发送给 Wear OS 手表的相同，并已在 CI 的 Mac 上测试；Apple Watch 应用包含在这个应用内（Xcode 工程将其嵌入，CI 针对模拟器构建两者），尚未在真实手表上运行。
 * **可折叠的光伏图表：** 光伏页面按 1 小时到 30 天绘制 ARMOR-SERVER 保存的整个电池组、每个电池包、每块电池及其单体和每台逆变器的历史记录，各区域的展开状态由手机记住。仅经 CI 构建和测试，尚未在 iPhone 上运行。
+* **电池维护模式（管理员和操作员；尚未构建：等待 Mac）：** 更多 > 电池维护模式会在模块被暂时取下、永久取下、更换、添加或移到另一个群组或节点期间，让群组进入维护状态，避免把不再上报的群组当作故障。你打开一个会话（从列表或用相机读取的贴纸选择模块），按阶段操作，在第一步之前阅读警告，回答节点的问题，只有读取新电池的贴纸才能登记它（绝不手输，也绝不重复：已在别处的序列号会被拒绝）。移动电池是两个相连的会话，停在途中的电池会列出并在顶部提示。没有可读序列号的电池使用你自己编的、以 `SYN-` 开头的密钥。Apple Watch 会收到每个事件的通知，时间用完后屏幕每小时提醒一次（绝不是报警）。绝不会向电池发送任何内容。
 
 ## 🧩 在 A.R.M.O.R. 中的角色
 
@@ -153,7 +154,7 @@ ARMOR-IOS-CONTROL 是 iPhone 通往同一个 [ARMOR-SERVER](https://github.com/J
 **要求:** 构建应用需要装有 Xcode 15+ 和 iOS 16+ 的 Mac；测试需要 Swift 5.9+（macOS 或 Linux）；检查需要 Python 3.11。
 
 ```sh
-swift test                  # 589 tests of ArmorCore (macOS or Linux)
+swift test                  # 623 tests of ArmorCore (macOS or Linux)
 python tools/ios_lint.py    # structure, eight languages, contract (any system)
 xcodegen generate           # then open ARMOR-IOS-CONTROL.xcodeproj in Xcode (on a Mac)
 ```
@@ -188,7 +189,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | 报警策略和报警代码 |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太阳能、电池、电网和客户端调用 |
 
-这 589 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：120 个 Swift 文件、8 种语言的 1425 条短语、81 条服务器路径。没有任何测试在真机上运行。
+这 623 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：120 个 Swift 文件、8 种语言的 1425 条短语、81 条服务器路径。没有任何测试在真机上运行。
 
 ## 🏗️ 构建与发布
 
@@ -215,7 +216,7 @@ Xcode 项目由 XcodeGen 根据 `project.yml` 生成：选择签名团队，把�
 ARMOR-IOS-CONTROL/
 ├── Sources/ArmorCore/                   应用的规则：一个 Swift 包
 ├── App/                                 SwiftUI 界面和需要 iPhone 的部分
-├── Tests/                               589 个测试和真实服务器的数据
+├── Tests/                               623 个测试和真实服务器的数据
 ├── docs/                                本仓库的指南
 ├── tools/                               共享的 CI 检查和项目工具
 ├── .github/                             CI 工作流以及 Issue 和 Pull Request 模板
