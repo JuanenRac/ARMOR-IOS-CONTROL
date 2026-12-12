@@ -13,9 +13,11 @@ public struct AlarmNotice: Equatable, Sendable {
     public let alarmId: String?
     /// The camera the notice is about (a camera that stopped answering): the notice can carry its picture.
     public let cameraId: String?
+    /// The code of the alarm the notice stands for, when it is one.
+    public let code: String?
 
-    public init(id: Int, title: String, text: String, severity: String, kind: String = NoticeKinds.system, alarmId: String? = nil, cameraId: String? = nil) {
-        self.id = id; self.title = title; self.text = text; self.severity = severity; self.kind = kind; self.alarmId = alarmId; self.cameraId = cameraId
+    public init(id: Int, title: String, text: String, severity: String, kind: String = NoticeKinds.system, alarmId: String? = nil, cameraId: String? = nil, code: String? = nil) {
+        self.id = id; self.title = title; self.text = text; self.severity = severity; self.kind = kind; self.alarmId = alarmId; self.cameraId = cameraId; self.code = code
     }
 }
 
@@ -48,7 +50,7 @@ public enum AlarmPolicy {
             case event.type == "alarm" && event.to == "raised" && sources.contains(event.sourceType ?? ""):
                 let severity = event.severity ?? "warning"
                 return AlarmNotice(id: event.id, title: t.trf("ALARMA %s", AlarmText.severityLabel(severity, t)),
-                                   text: "\(AlarmText.text(event.code ?? "", t)) · \(event.subject)", severity: severity, kind: NoticeKinds.ofAlarm(event.sourceType), alarmId: event.alarmId)
+                                   text: "\(AlarmText.text(event.code ?? "", t)) · \(event.subject)", severity: severity, kind: NoticeKinds.ofAlarm(event.sourceType), alarmId: event.alarmId, code: event.code)
             default: return nil
             }
         }

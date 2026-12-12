@@ -17,4 +17,9 @@ final class AlarmRouteTests: XCTestCase {
         XCTAssertEqual(AlarmRoute.of(sourceType: "solar", code: "PYLON_protect"), .batteries)
         XCTAssertEqual(AlarmRoute.of(sourceType: "solar", code: "solar_inverter_fault"), .solar)
     }
+
+    func testACutInTheChainOfABatteryGroupOpensTheServiceMode() {
+        XCTAssertEqual(AlarmRoute.of(sourceType: "solar", code: "solar_chain_cut"), .batteryService)
+        XCTAssertEqual(AlarmRoute.of(sourceType: "node", code: "solar_chain_cut"), .radar)
+    }
 }

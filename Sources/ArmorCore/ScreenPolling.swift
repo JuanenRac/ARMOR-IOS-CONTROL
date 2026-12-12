@@ -8,6 +8,8 @@ public struct ScreenPolling: Equatable, Sendable {
     public let batterySeconds: Double
     public let networkSeconds: Double
     public let servicesSeconds: Double
+    /// The battery service mode asks for its sessions at this pace while it is open.
+    public var serviceSeconds: Double = 3
 
     public static let defaults = ScreenPolling(solarSeconds: 5, electricalSeconds: 5, batterySeconds: 2, networkSeconds: 5, servicesSeconds: 8)
 
@@ -16,7 +18,7 @@ public struct ScreenPolling: Equatable, Sendable {
         let low = max(0.5, json.double("minimum_seconds") ?? 1)
         let high = max(low, json.double("maximum_seconds") ?? 300)
         func pick(_ key: String, _ fallback: Double) -> Double { min(high, max(low, json.double(key) ?? fallback)) }
-        return ScreenPolling(solarSeconds: pick("solar_seconds", defaults.solarSeconds), electricalSeconds: pick("electrical_seconds", defaults.electricalSeconds), batterySeconds: pick("battery_seconds", defaults.batterySeconds), networkSeconds: pick("network_seconds", defaults.networkSeconds), servicesSeconds: pick("services_seconds", defaults.servicesSeconds))
+        return ScreenPolling(solarSeconds: pick("solar_seconds", defaults.solarSeconds), electricalSeconds: pick("electrical_seconds", defaults.electricalSeconds), batterySeconds: pick("battery_seconds", defaults.batterySeconds), networkSeconds: pick("network_seconds", defaults.networkSeconds), servicesSeconds: pick("services_seconds", defaults.servicesSeconds), serviceSeconds: pick("service_seconds", defaults.serviceSeconds))
     }
 
     /// The file shipped inside the package.

@@ -5,6 +5,7 @@ final class ScreenPollingTests: XCTestCase {
     func testTheFileShippedInThePackageGivesTheDefaults() {
         XCTAssertEqual(ScreenPolling.bundled(), ScreenPolling.defaults)
         XCTAssertEqual(ScreenPolling.defaults.batterySeconds, 2)
+        XCTAssertEqual(ScreenPolling.defaults.serviceSeconds, 3)
     }
 
     func testAPaceIsKeptBetweenTheMinimumAndTheMaximumOfTheFile() {

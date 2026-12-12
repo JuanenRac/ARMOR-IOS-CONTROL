@@ -151,6 +151,12 @@ public protocol ArmorApi: Sendable {
     func machineUpdateApply(_ origin: String, project: String, planId: String, confirm: String, code: String?) async throws -> String
     /// The steps, percentage and log of the job an apply started, from the log line `since` on.
     func machineUpdateJob(_ origin: String, id: String, since: Int) async throws -> MachineJobView
+    /// The battery service mode: whether it is on, the sessions that are open and the last that ended, and the orders waiting; an older server has no such route and the call fails.
+    func serviceBoard(_ origin: String) async throws -> ServiceBoard
+    /// Gives one order of the service mode (the body is made by ServiceOrders); the server answers 202 with the order that is waiting for the node's answer.
+    func serviceOrder(_ origin: String, body: JSON) async throws -> ServiceOrder
+    /// The book of the battery modules by serial number, with the history of each.
+    func batteryBook(_ origin: String) async throws -> [BookEntry]
     /// The open sessions of the signed-in account, this one marked.
     func mySessions(_ origin: String) async throws -> [SessionInfo]
     func endSession(_ origin: String, id: String) async throws
@@ -220,6 +226,9 @@ extension ArmorApi {
     func machineUpdatePreview(_ origin: String, project: String) async throws -> MachineUpdatePreview { throw ArmorApiError(message: "not supported", status: nil) }
     func machineUpdateApply(_ origin: String, project: String, planId: String, confirm: String, code: String?) async throws -> String { throw ArmorApiError(message: "not supported", status: nil) }
     func machineUpdateJob(_ origin: String, id: String, since: Int) async throws -> MachineJobView { throw ArmorApiError(message: "not supported", status: nil) }
+    func serviceBoard(_ origin: String) async throws -> ServiceBoard { throw ArmorApiError(message: "not supported", status: nil) }
+    func serviceOrder(_ origin: String, body: JSON) async throws -> ServiceOrder { throw ArmorApiError(message: "not supported", status: nil) }
+    func batteryBook(_ origin: String) async throws -> [BookEntry] { throw ArmorApiError(message: "not supported", status: nil) }
     func mySessions(_ origin: String) async throws -> [SessionInfo] { throw ArmorApiError(message: "not supported", status: nil) }
     func endSession(_ origin: String, id: String) async throws { throw ArmorApiError(message: "not supported", status: nil) }
     func endOtherSessions(_ origin: String) async throws { throw ArmorApiError(message: "not supported", status: nil) }

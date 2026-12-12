@@ -64,6 +64,8 @@ final class AppModel: ObservableObject {
     /// The alarms on an Apple Watch (off by default): only the title and the text of a notice the person would see go to a paired watch.
     @Published var watchRelayOn = false
     private var watchSolarAt: TimeInterval?   // the last read or send of the solar view of the watch
+    /// What the phone follows of the battery service mode, to tell the watch every event of it.
+    let serviceTracker = ServiceWatchTracker()
 
     /// A screen asks the person to prove who they are again; the model waits for the answer.
     final class ElevationRequest: Identifiable {
@@ -341,7 +343,7 @@ final class AppModel: ObservableObject {
 
     /// The app that the Firebase file of the installation lets receive pushes: the delegate calls these.
     func installPushHooks() {
-        AppDelegate.onPush = { [weak self] in await self?.refresh(); await self?.refreshSolarForWatch() }
+        AppDelegate.onPush = { [weak self] in await self?.refresh(); await self?.refreshSolarForWatch(); await self?.refreshServiceForWatch() }
         AppDelegate.onToken = { [weak self] token in Task { @MainActor in self?.prefs.put("push_token", token); await self?.registerPush() } }
     }
 
@@ -360,6 +362,7 @@ final class AppModel: ObservableObject {
             while !Task.isCancelled {
                 await self?.refresh()
                 await self?.refreshSolarForWatch()
+                await self?.refreshServiceForWatch()
                 let base: Double = (self?.isAway ?? false) ? 10 : 5
                 let seconds = LiveNotices.pollDelay(base: base, lastNotice: self?.lastNoticeAt, now: Date())
                 try? await Task.sleep(nanoseconds: UInt64(seconds * 1_000_000_000))
@@ -527,7 +530,23 @@ final class AppModel: ObservableObject {
         if let overview = try? await controller.api.solar(origin) { sendSolarToWatch(overview) }
     }
 
+    /// The sessions of the battery service mode as they are now: every new event of the mode goes to the watch as an alert (never one that asks for a confirmation), only while the option of the watch is on.
+    func onServiceBoard(_ board: ServiceBoard) {
+        guard watchRelayOn else { return }
+        let events = serviceTracker.update(board, translator)
+        guard !events.isEmpty else { return }
+        WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: WatchRelay.relayMessage(true))
+        for event in events { for message in WatchRelay.serviceMessages(event) { WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: message) } }
+    }
+
+    /// One look at the battery service mode away from its screen, for the watch: while the app polls and when a push wakes it. A server without the mode, or an account that may not read it, is left for the next turn.
+    func refreshServiceForWatch() async {
+        guard watchRelayOn, screen == .main, controller.state.signedIn, WatchConnectivityRelay.shared.canSend, let origin = activeOrigin, state.facts.can(CapabilityAction.operate) else { return }
+        if let board = try? await controller.api.serviceBoard(origin) { onServiceBoard(board) }
+    }
+
     func setWatchRelay(_ on: Bool) {
+        serviceTracker.reset()   // what changed while the option was off is not told when it comes back on
         watchRelayOn = on
         WatchRelay.setEnabled(prefs, on)
         WatchConnectivityRelay.shared.isEnabled = on

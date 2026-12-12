@@ -1,0 +1,39 @@
+{
+  "_about": "The ONE table of the phases of a battery service session (armor/solar/{node_id}/service/*): which phase may follow which, the phases a case goes through, what each case may end as and which questions the node may ask. The node, the server and every client read this, so that they agree on the order. Changing a battery's chain always means switching the group off and on again, so every case passes through group_off and group_on.",
+  "phases": ["preparing", "group_off", "removed", "rewired", "group_on", "verifying", "awaiting_answer", "closed", "cancelled"],
+  "final": ["closed", "cancelled"],
+  "transitions": {
+    "preparing": ["group_off", "cancelled"],
+    "group_off": ["removed", "cancelled"],
+    "removed": ["rewired", "group_on", "cancelled"],
+    "rewired": ["removed", "group_on", "cancelled"],
+    "group_on": ["verifying", "cancelled"],
+    "verifying": ["closed", "awaiting_answer", "group_off", "cancelled"],
+    "awaiting_answer": ["verifying", "closed", "group_off", "cancelled"],
+    "closed": [],
+    "cancelled": []
+  },
+  "cases": {
+    "short": {"outcomes": ["reinstated"], "path": ["preparing", "group_off", "removed", "group_on", "verifying", "closed"]},
+    "long": {"outcomes": ["retired"], "path": ["preparing", "group_off", "removed", "rewired", "group_on", "verifying", "closed"]},
+    "swap": {"outcomes": ["replaced", "reinstated"], "path": ["preparing", "group_off", "removed", "group_on", "verifying", "awaiting_answer", "verifying", "closed"]},
+    "add": {"outcomes": ["added"], "path": ["preparing", "group_off", "removed", "group_on", "verifying", "awaiting_answer", "verifying", "closed"]},
+    "move_out": {"outcomes": ["moved_out", "reinstated"], "path": ["preparing", "group_off", "removed", "rewired", "group_on", "verifying", "closed"]},
+    "move_in": {"outcomes": ["moved_in"], "path": ["preparing", "group_off", "removed", "group_on", "verifying", "closed"]}
+  },
+  "moves": {
+    "_about": "Moving a battery to another group or node is TWO linked sessions: move_out in the group it leaves and move_in in the group it goes to (the same serial in both). The link is link_session_id. The book follows the serial: moved_out leaves it in transit, moved_in puts it in its new place. A move_in names its move_out; the server refuses to close a move_in while its move_out is open, refuses to cancel a move_out while its move_in is open, and warns about a move_out that ended with no move_in or whose move_in was cancelled.",
+    "out": "move_out",
+    "in": "move_in",
+    "warnings": ["no_partner", "partner_open", "partner_cancelled"]
+  },
+  "questions": {
+    "overdue": {"answers": ["keep_waiting", "leave_retired"]},
+    "serial_new": {"answers": ["new_battery", "missing_battery", "check_cable"]},
+    "serial_missing": {"answers": ["missing_battery", "check_cable"]},
+    "count_mismatch": {"answers": ["missing_battery", "check_cable"]},
+    "voltage_mismatch": {"answers": ["accept_voltage", "check_cable"]},
+    "cable_check": {"answers": ["check_cable", "missing_battery"]},
+    "serial_conflict": {"answers": ["check_cable"]}
+  }
+}

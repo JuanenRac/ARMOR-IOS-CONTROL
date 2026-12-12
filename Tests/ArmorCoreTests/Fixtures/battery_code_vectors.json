@@ -1,0 +1,45 @@
+{
+  "encode": [
+    {"brand": "pylontech", "serial": "PPTBH02012345678", "code": "ARMOR-BAT:pylontech:PPTBH02012345678"},
+    {"brand": "pylontech", "serial": "K221E20C3-0042_x", "code": "ARMOR-BAT:pylontech:K221E20C3-0042_x"},
+    {"brand": "pylontech", "serial": "AB:CD", "code": "ARMOR-BAT:pylontech:AB%3ACD"},
+    {"brand": "pylontech", "serial": "100%", "code": "ARMOR-BAT:pylontech:100%25"},
+    {"brand": "turbo-energy", "serial": "SN 001 A", "code": "ARMOR-BAT:turbo-energy:SN%20001%20A"},
+    {"brand": "a:b", "serial": "x", "code": "ARMOR-BAT:a%3Ab:x"},
+    {"brand": "jk", "serial": "Ñandú-7", "code": "ARMOR-BAT:jk:%C3%91and%C3%BA-7"},
+    {"brand": "jk", "serial": "日本", "code": "ARMOR-BAT:jk:%E6%97%A5%E6%9C%AC"},
+    {"brand": "jk", "serial": "😀", "code": "ARMOR-BAT:jk:%F0%9F%98%80"},
+    {"brand": "daly", "serial": "tab\there", "code": "ARMOR-BAT:daly:tab%09here"},
+    {"brand": "daly", "serial": "del\u007f~!", "code": "ARMOR-BAT:daly:del%7F~!"},
+    {"brand": "unknown", "serial": "%3A", "code": "ARMOR-BAT:unknown:%253A"}
+  ],
+  "decode": [
+    {"code": "ARMOR-BAT:pylontech:ab%3acd", "brand": "pylontech", "serial": "ab:cd"},
+    {"code": "ARMOR-BAT:pylontech:%c3%a9", "brand": "pylontech", "serial": "é"}
+  ],
+  "reject": [
+    "",
+    "ARMOR-BAT:",
+    "ARMOR-BAT:pylontech",
+    "ARMOR-BAT::123",
+    "ARMOR-BAT:pylontech:",
+    "ARMOR-BAT:a:b:c",
+    "armor-bat:pylontech:1",
+    "XARMOR-BAT:a:b",
+    "ARMOR-BAT:pylontech:12%",
+    "ARMOR-BAT:pylontech:12%4",
+    "ARMOR-BAT:pylontech:12%G0",
+    "ARMOR-BAT:pylontech:a b",
+    "ARMOR-BAT:pylon tech:1",
+    "ARMOR-BAT:pylontech:é",
+    "ARMOR-BAT:pylontech:tab\there"
+  ],
+  "brand_id": [
+    {"maker": "Pylontech", "brand": "pylontech"},
+    {"maker": "Deye / Sol-Ark", "brand": "deye-sol-ark"},
+    {"maker": "  Turbo Energy ", "brand": "turbo-energy"},
+    {"maker": "JK", "brand": "jk"},
+    {"maker": "", "brand": "unknown"},
+    {"maker": "É--", "brand": "unknown"}
+  ]
+}

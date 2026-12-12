@@ -4,7 +4,7 @@ import Foundation
 
 /// The screen that handles an alarm.
 public enum AlarmTarget: String, Equatable, Sendable {
-    case cameras, devices, solar, batteries, electrical, network, alarmPanels, radar, alarms
+    case cameras, devices, solar, batteries, batteryService, electrical, network, alarmPanels, radar, alarms
 }
 
 public enum AlarmRoute {
@@ -14,7 +14,9 @@ public enum AlarmRoute {
         switch sourceType {
         case "camera": return .cameras
         case "device": return .devices
-        case "solar": return code.range(of: "battery|pylon", options: [.regularExpression, .caseInsensitive]) != nil ? .batteries : .solar
+        case "solar":
+            if code.contains("chain_cut") { return .batteryService }   // a cut in the chain of a battery group: the service mode tells which module and what to do
+            return code.range(of: "battery|pylon", options: [.regularExpression, .caseInsensitive]) != nil ? .batteries : .solar
         case "electrical": return .electrical
         case "network": return .network
         case "alarm": return .alarmPanels

@@ -76,6 +76,7 @@ public enum WatchRelay {
 
     /// The id of the alert: the alarm the notice tells about, or a number of the notice.
     public static func alertId(of notice: AlarmNotice) -> String {
+        if notice.code == "solar_chain_cut" { return ServiceWatch.chainCutId(notice.id) }   // an event of the battery service mode too, so the watch tells it apart
         if let alarm = notice.alarmId, validId(alarm) { return alarm }
         return "n\(max(notice.id, 0))"
     }
@@ -94,16 +95,29 @@ public enum WatchRelay {
         let title = String(notice.title.trimmingCharacters(in: .whitespacesAndNewlines).prefix(titleMax))
         let text = String(notice.text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(textMax))
         if title.isEmpty || text.isEmpty { return nil }
-        let needsAck = notice.alarmId.map(validId) ?? false
-        return json(["type": "alert", "protocolVersion": protocolVersion, "alertId": alertId(of: notice), "severity": severity(of: notice.severity), "title": title, "text": text, "needsAck": needsAck, "ttlSeconds": ttl(of: notice)])
+        // a cut in the chain of a battery group is an event of the battery service mode and the strongest one: the watch raises its notification with the strongest vibration and never offers to confirm it
+        let cut = notice.code == "solar_chain_cut"
+        let needsAck = !cut && (notice.alarmId.map(validId) ?? false)
+        return json(["type": "alert", "protocolVersion": protocolVersion, "alertId": alertId(of: notice), "severity": cut ? ServiceWatch.chainCutSeverity : severity(of: notice.severity), "title": title, "text": text, "needsAck": needsAck, "ttlSeconds": cut ? criticalTtlSeconds : ttl(of: notice)])
     }
 
     /// What to send for a notice, in order: the relay switch (a watch that started again is off until the phone says otherwise) and the alert; empty when the option is off or the notice says nothing.
     /// The alert is remembered, when it can be confirmed.
     public static func messages(for notice: AlarmNotice, enabled: Bool) -> [String] {
         guard enabled, let alert = alertMessage(notice) else { return [] }
-        if let alarm = notice.alarmId, validId(alarm) { sent.remember(alertId: alertId(of: notice), alarmId: alarm, ttlSeconds: ttl(of: notice)) }
+        if let alarm = notice.alarmId, validId(alarm), notice.code != "solar_chain_cut" { sent.remember(alertId: alertId(of: notice), alarmId: alarm, ttlSeconds: ttl(of: notice)) }
         return [relayMessage(true), alert]
+    }
+
+    /// The messages of one event of the battery service mode: what it takes off the watch first, then the alert itself (an event that only clears has no alert).
+    public static func serviceMessages(_ event: ServiceWatchEvent) -> [String] {
+        event.clears.map(clearMessage) + (event.kind == "clear" ? [] : [serviceAlertMessage(event)].compactMap { $0 })
+    }
+
+    /// The alert of an event of the mode: it never asks for a confirmation, the watch only warns. Nil when it has nothing to say.
+    public static func serviceAlertMessage(_ event: ServiceWatchEvent) -> String? {
+        if event.title.isEmpty || event.text.isEmpty || !validId(event.alertId) { return nil }
+        return json(["type": "alert", "protocolVersion": protocolVersion, "alertId": event.alertId, "severity": event.severity, "title": event.title, "text": event.text, "needsAck": false, "ttlSeconds": event.ttlSeconds])
     }
 
     /// The very short solar view for the watch: where the house is fed from, the panels, the energy of the day and the battery of one inverter, or a line per inverter. Only what is being read now

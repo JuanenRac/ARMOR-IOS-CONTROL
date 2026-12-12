@@ -171,6 +171,15 @@ public final class ArmorApiClient: ArmorApi, @unchecked Sendable {
     public func nodeControlOperation(_ origin: String, id: String) async throws -> ControlOperationView {
         NodeControlParser.operation(try await getJson(origin, "/api/v1/nodes/control/operations/" + Self.part(id)))
     }
+    public func serviceBoard(_ origin: String) async throws -> ServiceBoard { ServiceParser.board(try await getJson(origin, "/api/v1/solar/service")) }
+
+    public func serviceOrder(_ origin: String, body: JSON) async throws -> ServiceOrder {
+        guard let order = ServiceParser.order(try Json.object(try await send(origin, "/api/v1/solar/service", "POST", body, [202]))) else { throw ArmorApiError(message: "Server operation failed (HTTP 502)", status: 502) }
+        return order
+    }
+
+    public func batteryBook(_ origin: String) async throws -> [BookEntry] { ServiceParser.book(try await getJson(origin, "/api/v1/solar/batteries")) }
+
     public func machineUpdateState(_ origin: String) async throws -> MachineUpdateState { MachineUpdateParser.state(try await getJson(origin, "/api/v1/admin/machine-update")) }
 
     public func machineUpdatePreview(_ origin: String, project: String) async throws -> MachineUpdatePreview {
