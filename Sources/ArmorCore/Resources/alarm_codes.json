@@ -62,6 +62,16 @@
    "zh": "电池已老化",
    "pt": "Uma bateria está gasta"
   },
+  "solar_chain_cut": {
+   "en": "Batteries stopped answering from one position on (a cut in the chain)",
+   "es": "Las baterías dejaron de responder desde una posición (corte en la cadena)",
+   "de": "Ab einer Position antworten die Batterien nicht mehr (Unterbrechung der Kette)",
+   "fr": "Les batteries ne répondent plus à partir d'une position (coupure de la chaîne)",
+   "it": "Le batterie non rispondono più da una posizione (interruzione della catena)",
+   "ja": "ある位置から先のバッテリーが応答しません（チェーンの断線）",
+   "zh": "从某个位置起的电池不再响应（链路中断）",
+   "pt": "As baterias deixaram de responder a partir de uma posição (corte na cadeia)"
+  },
   "solar_counter_rose": {
    "en": "A protection counter of a battery module went up",
    "es": "Ha subido un contador de protección de un módulo de batería",

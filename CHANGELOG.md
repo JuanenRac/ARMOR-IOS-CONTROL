@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- The copy of the shared contract is the current one (the settings of a battery port, the messages of the battery service mode with its moves between groups, made-up keys and serials seen twice), with the alarm tables that name the cut in the chain of a battery group.
 - The Apple Watch app inside this one carries the current version of ARMOR-WATCH (0.0.5).
 - The check of the project accepts the way the workflows fetch ARMOR-WATCH (from the server and the owner they run on), so it no longer reports three workflows that do fetch it.
 - **More of what the solar node reads is shown:** the chemistry and nominal voltage of a battery port, with its cells judged by that port's own limits instead of those of LFP; the console port, date of manufacture and own clock of a module; a maker written in the node's settings; which way the power flows at the grid and each phase of a three-phase inverter. In the eight languages.

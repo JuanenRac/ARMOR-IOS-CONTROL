@@ -194,6 +194,11 @@ public enum Contract {
         "solar_history_command": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","port"],"properties":{"kind":{"type":"string","const":"solar_history_command"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"port":{"type":"integer","minimum":1,"maximum":10},"from_item":{"type":"integer","minimum":0,"maximum":9999},"max_points":{"type":"integer","minimum":1,"maximum":512}}}"#,
         "solar_history_result": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","port","state","part","points"],"properties":{"kind":{"type":"string","const":"solar_history_result"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"port":{"type":"integer","minimum":1,"maximum":10},"state":{"type":"string","enum":["running","done","timeout","error"]},"error":{"type":"string","enum":["no_port","not_pylontech","busy","not_allowed","no_answer","disabled"]},"part":{"type":"integer","minimum":0,"maximum":127},"total":{"type":"integer","minimum":0,"maximum":512},"save_every_s":{"type":"integer","minimum":1,"maximum":86400},"points":{"type":"array","maxItems":32,"items":{"type":"object","additionalProperties":false,"required":["item","date","time","voltage_v","current_a","temperature_c","cell_low_v","cell_high_v"],"properties":{"item":{"type":"integer","minimum":0,"maximum":99999},"date":{"type":"string","pattern":"^[0-9]{2}-[0-9]{2}-[0-9]{2}(?![\\s\\S])"},"time":{"type":"string","pattern":"^[0-9]{2}:[0-9]{2}:[0-9]{2}(?![\\s\\S])"},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":-1000,"maximum":1000},"temperature_c":{"type":"number","minimum":-100,"maximum":200},"temperature_low_c":{"type":"number","minimum":-100,"maximum":200},"temperature_high_c":{"type":"number","minimum":-100,"maximum":200},"cell_low_v":{"type":"number","minimum":0,"maximum":10},"cell_high_v":{"type":"number","minimum":0,"maximum":10},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"base_state":{"type":"string","pattern":"^[A-Za-z0-9._-]{1,16}(?![\\s\\S])"},"error_code":{"type":"string","pattern":"^0x[0-9A-Fa-f]{1,8}(?![\\s\\S])"},"mosfet_state":{"type":"string","pattern":"^[A-Za-z0-9._-]{1,16}(?![\\s\\S])"}}}}}}"#,
         "solar_inverter": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","device","timestamp_ms","mode","grid_v","grid_hz","out_v","out_hz","out_va","out_w","load_percent","battery_v","battery_a","battery_percent","pv_v","pv_a","pv_w","heatsink_c","ac_charging","pv_charging","load_on","warnings"],"properties":{"kind":{"type":"string","const":"inverter"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"mode":{"type":"string","enum":["power_on","standby","line","battery","fault","power_saving","shutdown","unknown"]},"reported_mode":{"type":"string","enum":["bypass","charging","hybrid","eco","battery_test"]},"out_a":{"type":"number","minimum":0,"maximum":2000},"grid_a":{"type":"number","minimum":0,"maximum":2000},"grid_w":{"type":"number","minimum":-1000000,"maximum":1000000},"grid_direction":{"type":"string","enum":["import","export","idle"]},"battery_w":{"type":"number","minimum":-1000000,"maximum":1000000},"pv_a_source":{"type":"string","enum":["reported","calculated"]},"pv3_v":{"type":"number","minimum":0,"maximum":1500},"pv3_a":{"type":"number","minimum":0,"maximum":500},"pv3_w":{"type":"number","minimum":0,"maximum":100000},"not_reported":{"type":"array","maxItems":16,"items":{"type":"string","enum":["grid_v","grid_hz","out_v","out_hz","out_va","out_w","load_percent","battery_v","battery_a","battery_percent","pv_v","pv_a","pv_w","heatsink_c"]}},"grid_v":{"type":"number","minimum":0,"maximum":600},"grid_hz":{"type":"number","minimum":0,"maximum":100},"out_v":{"type":"number","minimum":0,"maximum":600},"out_hz":{"type":"number","minimum":0,"maximum":100},"out_va":{"type":"number","minimum":0,"maximum":100000},"out_w":{"type":"number","minimum":0,"maximum":100000},"load_percent":{"type":"number","minimum":0,"maximum":200},"battery_v":{"type":"number","minimum":0,"maximum":1000},"battery_a":{"type":"number","minimum":-1000,"maximum":1000},"battery_percent":{"type":"number","minimum":0,"maximum":100},"pv_v":{"type":"number","minimum":0,"maximum":1500},"pv_a":{"type":"number","minimum":0,"maximum":500},"pv_w":{"type":"number","minimum":0,"maximum":100000},"heatsink_c":{"type":"number","minimum":-50,"maximum":200},"ac_charging":{"type":"boolean"},"pv_charging":{"type":"boolean"},"load_on":{"type":"boolean"},"warnings":{"type":"array","maxItems":32,"items":{"type":"string","pattern":"^[a-z][a-z0-9_]{0,39}(?![\\s\\S])"}},"warnings_known":{"type":"boolean"},"clamped":{"type":"array","maxItems":16,"items":{"type":"string","maxLength":32}},"pv2_v":{"type":"number","minimum":0,"maximum":1500},"pv2_a":{"type":"number","minimum":0,"maximum":500},"pv2_w":{"type":"number","minimum":0,"maximum":100000},"total_out_w":{"type":"number","minimum":0,"maximum":1000000},"total_out_va":{"type":"number","minimum":0,"maximum":1000000},"total_load_percent":{"type":"number","minimum":0,"maximum":200},"total_charging_a":{"type":"number","minimum":0,"maximum":10000},"units":{"type":"array","maxItems":10,"items":{"type":"object","additionalProperties":false,"required":["unit","mode"],"properties":{"unit":{"type":"integer","minimum":0,"maximum":9},"serial":{"type":"string","maxLength":24},"mode":{"type":"string","enum":["power_on","standby","line","battery","fault","power_saving","shutdown","unknown"]},"fault_code":{"type":"string","pattern":"^[0-9]{2}(?![\\s\\S])"},"grid_v":{"type":"number","minimum":0,"maximum":600},"out_v":{"type":"number","minimum":0,"maximum":600},"out_va":{"type":"number","minimum":0,"maximum":100000},"out_w":{"type":"number","minimum":0,"maximum":100000},"load_percent":{"type":"number","minimum":0,"maximum":200},"battery_v":{"type":"number","minimum":0,"maximum":1000},"battery_percent":{"type":"number","minimum":0,"maximum":100},"pv_v":{"type":"number","minimum":0,"maximum":1500},"charging_a":{"type":"number","minimum":0,"maximum":1000}}}},"bus_v":{"type":"number","minimum":0,"maximum":1500},"serial":{"type":"string","pattern":"^[0-9A-Za-z]{8,20}(?![\\s\\S])"},"manufacturer":{"type":"string","minLength":1,"maxLength":32},"manufacturer_source":{"type":"string","enum":["reported","deduced"]},"firmware":{"type":"string","pattern":"^[0-9A-Za-z._-]{1,24}(?![\\s\\S])"},"phases":{"type":"array","minItems":1,"maxItems":3,"items":{"type":"object","additionalProperties":false,"required":["n"],"properties":{"n":{"type":"integer","minimum":1,"maximum":3},"voltage_v":{"type":"number","minimum":0,"maximum":1000},"current_a":{"type":"number","minimum":0,"maximum":2000},"va":{"type":"number","minimum":0,"maximum":1000000}}}},"pv_energy_total_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"ratings":{"type":"object","additionalProperties":false,"properties":{"grid_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_hz":{"type":"number","minimum":0,"maximum":100},"out_rating_va":{"type":"number","minimum":0,"maximum":1000000},"out_rating_w":{"type":"number","minimum":0,"maximum":1000000},"battery_rating_v":{"type":"number","minimum":0,"maximum":600},"battery_recharge_v":{"type":"number","minimum":0,"maximum":600},"battery_under_v":{"type":"number","minimum":0,"maximum":600},"battery_bulk_v":{"type":"number","minimum":0,"maximum":600},"battery_float_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_ac_charge_a":{"type":"number","minimum":0,"maximum":2000},"battery_type":{"type":"string","enum":["agm","flooded","user"]},"input_range":{"type":"string","enum":["appliance","ups"]},"output_priority":{"type":"string","enum":["utility_first","solar_first","sbu"]},"charger_priority":{"type":"string","enum":["utility_first","solar_first","solar_and_utility","solar_only"]}}},"energy":{"type":"object","additionalProperties":false,"properties":{"day":{"type":"string","pattern":"^20[0-9]{6}(?![\\s\\S])"},"pv_today_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"pv_month_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"pv_year_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_today_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_month_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_year_wh":{"type":"number","minimum":0,"maximum":1000000000000.0},"load_total_wh":{"type":"number","minimum":0,"maximum":1000000000000.0}}},"options_on":{"type":"array","maxItems":10,"items":{"type":"string","enum":["buzzer","overload_bypass","feed_to_grid","power_saving","lcd_return_default","overload_restart","temperature_restart","lcd_backlight","source_interrupt_alarm","fault_record"]}},"options_off":{"type":"array","maxItems":10,"items":{"type":"string","enum":["buzzer","overload_bypass","feed_to_grid","power_saving","lcd_return_default","overload_restart","temperature_restart","lcd_backlight","source_interrupt_alarm","fault_record"]}},"defaults":{"type":"object","additionalProperties":false,"properties":{"out_rating_v":{"type":"number","minimum":0,"maximum":600},"out_rating_hz":{"type":"number","minimum":0,"maximum":100},"battery_recharge_v":{"type":"number","minimum":0,"maximum":600},"battery_under_v":{"type":"number","minimum":0,"maximum":600},"battery_bulk_v":{"type":"number","minimum":0,"maximum":600},"battery_float_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_ac_charge_a":{"type":"number","minimum":0,"maximum":2000},"battery_type":{"type":"string","enum":["agm","flooded","user"]},"input_range":{"type":"string","enum":["appliance","ups"]},"output_priority":{"type":"string","enum":["utility_first","solar_first","sbu"]},"charger_priority":{"type":"string","enum":["utility_first","solar_first","solar_and_utility","solar_only"]}}},"charge_current_options_a":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":2000}},"ac_charge_current_options_a":{"type":"array","maxItems":32,"items":{"type":"integer","minimum":0,"maximum":2000}},"bms":{"type":"object","additionalProperties":false,"properties":{"connected":{"type":"boolean"},"soc_percent":{"type":"integer","minimum":0,"maximum":100},"force_charge":{"type":"boolean"},"stop_discharge":{"type":"boolean"},"stop_charge":{"type":"boolean"},"bulk_v":{"type":"number","minimum":0,"maximum":600},"float_v":{"type":"number","minimum":0,"maximum":600},"cutoff_v":{"type":"number","minimum":0,"maximum":600},"max_charge_a":{"type":"number","minimum":0,"maximum":2000},"max_discharge_a":{"type":"number","minimum":0,"maximum":2000}}}}}"#,
+        "solar_port_settings_command": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","device","chemistry","nominal_v"],"properties":{"kind":{"type":"string","const":"solar_port_settings_command"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"chemistry":{"type":"string","enum":["lfp","lto","li-ion"]},"nominal_v":{"type":"integer","enum":[0,12,24,48]},"cell_limits":{"type":"object","additionalProperties":false,"required":["low_alarm_mv","low_warn_mv","high_warn_mv","high_alarm_mv"],"properties":{"low_alarm_mv":{"type":"integer","minimum":1500,"maximum":4500},"low_warn_mv":{"type":"integer","minimum":1500,"maximum":4500},"high_warn_mv":{"type":"integer","minimum":1500,"maximum":4500},"high_alarm_mv":{"type":"integer","minimum":1500,"maximum":4500}}}}}"#,
+        "solar_port_settings_result": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","device","accepted","refusal"],"properties":{"kind":{"type":"string","const":"solar_port_settings_result"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"accepted":{"type":"boolean"},"refusal":{"type":"string","enum":["none","disabled","unknown_port","invalid","busy","storage"]},"restart_needed":{"type":"boolean"}}}"#,
+        "solar_service_command": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","session_id","device","op"],"properties":{"kind":{"type":"string","const":"solar_service_command"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"session_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"op":{"type":"string","enum":["start","step","answer","extend","close","cancel"]},"by":{"type":"string","minLength":1,"maxLength":64},"origin":{"type":"string","enum":["screen","studio","phone","server"]},"case":{"type":"string","enum":["short","long","swap","add","move_out","move_in"]},"expected_minutes":{"type":"integer","minimum":1,"maximum":43200},"battery":{"type":"object","additionalProperties":false,"required":["serial"],"properties":{"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}(?![\\s\\S])"},"brand":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"synthetic":{"type":"boolean"}}},"position":{"type":"integer","minimum":1,"maximum":16},"bridge":{"type":"boolean"},"link_session_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"to":{"type":"string","enum":["group_off","removed","rewired","group_on","verifying"]},"answer":{"type":"string","enum":["keep_waiting","leave_retired","new_battery","missing_battery","accept_voltage","check_cable"]},"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}(?![\\s\\S])"},"serial_source":{"type":"string","enum":["qr"]},"add_minutes":{"type":"integer","minimum":1,"maximum":43200},"reason":{"type":"string","minLength":1,"maxLength":120}}}"#,
+        "solar_service_result": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","command_id","session_id","device","op","accepted","refusal"],"properties":{"kind":{"type":"string","const":"solar_service_result"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"command_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"session_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"op":{"type":"string","enum":["start","step","answer","extend","close","cancel"]},"accepted":{"type":"boolean"},"refusal":{"type":"string","enum":["none","disabled","unknown_port","invalid","busy","no_session","wrong_phase","not_ready","storage","serial_conflict"]},"busy_by":{"type":"string","minLength":1,"maxLength":64}}}"#,
+        "solar_service_state": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","session_id","device","case","phase","group_data","elapsed_s","overdue","question"],"properties":{"kind":{"type":"string","const":"solar_service_state"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"session_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"case":{"type":"string","enum":["short","long","swap","add","move_out","move_in"]},"phase":{"type":"string","enum":["preparing","group_off","removed","rewired","group_on","verifying","awaiting_answer","closed","cancelled"]},"origin":{"type":"string","enum":["screen","studio","phone","server"]},"by":{"type":"string","minLength":1,"maxLength":64},"group_data":{"type":"string","enum":["reading","partial","none"]},"blind_from":{"type":"integer","minimum":1,"maximum":16},"elapsed_s":{"type":"integer","minimum":0},"expected_s":{"type":"integer","minimum":60,"maximum":2592000},"overdue":{"type":"boolean"},"question":{"type":"string","enum":["none","overdue","serial_new","serial_missing","count_mismatch","voltage_mismatch","cable_check","serial_conflict"]},"battery":{"type":"object","additionalProperties":false,"required":["serial"],"properties":{"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}(?![\\s\\S])"},"brand":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"synthetic":{"type":"boolean"}}},"position":{"type":"integer","minimum":1,"maximum":16},"master_involved":{"type":"boolean"},"bridge":{"type":"boolean"},"link_session_id":{"type":"string","pattern":"^[0-9a-f]{16}(?![\\s\\S])"},"modules_expected":{"type":"array","maxItems":16,"items":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}(?![\\s\\S])"}},"modules_seen":{"type":"array","maxItems":16,"items":{"type":"object","additionalProperties":false,"required":["n","serial"],"properties":{"n":{"type":"integer","minimum":1,"maximum":16},"serial":{"type":"string","pattern":"^[A-Za-z0-9_-]{1,24}(?![\\s\\S])"},"synthetic":{"type":"boolean"}}}},"voltage_delta_mv":{"type":"integer","minimum":0,"maximum":100000},"warnings":{"type":"array","maxItems":8,"items":{"type":"string","enum":["current_flowing","master_removal","chain_cut","power_cycle_required","bridge_possible","voltage_check_needed"]}},"outcome":{"type":"string","enum":["reinstated","retired","replaced","added","moved_out","moved_in"]},"reason":{"type":"string","minLength":1,"maxLength":120}}}"#,
         "solar_system": #"{"type":"object","additionalProperties":false,"required":["kind","node_id","timestamp_ms","inverters","batteries","alerts"],"properties":{"kind":{"type":"string","const":"system"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"inverters":{"type":"integer","minimum":0,"maximum":16},"batteries":{"type":"integer","minimum":0,"maximum":16},"pv_w":{"type":"number","minimum":0,"maximum":1000000},"load_w":{"type":"number","minimum":0,"maximum":1000000},"soc_percent":{"type":"number","minimum":0,"maximum":100},"balance_w":{"type":"number","minimum":-1000000,"maximum":1000000},"alerts":{"type":"array","maxItems":16,"items":{"type":"object","additionalProperties":false,"required":["code","device"],"properties":{"code":{"type":"string","enum":["soc_low","cell_over_voltage","temperature_high","temperature_low"]},"device":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"}}}}}}"#,
         "system_event": #"{"type":"object","additionalProperties":false,"required":["id","at","type","category","action"],"properties":{"id":{"type":"integer","minimum":1},"at":{"type":"string","minLength":1,"maxLength":40},"type":{"type":"string","const":"system"},"category":{"type":"string","enum":["node","broker","settings","service","update","alarm","backup","batteries"]},"action":{"type":"string","enum":["appeared","returned","disappeared","firmware_changed","connected","disconnected","created","changed","removed","started","stopped","restarted","checked","installed","rolled_back","armed","disarmed","silenced","acknowledged","arm_requested","disarm_requested","silence_requested","backup_made","backup_restored","battery_requested","battery_operation","control_requested","control_acknowledged","control_refused","control_applied","control_back","control_lost","maintenance_started","maintenance_ended","maintenance_expired","dirty_boot","sensor_bluetooth_open","sensor_bluetooth_closed","radar_event","diagnostic_token_issued","diagnostic_token_revoked","diagnostic_token_used","diagnostic_token_denied"]},"subject":{"type":"string","minLength":1,"maxLength":80},"by":{"type":"string","minLength":1,"maxLength":60},"version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?(?![\\s\\S])"},"previous_version":{"type":"string","pattern":"^[0-9]+\\.[0-9]+\\.[0-9]+(\\.[0-9]+)?(?![\\s\\S])"},"profile":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,31}(?![\\s\\S])"},"outcome":{"type":"string","enum":["allowed","denied","failed"]}}}"#,
         "telemetry": #"{"type":"object","additionalProperties":false,"required":["node_id","timestamp_ms","lux","targets"],"properties":{"kind":{"type":"string","const":"telemetry"},"node_id":{"type":"string","pattern":"^[a-z0-9][a-z0-9_-]{0,63}(?![\\s\\S])"},"timestamp_ms":{"type":"integer","minimum":0},"lux":{"type":"number","minimum":0,"maximum":200000},"targets":{"type":"array","maxItems":15,"items":{"type":"object","additionalProperties":false,"required":["sensor_id","track_id","x_mm","y_mm","speed_mm_s"],"properties":{"sensor_id":{"type":"integer","minimum":1,"maximum":3},"track_id":{"type":"integer","minimum":1},"x_mm":{"type":"number"},"y_mm":{"type":"number"},"speed_mm_s":{"type":"number"}}}}}}"#,
@@ -1259,6 +1264,212 @@ public enum Contract {
             self.after = after
             self.transcript = transcript
             self.received = received
+        }
+    }
+
+    public struct SolarPortCellLimits {
+        public var low_alarm_mv: Int64
+        public var low_warn_mv: Int64
+        public var high_warn_mv: Int64
+        public var high_alarm_mv: Int64
+        public init(low_alarm_mv: Int64, low_warn_mv: Int64, high_warn_mv: Int64, high_alarm_mv: Int64) {
+            self.low_alarm_mv = low_alarm_mv
+            self.low_warn_mv = low_warn_mv
+            self.high_warn_mv = high_warn_mv
+            self.high_alarm_mv = high_alarm_mv
+        }
+    }
+
+    public struct SolarPortSettingsCommand {
+        public var kind: String
+        public var node_id: String
+        public var timestamp_ms: Int64
+        public var command_id: String
+        public var device: String
+        public var chemistry: String
+        public var nominal_v: Int64
+        public var cell_limits: SolarPortCellLimits?
+        public init(kind: String = "solar_port_settings_command", node_id: String, timestamp_ms: Int64, command_id: String, device: String, chemistry: String, nominal_v: Int64, cell_limits: SolarPortCellLimits? = nil) {
+            self.kind = kind
+            self.node_id = node_id
+            self.timestamp_ms = timestamp_ms
+            self.command_id = command_id
+            self.device = device
+            self.chemistry = chemistry
+            self.nominal_v = nominal_v
+            self.cell_limits = cell_limits
+        }
+    }
+
+    public struct SolarPortSettingsResult {
+        public var kind: String
+        public var node_id: String
+        public var timestamp_ms: Int64
+        public var command_id: String
+        public var device: String
+        public var accepted: Bool
+        public var refusal: String
+        public var restart_needed: Bool?
+        public init(kind: String = "solar_port_settings_result", node_id: String, timestamp_ms: Int64, command_id: String, device: String, accepted: Bool, refusal: String, restart_needed: Bool? = nil) {
+            self.kind = kind
+            self.node_id = node_id
+            self.timestamp_ms = timestamp_ms
+            self.command_id = command_id
+            self.device = device
+            self.accepted = accepted
+            self.refusal = refusal
+            self.restart_needed = restart_needed
+        }
+    }
+
+    public struct SolarServiceBattery {
+        public var serial: String
+        public var brand: String?
+        public var synthetic: Bool?
+        public init(serial: String, brand: String? = nil, synthetic: Bool? = nil) {
+            self.serial = serial
+            self.brand = brand
+            self.synthetic = synthetic
+        }
+    }
+
+    public struct SolarServiceCommand {
+        public var kind: String
+        public var node_id: String
+        public var timestamp_ms: Int64
+        public var command_id: String
+        public var session_id: String
+        public var device: String
+        public var op: String
+        public var by: String?
+        public var origin: String?
+        public var `case`: String?
+        public var expected_minutes: Int64?
+        public var battery: SolarServiceBattery?
+        public var position: Int64?
+        public var bridge: Bool?
+        public var link_session_id: String?
+        public var to: String?
+        public var answer: String?
+        public var serial: String?
+        public var serial_source: String?
+        public var add_minutes: Int64?
+        public var reason: String?
+        public init(kind: String = "solar_service_command", node_id: String, timestamp_ms: Int64, command_id: String, session_id: String, device: String, op: String, by: String? = nil, origin: String? = nil, `case`: String? = nil, expected_minutes: Int64? = nil, battery: SolarServiceBattery? = nil, position: Int64? = nil, bridge: Bool? = nil, link_session_id: String? = nil, to: String? = nil, answer: String? = nil, serial: String? = nil, serial_source: String? = nil, add_minutes: Int64? = nil, reason: String? = nil) {
+            self.kind = kind
+            self.node_id = node_id
+            self.timestamp_ms = timestamp_ms
+            self.command_id = command_id
+            self.session_id = session_id
+            self.device = device
+            self.op = op
+            self.by = by
+            self.origin = origin
+            self.`case` = `case`
+            self.expected_minutes = expected_minutes
+            self.battery = battery
+            self.position = position
+            self.bridge = bridge
+            self.link_session_id = link_session_id
+            self.to = to
+            self.answer = answer
+            self.serial = serial
+            self.serial_source = serial_source
+            self.add_minutes = add_minutes
+            self.reason = reason
+        }
+    }
+
+    public struct SolarServiceResult {
+        public var kind: String
+        public var node_id: String
+        public var timestamp_ms: Int64
+        public var command_id: String
+        public var session_id: String
+        public var device: String
+        public var op: String
+        public var accepted: Bool
+        public var refusal: String
+        public var busy_by: String?
+        public init(kind: String = "solar_service_result", node_id: String, timestamp_ms: Int64, command_id: String, session_id: String, device: String, op: String, accepted: Bool, refusal: String, busy_by: String? = nil) {
+            self.kind = kind
+            self.node_id = node_id
+            self.timestamp_ms = timestamp_ms
+            self.command_id = command_id
+            self.session_id = session_id
+            self.device = device
+            self.op = op
+            self.accepted = accepted
+            self.refusal = refusal
+            self.busy_by = busy_by
+        }
+    }
+
+    public struct SolarServiceSeen {
+        public var n: Int64
+        public var serial: String
+        public var synthetic: Bool?
+        public init(n: Int64, serial: String, synthetic: Bool? = nil) {
+            self.n = n
+            self.serial = serial
+            self.synthetic = synthetic
+        }
+    }
+
+    public struct SolarServiceState {
+        public var kind: String
+        public var node_id: String
+        public var timestamp_ms: Int64
+        public var session_id: String
+        public var device: String
+        public var `case`: String
+        public var phase: String
+        public var origin: String?
+        public var by: String?
+        public var group_data: String
+        public var blind_from: Int64?
+        public var elapsed_s: Int64
+        public var expected_s: Int64?
+        public var overdue: Bool
+        public var question: String
+        public var battery: SolarServiceBattery?
+        public var position: Int64?
+        public var master_involved: Bool?
+        public var bridge: Bool?
+        public var link_session_id: String?
+        public var modules_expected: [String]?
+        public var modules_seen: [SolarServiceSeen]?
+        public var voltage_delta_mv: Int64?
+        public var warnings: [String]?
+        public var outcome: String?
+        public var reason: String?
+        public init(kind: String = "solar_service_state", node_id: String, timestamp_ms: Int64, session_id: String, device: String, `case`: String, phase: String, origin: String? = nil, by: String? = nil, group_data: String, blind_from: Int64? = nil, elapsed_s: Int64, expected_s: Int64? = nil, overdue: Bool, question: String, battery: SolarServiceBattery? = nil, position: Int64? = nil, master_involved: Bool? = nil, bridge: Bool? = nil, link_session_id: String? = nil, modules_expected: [String]? = nil, modules_seen: [SolarServiceSeen]? = nil, voltage_delta_mv: Int64? = nil, warnings: [String]? = nil, outcome: String? = nil, reason: String? = nil) {
+            self.kind = kind
+            self.node_id = node_id
+            self.timestamp_ms = timestamp_ms
+            self.session_id = session_id
+            self.device = device
+            self.`case` = `case`
+            self.phase = phase
+            self.origin = origin
+            self.by = by
+            self.group_data = group_data
+            self.blind_from = blind_from
+            self.elapsed_s = elapsed_s
+            self.expected_s = expected_s
+            self.overdue = overdue
+            self.question = question
+            self.battery = battery
+            self.position = position
+            self.master_involved = master_involved
+            self.bridge = bridge
+            self.link_session_id = link_session_id
+            self.modules_expected = modules_expected
+            self.modules_seen = modules_seen
+            self.voltage_delta_mv = voltage_delta_mv
+            self.warnings = warnings
+            self.outcome = outcome
+            self.reason = reason
         }
     }
 
@@ -2985,6 +3196,16 @@ public enum Contract {
     public static func parseSolarHistoryResult(_ document: [String: Any]) -> SolarHistoryResult? { check("solar_history_result", document) == nil ? SolarHistoryResult(reading: document) : nil }
     /// The `solar_inverter` message, or nil when the document does not satisfy its schema.
     public static func parseSolarInverter(_ document: [String: Any]) -> SolarInverter? { check("solar_inverter", document) == nil ? SolarInverter(reading: document) : nil }
+    /// The `solar_port_settings_command` message, or nil when the document does not satisfy its schema.
+    public static func parseSolarPortSettingsCommand(_ document: [String: Any]) -> SolarPortSettingsCommand? { check("solar_port_settings_command", document) == nil ? SolarPortSettingsCommand(reading: document) : nil }
+    /// The `solar_port_settings_result` message, or nil when the document does not satisfy its schema.
+    public static func parseSolarPortSettingsResult(_ document: [String: Any]) -> SolarPortSettingsResult? { check("solar_port_settings_result", document) == nil ? SolarPortSettingsResult(reading: document) : nil }
+    /// The `solar_service_command` message, or nil when the document does not satisfy its schema.
+    public static func parseSolarServiceCommand(_ document: [String: Any]) -> SolarServiceCommand? { check("solar_service_command", document) == nil ? SolarServiceCommand(reading: document) : nil }
+    /// The `solar_service_result` message, or nil when the document does not satisfy its schema.
+    public static func parseSolarServiceResult(_ document: [String: Any]) -> SolarServiceResult? { check("solar_service_result", document) == nil ? SolarServiceResult(reading: document) : nil }
+    /// The `solar_service_state` message, or nil when the document does not satisfy its schema.
+    public static func parseSolarServiceState(_ document: [String: Any]) -> SolarServiceState? { check("solar_service_state", document) == nil ? SolarServiceState(reading: document) : nil }
     /// The `solar_system` message, or nil when the document does not satisfy its schema.
     public static func parseSolarSystem(_ document: [String: Any]) -> SolarSystem? { check("solar_system", document) == nil ? SolarSystem(reading: document) : nil }
     /// The `system_event` message, or nil when the document does not satisfy its schema.
@@ -3037,6 +3258,11 @@ public enum Contract {
         case "solar_history_command": return parseSolarHistoryCommand(document)
         case "solar_history_result": return parseSolarHistoryResult(document)
         case "solar_inverter": return parseSolarInverter(document)
+        case "solar_port_settings_command": return parseSolarPortSettingsCommand(document)
+        case "solar_port_settings_result": return parseSolarPortSettingsResult(document)
+        case "solar_service_command": return parseSolarServiceCommand(document)
+        case "solar_service_result": return parseSolarServiceResult(document)
+        case "solar_service_state": return parseSolarServiceState(document)
         case "solar_system": return parseSolarSystem(document)
         case "system_event": return parseSystemEvent(document)
         case "telemetry": return parseTelemetry(document)
@@ -3086,6 +3312,11 @@ public enum Contract {
         case "solar_history_command": return parseSolarHistoryCommand(document)?.toJSON()
         case "solar_history_result": return parseSolarHistoryResult(document)?.toJSON()
         case "solar_inverter": return parseSolarInverter(document)?.toJSON()
+        case "solar_port_settings_command": return parseSolarPortSettingsCommand(document)?.toJSON()
+        case "solar_port_settings_result": return parseSolarPortSettingsResult(document)?.toJSON()
+        case "solar_service_command": return parseSolarServiceCommand(document)?.toJSON()
+        case "solar_service_result": return parseSolarServiceResult(document)?.toJSON()
+        case "solar_service_state": return parseSolarServiceState(document)?.toJSON()
         case "solar_system": return parseSolarSystem(document)?.toJSON()
         case "system_event": return parseSystemEvent(document)?.toJSON()
         case "telemetry": return parseTelemetry(document)?.toJSON()
@@ -4389,6 +4620,268 @@ extension Contract.SolarBatteryResult {
         if let value = self.after { out["after"] = value }
         if let value = self.transcript { out["transcript"] = value }
         if let value = self.received { out["received"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarPortCellLimits {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.low_alarm_mv = Contract.int(document, "low_alarm_mv")
+        self.low_warn_mv = Contract.int(document, "low_warn_mv")
+        self.high_warn_mv = Contract.int(document, "high_warn_mv")
+        self.high_alarm_mv = Contract.int(document, "high_alarm_mv")
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["low_alarm_mv"] = self.low_alarm_mv
+        out["low_warn_mv"] = self.low_warn_mv
+        out["high_warn_mv"] = self.high_warn_mv
+        out["high_alarm_mv"] = self.high_alarm_mv
+        return out
+    }
+}
+
+extension Contract.SolarPortSettingsCommand {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        self.node_id = Contract.str(document, "node_id")
+        self.timestamp_ms = Contract.int(document, "timestamp_ms")
+        self.command_id = Contract.str(document, "command_id")
+        self.device = Contract.str(document, "device")
+        self.chemistry = Contract.str(document, "chemistry")
+        self.nominal_v = Contract.int(document, "nominal_v")
+        if document["cell_limits"] != nil { self.cell_limits = Contract.SolarPortCellLimits(reading: Contract.objAt(document, "cell_limits")) } else { self.cell_limits = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        out["node_id"] = self.node_id
+        out["timestamp_ms"] = self.timestamp_ms
+        out["command_id"] = self.command_id
+        out["device"] = self.device
+        out["chemistry"] = self.chemistry
+        out["nominal_v"] = self.nominal_v
+        if let value = self.cell_limits { out["cell_limits"] = value.toJSON() }
+        return out
+    }
+}
+
+extension Contract.SolarPortSettingsResult {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        self.node_id = Contract.str(document, "node_id")
+        self.timestamp_ms = Contract.int(document, "timestamp_ms")
+        self.command_id = Contract.str(document, "command_id")
+        self.device = Contract.str(document, "device")
+        self.accepted = Contract.flag(document, "accepted")
+        self.refusal = Contract.str(document, "refusal")
+        if document["restart_needed"] != nil { self.restart_needed = Contract.flag(document, "restart_needed") } else { self.restart_needed = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        out["node_id"] = self.node_id
+        out["timestamp_ms"] = self.timestamp_ms
+        out["command_id"] = self.command_id
+        out["device"] = self.device
+        out["accepted"] = self.accepted
+        out["refusal"] = self.refusal
+        if let value = self.restart_needed { out["restart_needed"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarServiceBattery {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.serial = Contract.str(document, "serial")
+        if document["brand"] != nil { self.brand = Contract.str(document, "brand") } else { self.brand = nil }
+        if document["synthetic"] != nil { self.synthetic = Contract.flag(document, "synthetic") } else { self.synthetic = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["serial"] = self.serial
+        if let value = self.brand { out["brand"] = value }
+        if let value = self.synthetic { out["synthetic"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarServiceCommand {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        self.node_id = Contract.str(document, "node_id")
+        self.timestamp_ms = Contract.int(document, "timestamp_ms")
+        self.command_id = Contract.str(document, "command_id")
+        self.session_id = Contract.str(document, "session_id")
+        self.device = Contract.str(document, "device")
+        self.op = Contract.str(document, "op")
+        if document["by"] != nil { self.by = Contract.str(document, "by") } else { self.by = nil }
+        if document["origin"] != nil { self.origin = Contract.str(document, "origin") } else { self.origin = nil }
+        if document["case"] != nil { self.`case` = Contract.str(document, "case") } else { self.`case` = nil }
+        if document["expected_minutes"] != nil { self.expected_minutes = Contract.int(document, "expected_minutes") } else { self.expected_minutes = nil }
+        if document["battery"] != nil { self.battery = Contract.SolarServiceBattery(reading: Contract.objAt(document, "battery")) } else { self.battery = nil }
+        if document["position"] != nil { self.position = Contract.int(document, "position") } else { self.position = nil }
+        if document["bridge"] != nil { self.bridge = Contract.flag(document, "bridge") } else { self.bridge = nil }
+        if document["link_session_id"] != nil { self.link_session_id = Contract.str(document, "link_session_id") } else { self.link_session_id = nil }
+        if document["to"] != nil { self.to = Contract.str(document, "to") } else { self.to = nil }
+        if document["answer"] != nil { self.answer = Contract.str(document, "answer") } else { self.answer = nil }
+        if document["serial"] != nil { self.serial = Contract.str(document, "serial") } else { self.serial = nil }
+        if document["serial_source"] != nil { self.serial_source = Contract.str(document, "serial_source") } else { self.serial_source = nil }
+        if document["add_minutes"] != nil { self.add_minutes = Contract.int(document, "add_minutes") } else { self.add_minutes = nil }
+        if document["reason"] != nil { self.reason = Contract.str(document, "reason") } else { self.reason = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        out["node_id"] = self.node_id
+        out["timestamp_ms"] = self.timestamp_ms
+        out["command_id"] = self.command_id
+        out["session_id"] = self.session_id
+        out["device"] = self.device
+        out["op"] = self.op
+        if let value = self.by { out["by"] = value }
+        if let value = self.origin { out["origin"] = value }
+        if let value = self.`case` { out["case"] = value }
+        if let value = self.expected_minutes { out["expected_minutes"] = value }
+        if let value = self.battery { out["battery"] = value.toJSON() }
+        if let value = self.position { out["position"] = value }
+        if let value = self.bridge { out["bridge"] = value }
+        if let value = self.link_session_id { out["link_session_id"] = value }
+        if let value = self.to { out["to"] = value }
+        if let value = self.answer { out["answer"] = value }
+        if let value = self.serial { out["serial"] = value }
+        if let value = self.serial_source { out["serial_source"] = value }
+        if let value = self.add_minutes { out["add_minutes"] = value }
+        if let value = self.reason { out["reason"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarServiceResult {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        self.node_id = Contract.str(document, "node_id")
+        self.timestamp_ms = Contract.int(document, "timestamp_ms")
+        self.command_id = Contract.str(document, "command_id")
+        self.session_id = Contract.str(document, "session_id")
+        self.device = Contract.str(document, "device")
+        self.op = Contract.str(document, "op")
+        self.accepted = Contract.flag(document, "accepted")
+        self.refusal = Contract.str(document, "refusal")
+        if document["busy_by"] != nil { self.busy_by = Contract.str(document, "busy_by") } else { self.busy_by = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        out["node_id"] = self.node_id
+        out["timestamp_ms"] = self.timestamp_ms
+        out["command_id"] = self.command_id
+        out["session_id"] = self.session_id
+        out["device"] = self.device
+        out["op"] = self.op
+        out["accepted"] = self.accepted
+        out["refusal"] = self.refusal
+        if let value = self.busy_by { out["busy_by"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarServiceSeen {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.n = Contract.int(document, "n")
+        self.serial = Contract.str(document, "serial")
+        if document["synthetic"] != nil { self.synthetic = Contract.flag(document, "synthetic") } else { self.synthetic = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["n"] = self.n
+        out["serial"] = self.serial
+        if let value = self.synthetic { out["synthetic"] = value }
+        return out
+    }
+}
+
+extension Contract.SolarServiceState {
+    /// The message from a document that has passed its schema.
+    public init(reading document: [String: Any]) {
+        self.kind = Contract.str(document, "kind")
+        self.node_id = Contract.str(document, "node_id")
+        self.timestamp_ms = Contract.int(document, "timestamp_ms")
+        self.session_id = Contract.str(document, "session_id")
+        self.device = Contract.str(document, "device")
+        self.`case` = Contract.str(document, "case")
+        self.phase = Contract.str(document, "phase")
+        if document["origin"] != nil { self.origin = Contract.str(document, "origin") } else { self.origin = nil }
+        if document["by"] != nil { self.by = Contract.str(document, "by") } else { self.by = nil }
+        self.group_data = Contract.str(document, "group_data")
+        if document["blind_from"] != nil { self.blind_from = Contract.int(document, "blind_from") } else { self.blind_from = nil }
+        self.elapsed_s = Contract.int(document, "elapsed_s")
+        if document["expected_s"] != nil { self.expected_s = Contract.int(document, "expected_s") } else { self.expected_s = nil }
+        self.overdue = Contract.flag(document, "overdue")
+        self.question = Contract.str(document, "question")
+        if document["battery"] != nil { self.battery = Contract.SolarServiceBattery(reading: Contract.objAt(document, "battery")) } else { self.battery = nil }
+        if document["position"] != nil { self.position = Contract.int(document, "position") } else { self.position = nil }
+        if document["master_involved"] != nil { self.master_involved = Contract.flag(document, "master_involved") } else { self.master_involved = nil }
+        if document["bridge"] != nil { self.bridge = Contract.flag(document, "bridge") } else { self.bridge = nil }
+        if document["link_session_id"] != nil { self.link_session_id = Contract.str(document, "link_session_id") } else { self.link_session_id = nil }
+        if document["modules_expected"] != nil { self.modules_expected = Contract.listAt(document, "modules_expected").map(Contract.asStr) } else { self.modules_expected = nil }
+        if document["modules_seen"] != nil { self.modules_seen = Contract.listAt(document, "modules_seen").map { Contract.SolarServiceSeen(reading: Contract.objOf($0)) } } else { self.modules_seen = nil }
+        if document["voltage_delta_mv"] != nil { self.voltage_delta_mv = Contract.int(document, "voltage_delta_mv") } else { self.voltage_delta_mv = nil }
+        if document["warnings"] != nil { self.warnings = Contract.listAt(document, "warnings").map(Contract.asStr) } else { self.warnings = nil }
+        if document["outcome"] != nil { self.outcome = Contract.str(document, "outcome") } else { self.outcome = nil }
+        if document["reason"] != nil { self.reason = Contract.str(document, "reason") } else { self.reason = nil }
+    }
+
+    /// The document the message was read from, with the members the schema names and no other.
+    public func toJSON() -> [String: Any] {
+        var out: [String: Any] = [:]
+        out["kind"] = self.kind
+        out["node_id"] = self.node_id
+        out["timestamp_ms"] = self.timestamp_ms
+        out["session_id"] = self.session_id
+        out["device"] = self.device
+        out["case"] = self.`case`
+        out["phase"] = self.phase
+        if let value = self.origin { out["origin"] = value }
+        if let value = self.by { out["by"] = value }
+        out["group_data"] = self.group_data
+        if let value = self.blind_from { out["blind_from"] = value }
+        out["elapsed_s"] = self.elapsed_s
+        if let value = self.expected_s { out["expected_s"] = value }
+        out["overdue"] = self.overdue
+        out["question"] = self.question
+        if let value = self.battery { out["battery"] = value.toJSON() }
+        if let value = self.position { out["position"] = value }
+        if let value = self.master_involved { out["master_involved"] = value }
+        if let value = self.bridge { out["bridge"] = value }
+        if let value = self.link_session_id { out["link_session_id"] = value }
+        if let value = self.modules_expected { out["modules_expected"] = value }
+        if let value = self.modules_seen { out["modules_seen"] = value.map { $0.toJSON() } }
+        if let value = self.voltage_delta_mv { out["voltage_delta_mv"] = value }
+        if let value = self.warnings { out["warnings"] = value }
+        if let value = self.outcome { out["outcome"] = value }
+        if let value = self.reason { out["reason"] = value }
         return out
     }
 }

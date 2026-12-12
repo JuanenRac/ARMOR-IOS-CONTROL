@@ -382,6 +382,16 @@
    "zh": "模块",
    "pt": "Módulo"
   },
+  "lost": {
+   "en": "Modules not answering",
+   "es": "Módulos sin responder",
+   "de": "Module ohne Antwort",
+   "fr": "Modules sans réponse",
+   "it": "Moduli senza risposta",
+   "ja": "応答しないモジュール",
+   "zh": "未响应的模块",
+   "pt": "Módulos sem resposta"
+  },
   "node": {
    "en": "Monitor node",
    "es": "Nodo que vigila",
@@ -683,6 +693,16 @@
    "ja": "意味: バッテリーが学習した容量が、定格容量に対してここで設定したレベルを下回っています。新品より蓄えられる量が減っています。\n確認: 各モジュールのサイクル数と健康状態を確認してください。1つだけ極端に低い場合はそれを交換します。過酷な温度は寿命を縮めます。",
    "zh": "含义: 电池学习到的容量低于此处相对额定容量设定的级别：它的储能比新的时候少。\n检查: 查看各模块的循环次数和健康度：如果某个模块远低于其他模块，就应更换它；极端温度会缩短电池寿命。",
    "pt": "Significa: A capacidade que a bateria aprendeu está abaixo do nível definido aqui face à capacidade nominal: guarda menos do que quando era nova.\nVerifique: Os ciclos e a saúde de cada módulo: se um estiver muito abaixo dos outros, é esse que deve ser substituído; temperaturas extremas encurtam a vida da bateria."
+  },
+  "solar_chain_cut": {
+   "en": "Means: The modules of a battery group from one position to the last stopped answering at the same time. That is a cut of the chain (the communication cable or the module at that position), not several broken batteries.\nCheck: The cable and the module at the position the alert names (counted from 1). If it was taken away on purpose, open the service mode of the group first and nothing is raised. After any change in the chain, switch the group off and on again.",
+   "es": "Significa: Los módulos de un grupo de baterías, desde una posición hasta el último, dejaron de responder a la vez. Es un corte de la cadena (el cable de comunicación o el módulo de esa posición), no varias baterías averiadas.\nRevisa: El cable y el módulo de la posición que nombra la alerta (contada desde 1). Si se quitó a propósito, abre antes el modo de mantenimiento del grupo y no se avisa. Tras cualquier cambio en la cadena, apaga y enciende el grupo.",
+   "de": "Bedeutung: Die Module einer Batteriegruppe von einer Position bis zum letzten antworten gleichzeitig nicht mehr. Das ist eine Unterbrechung der Kette (das Kommunikationskabel oder das Modul an dieser Position), keine mehreren defekten Batterien.\nPrüfen: Das Kabel und das Modul an der in der Meldung genannten Position (ab 1 gezählt). Wurde es absichtlich entfernt, zuerst den Wartungsmodus der Gruppe öffnen, dann wird nichts gemeldet. Nach jeder Änderung an der Kette die Gruppe aus- und wieder einschalten.",
+   "fr": "Signification: Les modules d'un groupe de batteries, d'une position jusqu'au dernier, ont cessé de répondre en même temps. C'est une coupure de la chaîne (le câble de communication ou le module de cette position), pas plusieurs batteries en panne.\nÀ vérifier: Le câble et le module de la position que nomme l'alerte (comptée à partir de 1). S'il a été retiré exprès, ouvrez d'abord le mode maintenance du groupe et rien n'est signalé. Après tout changement de la chaîne, éteignez et rallumez le groupe.",
+   "it": "Significato: I moduli di un gruppo di batterie, da una posizione fino all'ultimo, hanno smesso di rispondere insieme. È un'interruzione della catena (il cavo di comunicazione o il modulo di quella posizione), non più batterie guaste.\nControlla: Il cavo e il modulo della posizione indicata dall'avviso (contata da 1). Se è stato tolto di proposito, apri prima la modalità manutenzione del gruppo e non viene segnalato nulla. Dopo ogni modifica della catena, spegni e riaccendi il gruppo.",
+   "ja": "意味: バッテリーグループのある位置から最後までのモジュールが同時に応答しなくなりました。複数の電池の故障ではなく、チェーンの断線（その位置の通信ケーブルまたはモジュール）です。\n確認: 通知が示す位置（1 から数えます）のケーブルとモジュール。意図的に外した場合は、先にグループのメンテナンスモードを開くと通知されません。チェーンを変更したら、グループの電源を切って入れ直してください。",
+   "zh": "含义: 电池组中从某个位置到最后一个模块同时不再响应。这是链路中断（该位置的通信线或模块），而不是多块电池损坏。\n检查: 提示所指位置（从 1 开始计数）的通信线和模块。如果是有意取下，请先打开该电池组的维护模式，这样就不会报警。链路有任何改动后，请将该电池组关机再开机。",
+   "pt": "Significa: Os módulos de um grupo de baterias, de uma posição até ao último, deixaram de responder ao mesmo tempo. É um corte da cadeia (o cabo de comunicação ou o módulo dessa posição), não várias baterias avariadas.\nVerifique: O cabo e o módulo da posição que o aviso indica (contada a partir de 1). Se foi retirado de propósito, abra primeiro o modo de manutenção do grupo e nada é avisado. Após qualquer alteração na cadeia, desligue e volte a ligar o grupo."
   },
   "solar_cell_soh_abnormal": {
    "en": "Means: The battery's own console calls the state of health of a cell Abnormal: that cell is the weak one of the module.\nCheck: The cell the alert names (counted from 1) in the bars of the module: if its voltage is low or it repeats in the extremes of the day, tell the distributor; the numbers are the console's, not an official verdict.",
