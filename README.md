@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/UI-SwiftUI-0a84ff.svg" alt="UI">
   <img src="https://img.shields.io/badge/Languages-8-00E5FF.svg" alt="Languages">
   <img src="https://img.shields.io/badge/Tests-623%20passing-2ea44f.svg" alt="Tests">
-  <img src="https://img.shields.io/badge/Version-0.1.2-0f6cbd.svg" alt="Version">
+  <img src="https://img.shields.io/badge/Version-0.1.3-0f6cbd.svg" alt="Version">
   <img src="https://img.shields.io/badge/Maturity-scaffolding-FFB020.svg" alt="Maturity">
 </p>
 
@@ -37,7 +37,7 @@
 
 | | |
 |---|---|
-| Version | `0.1.2` |
+| Version | `0.1.3` |
 | Maturity | Scaffolding |
 | Role | iPhone operator client for ARMOR-SERVER (family: Clients, parent: ARMOR-SERVER) |
 | Stack | Swift 5.9+ / SwiftUI, iOS 16+ |
@@ -142,7 +142,7 @@ It is a client: it calls 81 paths of ARMOR-SERVER (`tools/ios_lint.py` counts th
 |---|---|---|
 | iOS | 16.0+ | Minimum version, set in `project.yml` |
 | Xcode / Swift | 15+ / 5.9+ | To build the app / to run the tests |
-| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.1.2, 7 | The version of the app, from `project.yml` |
+| `MARKETING_VERSION`, `CURRENT_PROJECT_VERSION` | 0.1.3, 7 | The version of the app, from `project.yml` |
 | `GoogleService-Info.plist` | for push | The installation's own file, never kept in the repository |
 | `pins_strict_chain` | on | Also require that the chain of the server leads to the very certificate kept when it was paired (signed link by link); a pairing made before it was kept still works, with a notice. A switch in the certificate pairing panel turns it off |
 | `scheme_memory` | on | Nothing is sent over plain http to a host that has answered over https; forgotten when the address is changed in the settings or the kept certificates are forgotten |
