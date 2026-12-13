@@ -27,6 +27,14 @@ struct NoticeSettingsView: View {
     var body: some View {
         let settings = model.notices
         Form {
+            if let levels = model.noticeLevels {
+                Section(footer: Text(model.tr("Cada alarma tiene un nivel de 1 a 10 (10 es lo más grave). Este móvil solo avisa desde el nivel que elijas; las críticas y el pánico avisan siempre."))) {
+                    Picker(model.tr("Nivel mínimo de aviso"), selection: Binding(get: { levels.own ?? 0 }, set: { model.setNoticeLevel($0 == 0 ? nil : $0) })) {
+                        Text(model.trf("El del servidor (%s)", levels.server)).tag(0)
+                        ForEach(1...10, id: \.self) { Text("\($0)").tag($0) }
+                    }
+                }
+            }
             Section(footer: Text(model.tr("Todo queda siempre en el historial; aquí eliges de qué te avisa el móvil. Una alarma crítica (humo, gas, agua, pánico) avisa siempre, salvo que silencies todos los avisos."))) {
                 row(model.tr("Silenciar todos los avisos"), note: model.tr("No aparece ninguna notificación."), on: settings.muted) { var next = settings; next.muted = $0; model.setNotices(next) }
                 row(model.tr("Avisos sin sonido"), note: model.tr("Aparecen sin sonido ni vibración y el móvil no los dice en voz alta (las críticas siguen sonando)."), on: settings.silent, disabled: settings.muted) { var next = settings; next.silent = $0; model.setNotices(next) }
@@ -50,6 +58,7 @@ struct NoticeSettingsView: View {
             }
         }
         .navigationTitle(model.tr("Qué avisos quiero"))
+        .task { await model.loadNoticeLevels() }
     }
 
     private func row(_ title: String, note: String? = nil, on: Bool, disabled: Bool = false, set: @escaping (Bool) -> Void) -> some View {

@@ -204,6 +204,13 @@ public struct ArmorEvent: Equatable, Sendable, Identifiable {
     public var alarmId: String? = nil
     /// A raised alarm the server says must not be announced ("known", "silenced").
     public var quiet: String? = nil
+    /// The notice level, 1 to 10 (10 the most serious); nil from a server without notice levels.
+    public var level: Int? = nil
+    /// Why the server did not tell it at once: "level", "muted" or "grouped".
+    public var held: String? = nil
+    /// A summary of repeated alarms: how many, and from how many places.
+    public var count: Int? = nil
+    public var devices: Int? = nil
 
     static let known: Set<String> = ["alert", "node", "camera", "mode", "device", "alarm"]
 
@@ -228,15 +235,20 @@ public struct ArmorEvent: Equatable, Sendable, Identifiable {
             if let value = json[key] { return "\(value)" }
             return nil
         }
+        func number(_ key: String) -> Int? {
+            let value = json.int(key, 0)
+            return value > 0 ? value : nil
+        }
         switch type {
         case "alarm":
             return ArmorEvent(id: id, at: json.str("at"), type: type, subject: subject, from: nil, to: text("state"), targets: nil, mode: nil,
-                              severity: text("severity"), code: text("code"), sourceType: text("source_type"), alarmId: text("alarm_id"), quiet: text("quiet"))
+                              severity: text("severity"), code: text("code"), sourceType: text("source_type"), alarmId: text("alarm_id"), quiet: text("quiet"),
+                              level: number("level"), held: text("held"), count: number("count"), devices: number("devices"))
         case "device":
             return ArmorEvent(id: id, at: json.str("at"), type: type, subject: subject, from: text("from"), to: text("to"), targets: nil, mode: nil, code: text("kind"), field: text("field"))
         default:
             return ArmorEvent(id: id, at: json.str("at"), type: type, subject: subject, from: text("from"), to: text("to"),
-                              targets: json.has("targets") ? json.int("targets") : nil, mode: text("mode"))
+                              targets: json.has("targets") ? json.int("targets") : nil, mode: text("mode"), quiet: text("quiet"), level: number("level"), held: text("held"))
         }
     }
 }

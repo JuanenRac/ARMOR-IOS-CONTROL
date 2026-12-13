@@ -31,13 +31,30 @@ public enum AlarmPolicy {
     /// The alarm is a discreet battery notice: the server keeps it to a mark, unless it is a fault of the electronics.
     public static func isDiscreet(quiet: String?, code: String?) -> Bool { quiet != nil && !isElectronicsFault(code) }
 
+    /// Told whatever the minimum: a critical alarm and the panic button.
+    private static func alwaysTold(_ event: ArmorEvent) -> Bool { event.severity == "critical" || event.code == "panic" }
+
+    /// Whether the notice level leaves the event out. A summary replaces the alarms held to be told together, a silenced device raises no notice and an event under `minLevel`
+    /// (the minimum of this person) is not told. An event the server held only for its own minimum is told when this person asked for a lower one.
+    public static func leftOut(_ event: ArmorEvent, minLevel: Int?) -> Bool {
+        if event.held == "muted" || event.held == "grouped" { return true }
+        if let level = event.level, let minLevel, level < minLevel, !alwaysTold(event) { return true }
+        if event.held == "level", minLevel != nil { return false }
+        return isDiscreet(quiet: event.quiet, code: event.code)
+    }
+
+    /// What a summary of repeated alarms says: how many, from how many places and about what.
+    private static func summary(_ event: ArmorEvent, _ t: Translator) -> String {
+        t.trf("%s avisos de %s equipos: %s", event.count ?? 1, event.devices ?? 1, AlarmText.text(event.code ?? "", t))
+    }
+
     /// The events worth a notification, oldest first: a node reaching HIGH, a camera that stops answering, and (only while armed) a node that goes offline or silent.
     /// An alarm raised by a device, by solar or electrical equipment, by an alarm panel or by a network node always wakes the operator.
-    public static func notices(_ events: [ArmorEvent], armed: Bool, _ t: Translator) -> [AlarmNotice] {
+    public static func notices(_ events: [ArmorEvent], armed: Bool, _ t: Translator, minLevel: Int? = nil) -> [AlarmNotice] {
         let sources: Set<String> = ["device", "solar", "electrical", "network", "alarm"]
         return events.sorted { $0.id < $1.id }.compactMap { event in
             if isSilent(event.code) { return nil }
-            if isDiscreet(quiet: event.quiet, code: event.code) { return nil }   // a battery problem told before, or silenced: in the history and on the screens, not announced again
+            if leftOut(event, minLevel: minLevel) { return nil }   // told before, silenced or under the minimum: in the history and on the screens, not announced
             switch true {
             case event.type == "alert" && event.to == "high":
                 return AlarmNotice(id: event.id, title: t.tr("ALERTA ALTA"), text: t.trf("%s: %s objetivos", event.subject, event.targets ?? 0), severity: "high", kind: "alert")
@@ -50,7 +67,7 @@ public enum AlarmPolicy {
             case event.type == "alarm" && event.to == "raised" && sources.contains(event.sourceType ?? ""):
                 let severity = event.severity ?? "warning"
                 return AlarmNotice(id: event.id, title: t.trf("ALARMA %s", AlarmText.severityLabel(severity, t)),
-                                   text: "\(AlarmText.text(event.code ?? "", t)) · \(event.subject)", severity: severity, kind: NoticeKinds.ofAlarm(event.sourceType), alarmId: event.alarmId, code: event.code)
+                                   text: (event.count ?? 1) > 1 ? summary(event, t) : "\(AlarmText.text(event.code ?? "", t)) · \(event.subject)", severity: severity, kind: NoticeKinds.ofAlarm(event.sourceType), alarmId: event.alarmId, code: event.code)
             default: return nil
             }
         }
@@ -106,7 +123,7 @@ public enum AlarmPolicy {
         case "mode": return event.mode == "armed" ? t.tr("Sistema ARMADO") : t.tr("Sistema DESARMADO")
         case "alert": return t.trf("%s: %s → %s (%s objetivos)", event.subject, level(event.from, t), level(event.to, t), event.targets ?? 0)
         case "camera": return "\(event.subject): \(status(event.from, t)) → \(status(event.to, t))"
-        case "alarm": return "\(AlarmText.text(event.code ?? "", t)) · \(event.subject) · \(alarmState(event.to, t))"
+        case "alarm": return (event.count ?? 1) > 1 ? summary(event, t) : "\(AlarmText.text(event.code ?? "", t)) · \(event.subject) · \(alarmState(event.to, t))"
         case "device":
             let before = event.from.map { value($0, t) + " → " } ?? ""
             return "\(event.subject): \(fieldLabel(event.field, t)) \(before)\(value(event.to, t))"

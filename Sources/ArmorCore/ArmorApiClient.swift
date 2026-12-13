@@ -275,6 +275,18 @@ public final class ArmorApiClient: ArmorApi, @unchecked Sendable {
         _ = try await send(origin, "/api/v1/presence/me", "PUT", ["state": state], [200])
     }
 
+    private func notices(_ data: Data) throws -> NoticeLevels {
+        guard let levels = NoticeLevels.parse(try Json.object(data)) else { throw ArmorApiError(message: "The server answered something else", status: 200) }
+        return levels
+    }
+
+    public func noticeLevels(_ origin: String) async throws -> NoticeLevels { try notices(try await send(origin, "/api/v1/notices/me", "GET", nil, [200])) }
+
+    public func setNoticeLevel(_ origin: String, level: Int?) async throws -> NoticeLevels {
+        let value: Any = level.map { $0 as Any } ?? NSNull()
+        return try notices(try await send(origin, "/api/v1/notices/me", "PUT", ["min_level": value], [200]))
+    }
+
     public func sendAlarmCommand(_ origin: String, node: String, mode: String?, force: Bool, pin: String?, profile: String?) async throws {
         var body: JSON = ["node": node, "action": mode == nil ? "disarm" : "arm"]
         if let mode {

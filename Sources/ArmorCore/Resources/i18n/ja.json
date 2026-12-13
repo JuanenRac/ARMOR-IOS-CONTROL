@@ -1743,5 +1743,10 @@
  "%s ciclos": "%s サイクル",
  "Salud %s %%": "健全性 %s %%",
  "No se pudo leer el libro de baterías.": "バッテリー台帳を読み込めませんでした。",
- "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "このインストールでは、アプリを閉じているときに届く通知には適用できません。署名にアプリグループが含まれていません。"
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "このインストールでは、アプリを閉じているときに届く通知には適用できません。署名にアプリグループが含まれていません。",
+ "%s avisos de %s equipos: %s": "%2$s 台の機器から %1$s 件: %3$s",
+ "Nivel mínimo de aviso": "通知の最低レベル",
+ "Cada alarma tiene un nivel de 1 a 10 (10 es lo más grave). Este móvil solo avisa desde el nivel que elijas; las críticas y el pánico avisan siempre.": "すべてのアラームには 1 から 10 のレベルがあります（10 が最も重大）。このスマートフォンは選んだレベル以上だけを通知します。重大アラームとパニックは常に通知します。",
+ "El del servidor (%s)": "サーバーと同じ（%s）",
+ "No se pudo guardar el nivel de aviso.": "通知レベルを保存できませんでした。"
 }

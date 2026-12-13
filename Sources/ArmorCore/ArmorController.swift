@@ -50,6 +50,8 @@ public final class ArmorController: @unchecked Sendable {
     private let lock = NSLock()
     private var current = ArmorState()
     private let seen = SeenEvents()
+    private let levelLock = NSLock()
+    private var levels: (origin: String, asked: Date, effective: Int?)?
     private var panicSending = false
     /// The trusted phone of the app (nil in a test or a preview: then nothing is renewed). Set once, before the first sign-in.
     public var trusted: TrustedPhone?
@@ -147,6 +149,32 @@ public final class ArmorController: @unchecked Sendable {
         update { $0 = ArmorState() }
     }
 
+    // MARK: the notice level
+
+    private func keptLevel(_ origin: String) -> (asked: Date, effective: Int?)? {
+        levelLock.lock(); defer { levelLock.unlock() }
+        guard let levels, levels.origin == origin else { return nil }
+        return (levels.asked, levels.effective)
+    }
+
+    /// Remembers the minimum that applies to this person, as the server just said it.
+    public func keepNoticeLevel(_ origin: String, _ effective: Int?) {
+        levelLock.lock(); defer { levelLock.unlock() }
+        levels = (origin, Date(), effective)
+    }
+
+    /// The minimum to apply now: what the server said less than five minutes ago, else it is asked again; a server that cannot be asked leaves what was known.
+    private func minimumLevel(_ origin: String) async -> Int? {
+        let kept = keptLevel(origin)
+        if let kept, Date().timeIntervalSince(kept.asked) < 300 { return kept.effective }
+        var effective = kept?.effective
+        do { effective = try await api.noticeLevels(origin).effective }
+        catch let error as ArmorApiError { if error.status == 404 { effective = nil } }
+        catch {}
+        keepNoticeLevel(origin, effective)
+        return effective
+    }
+
     // MARK: reading
 
     /// Reads the status, the alarms and the history; returns the notices of what is new since the last time (the first call only records where the history stands).
@@ -163,7 +191,8 @@ public final class ArmorController: @unchecked Sendable {
             let panels = (try? await api.alarmPanels(origin)) ?? state.panels
             let modes = (try? await api.armingModes(origin)) ?? state.armingModes
             let fresh = seen.fresh(history)
-            let notices = AlarmPolicy.notices(fresh, armed: status.armed, translator)
+            let minLevel = await minimumLevel(origin)
+            let notices = AlarmPolicy.notices(fresh, armed: status.armed, translator, minLevel: minLevel)
             update { $0.snapshot = status; $0.active = list.active; $0.recent = list.recent; $0.events = history; $0.panels = panels; $0.armingModes = modes; $0.lastRefreshFailed = false }
             return notices
         } catch let error as ArmorApiError {

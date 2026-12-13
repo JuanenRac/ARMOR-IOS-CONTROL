@@ -1743,5 +1743,10 @@
  "%s ciclos": "%s ciclos",
  "Salud %s %%": "Saúde %s %%",
  "No se pudo leer el libro de baterías.": "Não foi possível ler o livro de baterias.",
- "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "Nesta instalação não se pode aplicar aos avisos que chegam com a app fechada: a assinatura não inclui o grupo de apps."
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "Nesta instalação não se pode aplicar aos avisos que chegam com a app fechada: a assinatura não inclui o grupo de apps.",
+ "%s avisos de %s equipos: %s": "%s avisos de %s equipamentos: %s",
+ "Nivel mínimo de aviso": "Nível mínimo de aviso",
+ "Cada alarma tiene un nivel de 1 a 10 (10 es lo más grave). Este móvil solo avisa desde el nivel que elijas; las críticas y el pánico avisan siempre.": "Cada alarme tem um nível de 1 a 10 (10 é o mais grave). Este telemóvel só avisa a partir do nível escolhido; os críticos e o pânico avisam sempre.",
+ "El del servidor (%s)": "O do servidor (%s)",
+ "No se pudo guardar el nivel de aviso.": "Não foi possível guardar o nível de aviso."
 }

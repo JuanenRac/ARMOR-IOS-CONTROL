@@ -58,6 +58,8 @@ final class AppModel: ObservableObject {
     @Published var rememberedUser: String = ""
     // what the person chose about the notices (kept in the preferences of the app)
     @Published var notices = NoticeSettings()
+    /// The notice levels of the signed-in person; nil while the server has none.
+    @Published var noticeLevels: NoticeLevels?
     @Published var sounds = SoundSettings()
     @Published var voice = VoiceSettings()
     @Published var speaksAlarms = false
@@ -393,6 +395,24 @@ final class AppModel: ObservableObject {
             try? await Task.sleep(nanoseconds: 300_000_000)
             self?.noticeRead = false
             await self?.refresh()
+        }
+    }
+
+    func loadNoticeLevels() async {
+        guard let origin = activeOrigin else { return }
+        noticeLevels = try? await controller.api.noticeLevels(origin)
+        if let noticeLevels { controller.keepNoticeLevel(origin, noticeLevels.effective) }
+    }
+
+    /// Chooses the minimum of this person's phones (nil: the one of the server).
+    func setNoticeLevel(_ level: Int?) {
+        guard let origin = activeOrigin else { return }
+        Task {
+            do {
+                let next = try await controller.api.setNoticeLevel(origin, level: level)
+                controller.keepNoticeLevel(origin, next.effective)
+                noticeLevels = next
+            } catch { show(tr("No se pudo guardar el nivel de aviso."), error: true) }
         }
     }
 

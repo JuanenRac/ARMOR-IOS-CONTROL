@@ -31,6 +31,10 @@ public protocol ArmorApi: Sendable {
     func panicGesture(_ origin: String) async throws
     /// Tells the server only the word "home" or "away" for the signed-in person (PUT /api/v1/presence/me, behind the option presence.by_user). The position of the phone is never sent.
     func setPresence(_ origin: String, state: String) async throws
+    /// The minimum notice level of the signed-in person (GET /api/v1/notices/me).
+    func noticeLevels(_ origin: String) async throws -> NoticeLevels
+    /// Chooses it (PUT /api/v1/notices/me); nil goes back to the one of the server.
+    func setNoticeLevel(_ origin: String, level: Int?) async throws -> NoticeLevels
     /// The still picture of a camera right now (GET /api/v1/cameras/{id}/snapshot, an operator): the bytes of a JPEG, refused when longer than `limit`.
     func cameraStill(_ origin: String, cameraId: String, limit: Int) async throws -> Data
     func alarmPanels(_ origin: String) async throws -> [AlarmPanelView]
@@ -183,6 +187,8 @@ public protocol ArmorApi: Sendable {
 }
 
 extension ArmorApi {
+    func noticeLevels(_ origin: String) async throws -> NoticeLevels { throw ArmorApiError(message: "not supported", status: nil) }
+    func setNoticeLevel(_ origin: String, level: Int?) async throws -> NoticeLevels { throw ArmorApiError(message: "not supported", status: nil) }
     func trustRegister(_ origin: String, name: String, publicKey: String) async throws -> String { throw ArmorApiError(message: "not supported", status: nil) }
     func trustChallenge(_ origin: String, id: String) async throws -> String { throw ArmorApiError(message: "not supported", status: nil) }
     func trustSession(_ origin: String, id: String, challenge: String, signature: String) async throws { throw ArmorApiError(message: "not supported", status: nil) }
