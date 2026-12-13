@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.4] - Notice level per phone and every inverter at a glance (source, not built yet)
+
 - **Notice levels (1 to 10):** the notice settings let each person choose the minimum level this phone is told about, or follow the server's; events under it stay in the history without a notification, repeated alarms arrive as one summary with their counts, and critical alarms and the panic button always notify. Needs a server with notice levels. Not built or tested yet (no Mac at hand).
 - The README files were regenerated: the figures and the descriptions follow the code.
 - **Hidden notices stay hidden with the app closed and in the voice:** a new notification service extension replaces the words and the picture of a push when the switch that keeps the text of a notice hidden is on (the server has to mark the push as changeable), through an app group of the signature; the notice settings say so when an installation lacks that group, and the voice of the alarms then says only that there is a new notice. Not tried on an iPhone with a signed installation and a real push.
