@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
+
 ## [0.1.3] - Battery service mode and notices of the Apple Watch (source, not built yet)
 
 - **The README tells the battery service mode and the notices of the Apple Watch:** a bullet about the mode (what it is for, the sessions and their phases, a new battery registered only by reading its sticker, a move as two linked sessions, the keys that start with `SYN-`, the hourly reminder, nothing sent to a battery) and that it has not been built yet; in the eight languages. The counts of tests and phrases are the measured ones.
