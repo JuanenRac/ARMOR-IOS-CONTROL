@@ -1742,5 +1742,6 @@
  "Clave del dueño: esta batería no daba serie legible.": "Chave do dono: esta bateria não dava série legível.",
  "%s ciclos": "%s ciclos",
  "Salud %s %%": "Saúde %s %%",
- "No se pudo leer el libro de baterías.": "Não foi possível ler o livro de baterias."
+ "No se pudo leer el libro de baterías.": "Não foi possível ler o livro de baterias.",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "Nesta instalação não se pode aplicar aos avisos que chegam com a app fechada: a assinatura não inclui o grupo de apps."
 }

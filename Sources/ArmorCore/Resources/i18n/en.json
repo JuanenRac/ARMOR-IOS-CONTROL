@@ -1742,5 +1742,6 @@
  "Clave del dueño: esta batería no daba serie legible.": "Owner's key: this battery gave no readable serial.",
  "%s ciclos": "%s cycles",
  "Salud %s %%": "Health %s %%",
- "No se pudo leer el libro de baterías.": "The book of batteries could not be read."
+ "No se pudo leer el libro de baterías.": "The book of batteries could not be read.",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "In this installation it cannot apply to the notices that arrive with the app closed: the signature does not include the app group."
 }

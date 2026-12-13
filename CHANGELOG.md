@@ -4,6 +4,9 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **Hidden notices stay hidden with the app closed and in the voice:** a new notification service extension replaces the words and the picture of a push when the switch that keeps the text of a notice hidden is on (the server has to mark the push as changeable), through an app group of the signature; the notice settings say so when an installation lacks that group, and the voice of the alarms then says only that there is a new notice. Not tried on an iPhone with a signed installation and a real push.
+- **Every inverter at a glance:** the Solar screen opens with each inverter's mode, the finer mode it reports, its AC output and the voltage and current of each panel field, and bypass is highlighted wherever the reported mode is shown. Display only.
+
 - **No workflow runs on a timer any more:** the scheduled triggers (and the notice sent to the central dashboard, where there was one) are removed, so GitHub Actions only works on the software of this repository when it changes or when a person starts it.
 
 ## [0.1.3] - Battery service mode and notices of the Apple Watch (source, not built yet)

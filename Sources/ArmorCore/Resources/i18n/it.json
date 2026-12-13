@@ -1742,5 +1742,6 @@
  "Clave del dueño: esta batería no daba serie legible.": "Chiave del proprietario: questa batteria non dava un seriale leggibile.",
  "%s ciclos": "%s cicli",
  "Salud %s %%": "Salute %s %%",
- "No se pudo leer el libro de baterías.": "Non è stato possibile leggere il registro delle batterie."
+ "No se pudo leer el libro de baterías.": "Non è stato possibile leggere il registro delle batterie.",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "In questa installazione non può valere per gli avvisi che arrivano ad app chiusa: la firma non include il gruppo di app."
 }

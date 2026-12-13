@@ -286,6 +286,19 @@
           }
         },
         {
+          "name": "NoticeService/",
+          "desc": {
+            "en": "the service that hides the text of a push when asked",
+            "es": "el servicio que oculta el texto de un aviso push si se pide",
+            "de": "der Dienst, der auf Wunsch den Text eines Pushs verbirgt",
+            "fr": "le service qui masque le texte d'un push sur demande",
+            "it": "il servizio che nasconde il testo di un push su richiesta",
+            "ja": "設定時にプッシュの本文を隠すサービス",
+            "zh": "按设置隐藏推送内容的服务",
+            "pt": "o serviço que oculta o texto de um push quando pedido"
+          }
+        },
+        {
           "name": "Radar/",
           "desc": {
             "en": "the radar page of the weather screen",

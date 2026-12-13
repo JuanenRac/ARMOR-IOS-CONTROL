@@ -1742,5 +1742,6 @@
  "Clave del dueño: esta batería no daba serie legible.": "所有者密钥：该电池没有可读的序列号。",
  "%s ciclos": "%s 次循环",
  "Salud %s %%": "健康度 %s %%",
- "No se pudo leer el libro de baterías.": "无法读取电池台账。"
+ "No se pudo leer el libro de baterías.": "无法读取电池台账。",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "此安装无法应用于应用关闭时收到的通知：签名中不包含应用组。"
 }

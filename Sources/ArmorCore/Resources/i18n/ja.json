@@ -1742,5 +1742,6 @@
  "Clave del dueño: esta batería no daba serie legible.": "所有者のキー：このバッテリーは読めるシリアルを持っていませんでした。",
  "%s ciclos": "%s サイクル",
  "Salud %s %%": "健全性 %s %%",
- "No se pudo leer el libro de baterías.": "バッテリー台帳を読み込めませんでした。"
+ "No se pudo leer el libro de baterías.": "バッテリー台帳を読み込めませんでした。",
+ "En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.": "このインストールでは、アプリを閉じているときに届く通知には適用できません。署名にアプリグループが含まれていません。"
 }

@@ -23,4 +23,9 @@ final class NoticePrivacyTests: XCTestCase {
         XCTAssertEqual(hidden.title, "A.R.M.O.R.")
         XCTAssertEqual(hidden.text, "There is a new notice")
     }
+
+    func testTheVoiceSaysOnlyThatThereIsANewNoticeWhileHidden() {
+        XCTAssertEqual(NoticePrivacy.spoken(title: "Smoke", text: "Kitchen", hidden: true, generic: "New notice"), "New notice")
+        XCTAssertEqual(NoticePrivacy.spoken(title: "Smoke", text: "Kitchen", hidden: false, generic: "New notice"), "Smoke. Kitchen")
+    }
 }

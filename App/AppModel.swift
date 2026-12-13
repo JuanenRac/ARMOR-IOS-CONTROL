@@ -120,6 +120,7 @@ final class AppModel: ObservableObject {
         PresenceMonitor.shared.onWord = { [weak self] word in await self?.tellPresence(word) }
         PresenceMonitor.shared.onAuthorization = { [weak self] in Task { @MainActor in self?.objectWillChange.send() } }
         PresenceMonitor.shared.apply()
+        shareNoticeSettings()
     }
 
     // MARK: reminder on leaving home
@@ -422,7 +423,19 @@ final class AppModel: ObservableObject {
 
     func setNoticeTextHidden(_ on: Bool) {
         NoticePrivacy.setHidden(prefs, on)
+        shareNoticeSettings()
         objectWillChange.send()
+    }
+
+    /// False when the signature of this installation lacks the app group: the extension then cannot read the switch, and a push that arrives with the app closed keeps its text.
+    var noticeGroupAvailable: Bool { FileManager.default.containerURL(forSecurityApplicationGroupIdentifier: NoticePrivacy.appGroup) != nil }
+
+    /// Copies what the notification service extension needs to the app group.
+    private func shareNoticeSettings() {
+        guard let defaults = UserDefaults(suiteName: NoticePrivacy.appGroup) else { return }
+        let shared = PreferencesStore(defaults)
+        NoticePrivacy.setHidden(shared, noticeTextHidden)
+        shared.put("language", language)
     }
 
     func setConfirmNeedsUnlock(_ on: Bool) {
@@ -480,7 +493,7 @@ final class AppModel: ObservableObject {
             }
         }
         if AlarmSpeech.shouldSpeak(decision, enabled: speaksAlarms, voice: voice, severity: notice.severity) {
-            AlarmSpeaker.shared.say("\(notice.title). \(notice.text)", voice: voice, language: language)
+            AlarmSpeaker.shared.say(NoticePrivacy.spoken(title: notice.title, text: notice.text, hidden: hidden, generic: tr("Hay un aviso nuevo")), voice: voice, language: language)
         }
     }
 
@@ -650,6 +663,7 @@ final class AppModel: ObservableObject {
         translator.select(code)
         language = translator.language
         prefs.put("language", language)
+        shareNoticeSettings()
     }
 
     /// Changing the lock itself asks the lock first: turning it on proves it works on this phone, turning it off proves it is the person.

@@ -86,6 +86,7 @@ struct SolarView: View {
                     }.listRowBackground(Theme.surface)
                 }
                 if !data.devices.isEmpty { totalsSection(data.totals) }
+                if data.devices.contains(where: { $0.inverter != nil }) { InverterSummary(devices: data.devices) }
                 EnergySection()
                 TopologySection()
                 if !solar.extras.silenced.isEmpty { SilencedSection(silenced: solar.extras.silenced, devices: data.devices) }
@@ -204,6 +205,42 @@ private struct DetailLine: View {
     }
 }
 
+/// The finer mode the inverter reports; bypass stands out.
+private struct ReportedModeLine: View {
+    @EnvironmentObject var model: AppModel
+    let mode: String
+    var body: some View {
+        ValueLine(label: model.tr("Modo que informa"), value: SolarText.reportedMode(mode, model.translator), color: mode == "bypass" ? Theme.amber : .white)
+    }
+}
+
+/// Every inverter at a glance: the mode it reports, its output and each panel field. Display only.
+private struct InverterSummary: View {
+    @EnvironmentObject var model: AppModel
+    let devices: [SolarDevice]
+    var body: some View {
+        Section {
+            ForEach(devices.filter { $0.inverter != nil }) { device in
+                if let r = device.inverter {
+                    VStack(alignment: .leading, spacing: 4) {
+                        HStack {
+                            Text(device.name).font(.subheadline.weight(.semibold)).foregroundColor(device.stale ? Theme.muted : .white)
+                            Spacer()
+                            Text(SolarText.mode(r.mode, model.translator)).font(.caption).foregroundColor(r.mode == "fault" ? Theme.danger : Theme.muted)
+                            SolarMarks(device: device)
+                        }
+                        if !r.reportedMode.isEmpty { ReportedModeLine(mode: r.reportedMode) }
+                        ValueLine(label: model.tr("Salida AC"), value: SolarSupply.hasAcSide(r) ? SolarText.volts(r.outV) + " · " + SolarText.amps(r.outA) + " · " + SolarText.hertz(r.outHz) : "—")
+                        ForEach(SolarSupply.pvFields(r), id: \.field) { field in
+                            ValueLine(label: model.trf("Campo FV %s", field.field), value: SolarText.volts(field.volts) + " · " + SolarText.amps(field.amps))
+                        }
+                    }
+                }
+            }
+        }.listRowBackground(Theme.surface)
+    }
+}
+
 private struct InverterSection: View {
     @EnvironmentObject var model: AppModel
     let device: SolarDevice
@@ -230,7 +267,7 @@ private struct InverterSection: View {
             let ac = SolarSupply.hasAcSide(r)
             ValueLine(label: model.tr("La casa se alimenta de"), value: model.tr(SolarSupply.phrase(SolarSupply.house(r, stale: device.stale))))
             ValueLine(label: model.tr("Prioridad de la fuente de salida"), value: SolarDetail.priorityPhrase(r.outputPriority).map { model.tr($0) } ?? "—")
-            if !r.reportedMode.isEmpty { ValueLine(label: model.tr("Modo que informa"), value: SolarText.reportedMode(r.reportedMode, model.translator)) }
+            if !r.reportedMode.isEmpty { ReportedModeLine(mode: r.reportedMode) }
             ValueLine(label: model.tr("Entrada de red"), value: ac ? SolarText.volts(r.gridV) + " · " + SolarText.amps(r.gridA) + " · " + SolarText.watts(r.gridW) + " · " + SolarText.hertz(r.gridHz) : "—")
             ValueLine(label: model.tr("Salida AC"), value: ac ? SolarText.volts(r.outV) + " · " + SolarText.amps(r.outA) + " · " + SolarText.hertz(r.outHz) : "—")
             ValueLine(label: model.tr("Consumo"), value: SolarText.watts(r.outW) + " · " + SolarText.percent(r.loadPercent))

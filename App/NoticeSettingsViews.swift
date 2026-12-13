@@ -37,6 +37,7 @@ struct NoticeSettingsView: View {
             Section {
                 row(model.tr("Confirmar alarmas solo con el móvil desbloqueado"), note: model.tr("La acción Confirmar de un aviso pide desbloquear el móvil antes."), on: model.confirmNeedsUnlock) { model.setConfirmNeedsUnlock($0) }
                 row(model.tr("Ocultar el texto y la foto de los avisos"), note: model.tr("Desactivado por defecto. Activado, el aviso solo dice que ha llegado algo; abre la aplicación para ver qué es."), on: model.noticeTextHidden) { model.setNoticeTextHidden($0) }
+                if !model.noticeGroupAvailable { Text(model.tr("En esta instalación no se puede aplicar a los avisos que llegan con la app cerrada: la firma no incluye el grupo de apps.")).font(.footnote).foregroundColor(Theme.muted) }
             }
             Section(header: Text(model.tr("Avisarme de") + " · " + model.tr("Por gravedad"))) {
                 row(model.tr("Altas"), on: !settings.mutedSeverities.contains("high"), disabled: settings.muted) { model.setNotices(settings.withSeverity("high", off: !$0)) }
