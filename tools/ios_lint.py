@@ -176,6 +176,14 @@ def check_notice_service(problems: list[str]) -> None:
     group = re.search(r'appGroup = "([^"]+)"', (ROOT / "Sources" / "ArmorCore" / "NoticeActions.swift").read_text(encoding="utf-8"))
     if not group or phone.count(f"[{group.group(1)}]") != 1 or service.count(f"[{group.group(1)}]") != 1:
         problems.append("the app group of the code is not in the entitlements of the app and of the notice service")
+    # what the extension shows is decided in ArmorCore, where the tests are; the extension only applies it
+    code = (ROOT / "NoticeService" / "NotificationService.swift").read_text(encoding="utf-8")
+    if "NoticePrivacy.pushFace(" not in code:
+        problems.append("the notice service does not take the words of a hidden push from NoticePrivacy.pushFace")
+    if "UNNotificationServiceExtension" not in code or "contentHandler(" not in code:
+        problems.append("the notice service is not a notification service extension that hands the notice back")
+    if re.search(r"URLSession|URLRequest|NWConnection", code):
+        problems.append("the notice service must open no network connection")
 
 
 # a Swift interpolation, with one level of parentheses inside: \(name) or \(Self.part(id))

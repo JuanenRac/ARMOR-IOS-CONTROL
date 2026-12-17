@@ -514,7 +514,10 @@ private struct BookSection: View {
                 if shown.isEmpty { Text(model.tr("No hay baterías en el libro.")).font(.footnote).foregroundColor(Theme.muted) }
                 ForEach(shown.prefix(60)) { entry in
                     Button { opened = opened == entry.serial ? "" : entry.serial } label: {
-                        Text(entry.serial + " · " + [entry.brand, entry.model].compactMap { $0 }.joined(separator: " ") + " · " + BatteryServiceText.statusName(entry.status, t) + place(entry))
+                        let makeAndModel: String = [entry.brand, entry.model].compactMap { $0 }.joined(separator: " ")
+                        let status: String = BatteryServiceText.statusName(entry.status, t)
+                        let line: String = "\(entry.serial) · \(makeAndModel) · \(status)\(place(entry))"
+                        Text(line)
                             .font(.footnote).foregroundColor(.white).multilineTextAlignment(.leading)
                     }
                     if opened == entry.serial {
@@ -522,7 +525,11 @@ private struct BookSection: View {
                         let numbers = [entry.cycles.map { model.trf("%s ciclos", $0) }, entry.healthPercent.map { model.trf("Salud %s %%", $0) }].compactMap { $0 }
                         if !numbers.isEmpty { Text(numbers.joined(separator: " · ")).font(.caption).foregroundColor(Theme.muted) }
                         ForEach(Array(entry.events.reversed().enumerated()), id: \.offset) { _, event in
-                            Text(when(event.atMs) + " · " + BatteryServiceText.eventName(event.kind, t) + (event.by.map { " · \($0)" } ?? "") + (event.otherSerial.map { " · \($0)" } ?? "") + (event.reason.map { " · \($0)" } ?? ""))
+                            let by: String = event.by.map { " · \($0)" } ?? ""
+                            let other: String = event.otherSerial.map { " · \($0)" } ?? ""
+                            let why: String = event.reason.map { " · \($0)" } ?? ""
+                            let head: String = "\(when(event.atMs)) · \(BatteryServiceText.eventName(event.kind, t))"
+                            Text(head + by + other + why)
                                 .font(.system(size: 12, design: .monospaced))
                         }
                     }
