@@ -5,6 +5,7 @@ All notable changes to this project are documented here.
 ## [Unreleased]
 
 - Figures of the repository structure refreshed.
+- **The battery book builds again:** two long text expressions of the battery book rows (the line of a battery and the line of an event) were too long for the Swift compiler to type-check in reasonable time and stopped the build of the app; they are split into named parts, with the same text.
 - **The lock screen text of a push is decided in ArmorCore, where it is tested:** what the notification service extension shows (neutral words, no subtitle, no picture while the text is kept hidden; the push untouched otherwise) now comes from `NoticePrivacy.pushFace`, with two unit tests, and a check of `tools/ios_lint.py` fails if the extension stops using it. Same behaviour as before; the count of tests in the structure file is now 630. Not built or run on an iPhone (no Swift compiler on this computer; the CI on macOS is the judge).
 
 ## [0.1.4] - Notice level per phone and every inverter at a glance (source, not built yet)
