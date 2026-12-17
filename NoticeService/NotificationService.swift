@@ -22,10 +22,11 @@ final class NotificationService: UNNotificationServiceExtension {
         }
         let phone = String((Locale.preferredLanguages.first ?? "en").prefix(2))
         let translator = Translator(language: Translator.pick(saved: store.get("language"), phone: phone))
-        content.title = "A.R.M.O.R."
-        content.subtitle = ""
-        content.body = translator.tr("Hay un aviso nuevo")
-        content.attachments = []
+        let face = NoticePrivacy.pushFace(title: content.title, subtitle: content.subtitle, body: content.body, hidden: true, generic: (title: "A.R.M.O.R.", text: translator.tr("Hay un aviso nuevo")))
+        content.title = face.title
+        content.subtitle = face.subtitle
+        content.body = face.body
+        if !face.keepsAttachments { content.attachments = [] }
         contentHandler(content)
     }
 }

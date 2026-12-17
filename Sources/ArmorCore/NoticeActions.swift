@@ -73,6 +73,20 @@ public enum NoticePrivacy {
         hidden ? generic : (title, text)
     }
 
+    /// What a push shows once the notification service extension has seen it: its own words, or only the generic ones (no subtitle, no picture) while the person keeps the text hidden.
+    public struct PushFace: Equatable {
+        public let title: String
+        public let subtitle: String
+        public let body: String
+        public let keepsAttachments: Bool
+    }
+
+    public static func pushFace(title: String, subtitle: String, body: String, hidden: Bool, generic: (title: String, text: String)) -> PushFace {
+        hidden
+            ? PushFace(title: generic.title, subtitle: "", body: generic.text, keepsAttachments: false)
+            : PushFace(title: title, subtitle: subtitle, body: body, keepsAttachments: true)
+    }
+
     /// What the voice says of a notice: the title and the text, or only the generic words while they are kept hidden.
     public static func spoken(title: String, text: String, hidden: Bool, generic: String) -> String {
         hidden ? generic : "\(title). \(text)"
