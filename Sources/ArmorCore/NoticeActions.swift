@@ -97,4 +97,7 @@ public enum AlarmConfirmLock {
     private static let key = "alarm_confirm_needs_unlock"
     public static func required(_ store: KeyValueStore) -> Bool { store.get(key) != "0" }
     public static func setRequired(_ store: KeyValueStore, _ on: Bool) { store.put(key, on ? "1" : "0") }
+
+    /// A confirmation that comes from the Apple Watch is refused while the phone is locked and the person asked for the unlock; the watch may ask again once the phone is open.
+    public static func watchRefused(required: Bool, phoneLocked: Bool) -> Bool { required && phoneLocked }
 }

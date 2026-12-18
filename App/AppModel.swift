@@ -497,9 +497,9 @@ final class AppModel: ObservableObject {
             content.interruptionLevel = critical ? .timeSensitive : .active
             if let file = sounds.fileFor(severity: notice.severity, kind: notice.kind), AlarmSounds.shared.exists(file) {
                 let name = UNNotificationSoundName(rawValue: file)
-                content.sound = critical ? UNNotificationSound.criticalSoundNamed(name) : UNNotificationSound(named: name)
+                content.sound = UNNotificationSound(named: name)   // never a critical-alert sound: the app does not ask Apple for critical alerts
             } else {
-                content.sound = critical ? .defaultCritical : .default
+                content.sound = .default
             }
         }
         let request = UNNotificationRequest(identifier: "armor-\(notice.id)", content: content, trigger: nil)   // the event id: a push for the same event replaces it
@@ -538,6 +538,8 @@ final class AppModel: ObservableObject {
     /// The confirmation that came from the watch: the same as the action of a notice, but it says whether the server took it.
     func acknowledgeForWatch(_ alarmId: String) async -> Bool {
         guard NoticeActions.validAlarmId(alarmId) else { return false }
+        // the person asked for the phone to be unlocked before an alarm is confirmed (on by default): a locked phone takes no confirmation from the wrist
+        if AlarmConfirmLock.watchRefused(required: confirmNeedsUnlock, phoneLocked: !UIApplication.shared.isProtectedDataAvailable) { return false }
         if !controller.state.signedIn || activeOrigin == nil {
             guard await connect(), let origin = activeOrigin, await controller.restore(origin: origin) else { return false }
         }
