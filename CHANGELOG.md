@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.5] - Battery book build fix and lock screen text rules (source, not built yet)
+
 - **The version of the app project matches the manifest:** `project.yml` (the app and the Apple Watch app) said 0.1.3 while the manifest said 0.1.4; both now say 0.1.4.
 - **The test count in the README is current again:** the eight READMEs now say 630 unit tests, the number `swift test` runs, instead of the earlier 628.
 - Figures of the repository structure refreshed.
