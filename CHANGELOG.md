@@ -4,6 +4,7 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The version of the app project matches the manifest:** `project.yml` (the app and the Apple Watch app) said 0.1.3 while the manifest said 0.1.4; both now say 0.1.4.
 - **The test count in the README is current again:** the eight READMEs now say 630 unit tests, the number `swift test` runs, instead of the earlier 628.
 - Figures of the repository structure refreshed.
 - **The battery book builds again:** two long text expressions of the battery book rows (the line of a battery and the line of an event) were too long for the Swift compiler to type-check in reasonable time and stopped the build of the app; they are split into named parts, with the same text.

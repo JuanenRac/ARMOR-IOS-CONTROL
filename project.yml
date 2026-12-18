@@ -47,7 +47,7 @@ targets:
       path: Generated/Info.plist
       properties:
         CFBundleDisplayName: A.R.M.O.R.
-        CFBundleShortVersionString: "0.1.3"
+        CFBundleShortVersionString: "0.1.4"
         CFBundleVersion: "7"
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [en, es, de, fr, it, ja, zh-Hans, pt-PT]
@@ -67,7 +67,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios
-        MARKETING_VERSION: "0.1.3"
+        MARKETING_VERSION: "0.1.4"
         CURRENT_PROJECT_VERSION: "9"
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
@@ -91,7 +91,7 @@ targets:
       path: Generated/NoticeServiceInfo.plist
       properties:
         CFBundleDisplayName: A.R.M.O.R.
-        CFBundleShortVersionString: "0.1.3"
+        CFBundleShortVersionString: "0.1.4"
         CFBundleVersion: "7"
         CFBundleDevelopmentRegion: es
         NSExtension:
@@ -100,7 +100,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios.notices
-        MARKETING_VERSION: "0.1.3"
+        MARKETING_VERSION: "0.1.4"
         CURRENT_PROJECT_VERSION: "9"
         SWIFT_VERSION: "5.9"
   ARMORTests:
