@@ -13,4 +13,11 @@ final class AlarmConfirmLockTests: XCTestCase {
         AlarmConfirmLock.setRequired(store, true)
         XCTAssertTrue(AlarmConfirmLock.required(store))
     }
+
+    func testAConfirmationFromTheWatchIsRefusedOnlyWhileThePhoneIsLockedAndTheUnlockIsWanted() {
+        XCTAssertTrue(AlarmConfirmLock.watchRefused(required: true, phoneLocked: true))
+        XCTAssertFalse(AlarmConfirmLock.watchRefused(required: true, phoneLocked: false))
+        XCTAssertFalse(AlarmConfirmLock.watchRefused(required: false, phoneLocked: true))
+        XCTAssertFalse(AlarmConfirmLock.watchRefused(required: false, phoneLocked: false))
+    }
 }

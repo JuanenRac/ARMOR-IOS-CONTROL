@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **No critical alerts from Apple:** the notices never use the critical-alert sounds (which only work with a permission Apple grants on request and the app does not ask for); a critical notice is delivered as time-sensitive with the normal sound or the one the person chose. The checks of the project fail if the entitlement or a critical sound appears.
+- **A confirmation sent from the Apple Watch asks for the phone to be unlocked:** while the phone is locked and "Confirm alarms only with the phone unlocked" is on (it is by default), the phone does not acknowledge the alarm and the alarm stays open to be confirmed on the phone. Same rule as the Android app; written without a Mac, not built or run yet.
 - **The warnings of the battery service mode that go to the watch name the make of the battery:** when the server says the make of the battery of the session, the group in the text of the alert reads "node/group (Pylontech)"; with no make, or an unknown one, the text is as before. The text is written by the phone, so the watch contract does not change and no new sentence needs translating. Same rule as the Android app; written without a Mac, not built or run yet.
 
 ## [0.1.5] - Battery book build fix and lock screen text rules (source, not built yet)

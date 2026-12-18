@@ -4,7 +4,7 @@
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
 import Foundation
 
-/// What plays for a notice: the sound of its severity as it is (`default`: the critical sound of the system for a critical one, the notification sound for the rest), or a file the person chose
+/// What plays for a notice: the sound of its severity as it is (`default`: the notification sound of the system; a critical notice is time-sensitive, never a critical alert), or a file the person chose
 /// (`own`, kept in the Library/Sounds folder of the app under `file`).
 public struct SoundChoice: Equatable, Sendable {
     public static let defaultKind = "default"

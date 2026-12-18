@@ -156,6 +156,18 @@ def check_watch(problems: list[str]) -> None:
             problems.append(f"{flow.name} makes the Xcode project without fetching ARMOR-WATCH")
 
 
+def check_no_critical_alerts(problems: list[str]) -> None:
+    """The app never asks Apple for critical alerts: no entitlement for them, no critical sound, and a critical notice is time-sensitive."""
+    project = (ROOT / "project.yml").read_text(encoding="utf-8") if (ROOT / "project.yml").is_file() else ""
+    if "usernotifications.critical-alerts" in project:
+        problems.append("project.yml declares the critical alerts entitlement, which is not asked for")
+    for path in sorted((ROOT / "App").glob("*.swift")) + sorted((ROOT / "NoticeService").glob("*.swift")):
+        if re.search(r"criticalSoundNamed|defaultCritical|criticalSound\(", path.read_text(encoding="utf-8")):
+            problems.append(f"{path.name} plays a critical-alert sound")
+    if "interruptionLevel = critical ? .timeSensitive : .active" not in (ROOT / "App" / "AppModel.swift").read_text(encoding="utf-8"):
+        problems.append("a critical notice is not delivered as time-sensitive in AppModel.swift")
+
+
 def check_notice_service(problems: list[str]) -> None:
     """The notification service extension travels inside the app, with its version and build number, and shares one app group with it."""
     project = (ROOT / "project.yml").read_text(encoding="utf-8") if (ROOT / "project.yml").is_file() else ""
@@ -334,6 +346,7 @@ def main() -> int:
     check_structure(problems)
     check_watch(problems)
     check_notice_service(problems)
+    check_no_critical_alerts(problems)
     check_languages(problems)
     check_contract(problems)
     check_alarm_codes(problems)
