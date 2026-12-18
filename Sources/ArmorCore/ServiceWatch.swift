@@ -36,7 +36,15 @@ public enum ServiceWatch {
     /// A cut in the chain of a battery group is an event of the mode too, and the strongest one.
     public static let chainCutSeverity = "critical"
 
-    private static func place(_ s: ServiceSession) -> String { "\(s.node)/\(s.device)" }
+    /// The make of a battery as it is read to the person: its id ("turbo-energy") with each word in capitals ("Turbo Energy"); nil when it is not known.
+    public static func brandName(_ id: String?) -> String? {
+        let words = (id ?? "").split(whereSeparator: { $0 == "-" || $0 == "_" || $0.isWhitespace }).map(String.init)
+        if words.isEmpty || (words.count == 1 && words[0].lowercased() == "unknown") { return nil }
+        return words.map { $0.prefix(1).uppercased() + $0.dropFirst() }.joined(separator: " ")
+    }
+
+    /// The group, with the make of the battery of the session when the server says it ("solar-1/battery-1 (Pylontech)"): the wrist shows whose battery the warning is about.
+    private static func place(_ s: ServiceSession) -> String { "\(s.node)/\(s.device)" + (brandName(s.batteryBrand).map { " (\($0))" } ?? "") }
     private static func cut(_ text: String, _ max: Int) -> String { String(text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(max)) }
 
     private static func event(_ kind: String, _ id: String, _ title: String, _ text: String, _ severity: String, _ ttl: Int, clears: [String] = []) -> ServiceWatchEvent {

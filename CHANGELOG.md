@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **The warnings of the battery service mode that go to the watch name the make of the battery:** when the server says the make of the battery of the session, the group in the text of the alert reads "node/group (Pylontech)"; with no make, or an unknown one, the text is as before. The text is written by the phone, so the watch contract does not change and no new sentence needs translating. Same rule as the Android app; written without a Mac, not built or run yet.
+
 ## [0.1.5] - Battery book build fix and lock screen text rules (source, not built yet)
 
 - **The version of the app project matches the manifest:** `project.yml` (the app and the Apple Watch app) said 0.1.3 while the manifest said 0.1.4; both now say 0.1.4.

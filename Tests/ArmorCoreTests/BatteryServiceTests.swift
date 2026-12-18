@@ -328,6 +328,19 @@ final class BatteryServiceTests: XCTestCase {
 
     private func board(_ sessions: [ServiceSession], orders: [ServiceOrder] = []) -> ServiceBoard { ServiceBoard(enabled: true, settings: ServiceSettings(), sessions: sessions, orders: orders) }
 
+    func testTheMakeOfTheBatteryIsNamedInTheTextOfTheWarningWhenTheServerSaysIt() {
+        let t = plain("en")
+        let withBrand = session(["battery": ["serial": "S4", "brand": "pylontech"] as JSON])
+        XCTAssertEqual(withBrand.batteryBrand, "pylontech")
+        XCTAssertTrue(ServiceWatch.opened(withBrand, t).text.contains("solar-1/battery-1 (Pylontech)"))
+        XCTAssertFalse(ServiceWatch.opened(session(), t).text.contains("("))
+        XCTAssertFalse(ServiceWatch.opened(session(["battery": ["serial": "S4", "brand": "unknown"] as JSON]), t).text.contains("("))
+        let asked = ServiceWatch.question(session(["phase": "awaiting_answer", "question": "serial_new", "battery": ["serial": "S4", "brand": "turbo-energy"] as JSON]), t)
+        XCTAssertTrue(asked.text.contains("(Turbo Energy)")); XCTAssertLessThanOrEqual(asked.text.count, WatchRelay.textMax)
+        XCTAssertEqual(ServiceWatch.brandName("pylontech"), "Pylontech"); XCTAssertEqual(ServiceWatch.brandName("turbo-energy"), "Turbo Energy"); XCTAssertEqual(ServiceWatch.brandName("ant"), "Ant")
+        XCTAssertNil(ServiceWatch.brandName(nil)); XCTAssertNil(ServiceWatch.brandName("")); XCTAssertNil(ServiceWatch.brandName("unknown")); XCTAssertNil(ServiceWatch.brandName("--"))
+    }
+
     func testTheFirstReadingOnlyLearnsAndEveryNewEventIsToldOnce() {
         let tracker = ServiceWatchTracker(), t = plain("en")
         XCTAssertEqual(tracker.update(board([session()]), t), [])   // open before: nothing is announced
