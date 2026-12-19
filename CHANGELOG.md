@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.6] - Long balancing alarm words, watch confirmations need the phone unlocked and no critical alerts
+
 - **A cell balancing for too long has its own words and help** (`solar_cells_balancing_long`), in the eight languages.
 
 - The README in the eight languages states the current number of tests.

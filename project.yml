@@ -47,7 +47,7 @@ targets:
       path: Generated/Info.plist
       properties:
         CFBundleDisplayName: A.R.M.O.R.
-        CFBundleShortVersionString: "0.1.5"
+        CFBundleShortVersionString: "0.1.6"
         CFBundleVersion: "7"
         CFBundleDevelopmentRegion: es
         CFBundleLocalizations: [en, es, de, fr, it, ja, zh-Hans, pt-PT]
@@ -67,8 +67,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios
-        MARKETING_VERSION: "0.1.5"
-        CURRENT_PROJECT_VERSION: "9"
+        MARKETING_VERSION: "0.1.6"
+        CURRENT_PROJECT_VERSION: "10"
         SWIFT_VERSION: "5.9"
         TARGETED_DEVICE_FAMILY: "1,2"
         ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
@@ -91,7 +91,7 @@ targets:
       path: Generated/NoticeServiceInfo.plist
       properties:
         CFBundleDisplayName: A.R.M.O.R.
-        CFBundleShortVersionString: "0.1.5"
+        CFBundleShortVersionString: "0.1.6"
         CFBundleVersion: "7"
         CFBundleDevelopmentRegion: es
         NSExtension:
@@ -100,8 +100,8 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios.notices
-        MARKETING_VERSION: "0.1.5"
-        CURRENT_PROJECT_VERSION: "9"
+        MARKETING_VERSION: "0.1.6"
+        CURRENT_PROJECT_VERSION: "10"
         SWIFT_VERSION: "5.9"
   ARMORTests:
     type: bundle.unit-test
@@ -153,6 +153,6 @@ targets:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios.watchkitapp
         MARKETING_VERSION: "0.0.6"
-        CURRENT_PROJECT_VERSION: "9"
+        CURRENT_PROJECT_VERSION: "10"
         SWIFT_VERSION: "5.9"
         CODE_SIGNING_ALLOWED: NO
