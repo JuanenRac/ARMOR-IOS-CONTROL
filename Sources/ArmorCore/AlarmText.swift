@@ -31,6 +31,7 @@ public enum AlarmText {
         "solar_battery_fault": "Una batería solar tiene un fallo de su electrónica (BMS)",
         "solar_offline": "Un equipo solar ha dejado de responder",
         "solar_cells_unbalanced": "Las celdas de una batería están desequilibradas",
+        "solar_cells_balancing_long": "Una celda de batería lleva demasiado tiempo balanceándose",
         "solar_battery_hot": "Una batería está demasiado caliente",
         "solar_battery_cold": "Una batería se está cargando con demasiado frío",
         "solar_battery_worn": "Una batería está muy desgastada",

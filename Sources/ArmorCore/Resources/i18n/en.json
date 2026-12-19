@@ -213,6 +213,7 @@
  "La zona %s de la central %s está abierta.": "Zone %s of panel %s is open.",
  "Las alarmas activas esperan a que alguien las confirme. Las centrales de alarma se arman, se desarman y se silencian desde aquí si el servidor lo permite. Con la app abierta recibes avisos del teléfono cuando algo ocurre.": "Active alarms wait for someone to confirm them. Alarm panels are armed, disarmed and silenced from here if the server allows it. With the app open you get notices on the phone when something happens.",
  "Las celdas de una batería están desequilibradas": "The cells of a battery are unbalanced",
+ "Una celda de batería lleva demasiado tiempo balanceándose": "A battery cell has been balancing for too long",
  "Lo pide el servidor o lo has pedido tú, pero este teléfono no tiene código de acceso: de momento no se pedirá nada. Pon un código en Ajustes del iPhone.": "The server asks for it, or you asked for it, but this phone has no passcode: for now nothing will be asked. Set a passcode in the iPhone's Settings.",
  "Lo que la app no hace": "What the app does not do",
  "Mayor": "Senior",

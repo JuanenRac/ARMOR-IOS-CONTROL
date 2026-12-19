@@ -32,6 +32,16 @@
    "zh": "电池的电芯不平衡",
    "pt": "As células de uma bateria estão desequilibradas"
   },
+  "solar_cells_balancing_long": {
+   "en": "A battery cell has been balancing for too long",
+   "es": "Una celda de batería lleva demasiado tiempo balanceándose",
+   "de": "Eine Batteriezelle wird schon zu lange ausgeglichen",
+   "fr": "Une cellule de batterie est en équilibrage depuis trop longtemps",
+   "it": "Una cella di batteria è in bilanciamento da troppo tempo",
+   "ja": "バッテリーのセルのバランス調整が長く続きすぎています",
+   "zh": "电池电芯均衡时间过长",
+   "pt": "Uma célula de bateria está em balanceamento há demasiado tempo"
+  },
   "solar_battery_hot": {
    "en": "A battery is too hot",
    "es": "Una batería está demasiado caliente",
