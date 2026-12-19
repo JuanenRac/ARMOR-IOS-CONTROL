@@ -213,6 +213,7 @@
  "La zona %s de la central %s está abierta.": "La zone %s de la centrale %s est ouverte.",
  "Las alarmas activas esperan a que alguien las confirme. Las centrales de alarma se arman, se desarman y se silencian desde aquí si el servidor lo permite. Con la app abierta recibes avisos del teléfono cuando algo ocurre.": "Les alarmes actives attendent que quelqu'un les confirme. Les centrales d'alarme s'arment, se désarment et se coupent d'ici si le serveur le permet. Avec l'app ouverte, tu reçois des avis sur le téléphone quand quelque chose se produit.",
  "Las celdas de una batería están desequilibradas": "Les cellules d'une batterie sont déséquilibrées",
+ "Una celda de batería lleva demasiado tiempo balanceándose": "Une cellule de batterie est en équilibrage depuis trop longtemps",
  "Lo pide el servidor o lo has pedido tú, pero este teléfono no tiene código de acceso: de momento no se pedirá nada. Pon un código en Ajustes del iPhone.": "Le serveur l'exige ou tu l'as demandé, mais ce téléphone n'a pas de code : pour l'instant rien ne sera demandé. Définis un code dans les Réglages de l'iPhone.",
  "Lo que la app no hace": "Ce que l'app ne fait pas",
  "Mayor": "Senior",

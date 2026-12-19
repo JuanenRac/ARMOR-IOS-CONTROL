@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+- **A cell balancing for too long has its own words and help** (`solar_cells_balancing_long`), in the eight languages.
+
 - The README in the eight languages states the current number of tests.
 - **No critical alerts from Apple:** the notices never use the critical-alert sounds (which only work with a permission Apple grants on request and the app does not ask for); a critical notice is delivered as time-sensitive with the normal sound or the one the person chose. The checks of the project fail if the entitlement or a critical sound appears.
 - **A confirmation sent from the Apple Watch asks for the phone to be unlocked:** while the phone is locked and "Confirm alarms only with the phone unlocked" is on (it is by default), the phone does not acknowledge the alarm and the alarm stays open to be confirmed on the phone. Same rule as the Android app; written without a Mac, not built or run yet.

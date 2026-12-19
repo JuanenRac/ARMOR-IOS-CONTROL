@@ -213,6 +213,7 @@
  "La zona %s de la central %s está abierta.": "警報盤 %2$s のゾーン %1$s が開いています。",
  "Las alarmas activas esperan a que alguien las confirme. Las centrales de alarma se arman, se desarman y se silencian desde aquí si el servidor lo permite. Con la app abierta recibes avisos del teléfono cuando algo ocurre.": "有効な警報は誰かが確認するまで待機します。サーバーが許可していれば、警報盤の警戒・解除・消音もここから行えます。アプリを開いている間は、何かが起きると iPhone に通知されます。",
  "Las celdas de una batería están desequilibradas": "バッテリーのセルが不均衡です",
+ "Una celda de batería lleva demasiado tiempo balanceándose": "バッテリーのセルのバランス調整が長く続きすぎています",
  "Lo pide el servidor o lo has pedido tú, pero este teléfono no tiene código de acceso: de momento no se pedirá nada. Pon un código en Ajustes del iPhone.": "サーバーから、またはご自身で要求していますが、この iPhone にはパスコードがないため、今は何も求められません。iPhone の設定でパスコードを設定してください。",
  "Lo que la app no hace": "このアプリがしないこと",
  "Mayor": "高齢",

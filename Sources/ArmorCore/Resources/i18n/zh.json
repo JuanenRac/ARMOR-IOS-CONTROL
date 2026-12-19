@@ -213,6 +213,7 @@
  "La zona %s de la central %s está abierta.": "主机 %2$s 的分区 %1$s 是打开的。",
  "Las alarmas activas esperan a que alguien las confirme. Las centrales de alarma se arman, se desarman y se silencian desde aquí si el servidor lo permite. Con la app abierta recibes avisos del teléfono cuando algo ocurre.": "有效警报会等待有人确认。如果服务器允许，可以在这里对报警主机布防、撤防和静音。应用打开时，一旦发生情况，手机会收到通知。",
  "Las celdas de una batería están desequilibradas": "有电池的电芯不平衡",
+ "Una celda de batería lleva demasiado tiempo balanceándose": "电池电芯均衡时间过长",
  "Lo pide el servidor o lo has pedido tú, pero este teléfono no tiene código de acceso: de momento no se pedirá nada. Pon un código en Ajustes del iPhone.": "服务器要求或您已开启，但这部手机没有设置密码：目前不会要求验证。请在 iPhone 的设置中设置密码。",
  "Lo que la app no hace": "应用不会做的事",
  "Mayor": "老年",
