@@ -2,7 +2,7 @@
 // The same two cards as Studio's Security tab. The work is done by the maintenance helper of the machine. The configuration of a device holds its PRIVATE KEY: it is shown once with a warning, it is
 // kept only in memory (never on disk, never in a log), it closes by itself after the time in Resources/security.json, when the screen goes away and when the app leaves the screen, and copying it to the
 // clipboard is off unless that file allows it.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import UIKit
 import ArmorCore

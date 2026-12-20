@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the Solar screen: the sums, then every inverter and battery with its numbers; every cell of every battery with its state in words and colour, and the event log on demand. Reading only.
 // It needs an operator session, and asks the server again every few seconds (the pace is in Resources/polling.json) while it is open.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

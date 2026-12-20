@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the protocol of a field node's Bluetooth configuration channel (ARMOR-NODE-RADAR, docs/BLE_PROVISIONING.md), without the radio.
 // The same rules as the Android app: the framing of the byte stream, the requests and answers, what a node says about itself, the set-up code of a board and the settings the app sends.
 // The radio itself (CoreBluetooth) lives in the app target; this file has no UIKit, SwiftUI or CoreBluetooth in it, so it is tested without a phone.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The GATT identifiers of a node: one service, a characteristic the app writes and one the node notifies.

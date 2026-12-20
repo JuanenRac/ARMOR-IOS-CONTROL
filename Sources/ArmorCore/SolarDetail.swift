@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - everything else an inverter or a battery stack tells (settings, factory values, options, the battery as the inverter hears it, the BMS switches), as titled rows.
 // Only what the equipment said becomes a row: nothing is filled in. Read only. The same rows as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// A piece of a value: a phrase of the app (written in Spanish, to be translated), a literal of the equipment, or both.

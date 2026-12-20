@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the installation of the energy accounting as the server keeps it (GET /api/v1/energy/topology and /topology/check): battery groups, inverters and their paths, what is heard and
 // nobody owns, and what the inverters say of their battery against their groups. Read only: it is changed in Studio. The same rules as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// A source in a place: `node/device`, or `node/device/module` for one module of a stack, with the serial number followed if the equipment moves.

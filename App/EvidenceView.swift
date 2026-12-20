@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the recordings: the photos and videos the cameras made, with the camera and the day of each, to look at and (for an operator) to delete. The same list as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import AVKit
 import UIKit

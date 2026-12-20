@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the count of the nodes of every kind: the radar stream and the health every node reports, together (the same cases as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import XCTest
 @testable import ArmorCore

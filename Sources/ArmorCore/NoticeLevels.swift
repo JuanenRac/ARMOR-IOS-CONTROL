@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the notice level (1 to 10, 10 the most serious) under which this phone is not told. The server keeps one minimum for the house and, for each person, their own;
 // the app applies the same one the server applies to the push messages. A server without notice levels answers 404 and nothing is filtered.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// `own` is the choice of the person (nil: the one of the server), `server` the minimum of the house and `effective` the one that applies.

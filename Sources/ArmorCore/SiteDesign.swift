@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the site as Studio designed it, the live radar targets, and the geometry that puts one on the other. The same rules as Studio's designer (model.ts, radarMap.ts) and as the
 // Android app, so the phone shows what the plan on the computer shows. Reading only; the drawing is in the app target.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public struct SitePoint: Equatable, Sendable {

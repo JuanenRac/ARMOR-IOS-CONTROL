@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the text of the QR code that sets up the app (made by Studio): the address of the installation, the fingerprint of its local authority and a code of one use that lives
 // five minutes. It holds no password and opens no session: the person still types their user and password.
 //   armor-enrol:{"ca":"<64 hex or empty>","code":"<base64url>","origin":"https://host[:port]","v":1}
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking

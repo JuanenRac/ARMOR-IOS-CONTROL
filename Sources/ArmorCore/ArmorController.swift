@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the use cases of the app (sign in, refresh, arm, disarm, acknowledge, silence, ask the assistant) without any screen, so they are tested with a fake server.
 // The screens only show `state` and call these methods.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// Why an order did not go out, apart from the server's own refusals (those are `ArmorApiError`).

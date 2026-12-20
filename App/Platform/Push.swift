@@ -2,7 +2,7 @@
 // installation (GoogleService-Info.plist in the app) nothing here runs, and the alarms are read while the app is open.
 // The push carries the id of the event; the app asks the server for the news and announces each event once, whether it came by push or by reading (ArmorCore.SeenEvents), and the notification
 // of an event has the event id as identifier, so a second one for the same event replaces the first.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import UIKit
 import UserNotifications

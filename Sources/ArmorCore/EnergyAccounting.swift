@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the long-term energy accounting the server keeps (GET /api/v1/energy/subjects and /api/v1/energy/history): what a battery, an inverter or a grid meter took and gave per period,
 // with the coverage of readings and where each figure comes from. Read only. A figure nobody reported is missing (never zero) and is written as a dash. The same rules as Studio and the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// What has hours in the accounting: `kind` is battery, inverter or grid; `id` is `node/device[/module]` or the node of a grid meter.

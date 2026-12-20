@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 # =============================================================================
 # ARMOR-IOS-CONTROL - tools/ios_lint.py
-# Copyright (C) 2026 JuanenRac (Electro Hobby 3D)
+# Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
 # GPL-3.0-or-later - see LICENSE
 # =============================================================================
 """Checks of the iPhone app that need no Mac: the structure of the project, the eight language

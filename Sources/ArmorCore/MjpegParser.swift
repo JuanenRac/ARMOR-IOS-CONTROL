@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - cuts a live MJPEG stream (the one the server relays from a camera) into pictures, and says how long to wait before asking for the stream again.
 // A picture starts at the JPEG marker FF D8 and ends at FF D9; whatever lies between pictures (the multipart boundaries and headers) is dropped. A picture that grows beyond the limit is thrown away,
 // so a stream that is not a camera cannot fill the memory of the phone.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public struct MjpegFrameParser {

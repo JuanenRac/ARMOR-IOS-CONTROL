@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - how the cells of a battery are judged: pure rules, with their levels read from Resources/solar_view.json (the same rules as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The order matters: the worst of two levels is the greater one.

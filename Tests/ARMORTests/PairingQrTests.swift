@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the QR code of the app as a still picture (no camera): drawn by the app and read back.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import UIKit
 import XCTest
 import ArmorCore

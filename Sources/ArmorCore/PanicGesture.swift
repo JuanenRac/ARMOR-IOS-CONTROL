@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the hidden panic gesture: a long press on the shield of the status card, or five quick touches on it. It asks the server for the silent duress alarm; nothing shows on the phone.
 // The same numbers as the Android app (PanicGesture.kt), which has the mark of the app in its top bar; the phone has no such mark, so the gesture is on the shield of the status card.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The numbers of the gesture, in one place.

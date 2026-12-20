@@ -2,7 +2,7 @@
 // programs the helper can update, the preview of one of them (what is installed against the newest release, and a plan that is good once for a few minutes) and the job that the apply starts.
 // Nothing here runs a command: the phone only asks, and the server and the helper decide. Only a signed release is ever put in place. The same as the Android app.
 // See ARMOR-SERVER src/routes/machine_update.ts.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The switch and the programs. `enabled` is true only when the server and the helper both have it on; `reason` says why not otherwise (switched_off, not_configured, agent_switched_off, not_answering, refused).

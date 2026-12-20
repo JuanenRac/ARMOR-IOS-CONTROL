@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the facts an alarm carries (which device, which port, which panel...) with the label each one has in the table every client shares (Resources/alarm_facts.json is a copy of the one in ARMOR-COMMON, kept equal by a test and by tools/ios_lint.py).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The value of one fact as the server sent it. Anything that is not a text, a number or a yes/no is kept as the text it came as, so no fact is lost.

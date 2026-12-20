@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the devices and apps that connect to the server, as the server's history lists them. Reading only. The same as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One client the server has seen: Studio in a browser, an app, the panel of a node, the voice service or anything else. `kind` is "studio", "android", "node", "voice" or "other".

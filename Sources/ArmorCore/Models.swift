@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - what the server says, as values, and the parsing of it. A field that is missing or of the wrong type never crashes: it takes a harmless default.
 // Camera passwords and RTSP URLs never enter these models: only ARMOR-SERVER holds them.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public typealias JSON = [String: Any]

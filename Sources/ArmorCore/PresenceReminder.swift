@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the reminder on leaving home, as the Android app has it: when the phone leaves the place the person saved as home and the alarm is not armed, a notice says so. Off until the person turns it on.
 // Everything stays on the phone: the place is kept in the preferences of the app and is never sent to the server; the only thing asked of the server is whether the system is armed.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The numbers of the reminder, in one place (the same as the Android app).

@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the pairing QR code as a picture: drawn from a text and read back from a still picture (the camera feeds the same reader frame by frame on a phone).
 // Needs CoreImage, so it exists on iOS and macOS only; the text rules are in PairingCode.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 #if canImport(CoreImage)
 import CoreImage
 import CoreImage.CIFilterBuiltins

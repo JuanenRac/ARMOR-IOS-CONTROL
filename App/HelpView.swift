@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the help of the app, in the eight languages: what each screen does and what the app will never do.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 
 struct HelpView: View {

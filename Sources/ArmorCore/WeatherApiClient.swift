@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - talks to Open-Meteo directly (no key, CC BY 4.0), never to ARMOR-SERVER: the forecast, the air quality and a place search by name. Nothing is asked until the person chooses a place
 // in the Weather screen, and only that place's coordinates (or the text they typed, for a search) leave the phone. The addresses and the fields asked for are in Resources/weather.json.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking

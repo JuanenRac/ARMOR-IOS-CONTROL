@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the alarm window of the open app: a banner that pulses over every screen but the alarms while an alarm waits for a person. The app works under it; it goes to the alarms,
 // confirms from the banner and can be closed until another alarm comes. A person who asked the phone for less motion gets it still.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

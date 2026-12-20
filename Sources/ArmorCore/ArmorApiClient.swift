@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the HTTP client of ARMOR-SERVER. Camera passwords and RTSP URLs never enter this client or the app.
 // The URLSession is given from outside: the app makes one with its own cookie jar and its certificate rules, a test makes one with a fake protocol.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking

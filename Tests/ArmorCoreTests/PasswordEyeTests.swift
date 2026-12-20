@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - every field that hides what is typed has an eye to show it and hide it again.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import XCTest
 
 final class PasswordEyeTests: XCTestCase {

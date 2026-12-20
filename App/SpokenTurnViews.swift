@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the spoken turn on the iPhone: its state, the settings where the person turns it on, and the card that shows the number of the challenge mode.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // Off by default. The rules are in ArmorCore/SpokenTurn.swift (the same as the Android app's); this file only draws them and owns the microphone while a turn lasts.
 import SwiftUI

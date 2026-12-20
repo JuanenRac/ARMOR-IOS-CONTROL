@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - what the server says about the security of the account: the second factor, the open sessions and how it sees this phone. The same reading as the Android app.
 // The service passwords and the keys of a VPN are not here: setting up the way in from outside the house is done in Studio.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public struct SessionInfo: Equatable, Sendable, Identifiable {

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the electrical network as the electrical nodes measure it: what the server reports, its parsing and its wording. Reading only. The same reading as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One measured channel of a node (a circuit, a line, the grid input, a DC bus); what the meter did not say is nil.

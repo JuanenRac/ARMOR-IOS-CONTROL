@@ -2,7 +2,7 @@
 // (the one on a battery and the one on the slot of a group), what the person is told before a module is taken away, the questions of the node and what may answer them, the book of batteries by
 // serial number and the move of a battery from a group to another as two linked sessions. Pure: tested on a computer. Nothing here talks to a battery. The same rules as the Android app.
 // Written without a Mac: not built or run yet.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum ServicePhases {

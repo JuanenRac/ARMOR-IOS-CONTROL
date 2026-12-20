@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - reading a message of the shared contract without losing it to a member the app does not know.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 extension Contract {

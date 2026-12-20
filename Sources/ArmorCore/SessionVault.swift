@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - keeps the session of the server between launches, so the app opens already signed in, and, only if the person ticks "remember me", the user and the password.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // What is kept is the session cookie the server handed out. The password is typed once and forgotten unless the person asks to remember it. Everything secret lives in the Keychain of the phone,
 // which cannot be taken out of it. By default it is readable after the first unlocking of the phone since it started (so that the app can work after a restart); with the optional switch (off by

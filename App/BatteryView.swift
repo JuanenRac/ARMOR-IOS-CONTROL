@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - Battery maintenance: the simple operations on a Pylontech battery (clock, counters, restart, charge capacity, outputs...) through its gateway node, for administrators.
 // Two steps with a pause between them: the server has the node read the battery and check everything, the screen shows exactly what will be done, and only then "Do it now" writes (with the
 // serial number typed again). The limits, the protections, the firmware and the expert console are done in Studio.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

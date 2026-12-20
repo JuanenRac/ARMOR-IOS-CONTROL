@@ -3,7 +3,7 @@
 // phases step by step (switch the group off, take the module out, change the cables, switch it on, check), answers the questions of the node, registers a new battery only by reading its sticker
 // and reads the book of batteries by serial number. Nothing is ever sent to a battery. The same screen as the Android app. See ARMOR-SERVER src/battery_service.ts.
 // Written without a Mac: not built or seen on a device yet.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

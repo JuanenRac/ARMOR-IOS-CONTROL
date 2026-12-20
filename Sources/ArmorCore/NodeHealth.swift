@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the health of the nodes as the server reports it: the same report from every radar, solar, electrical, alarm and wall-panel node, its parsing and its wording.
 // The same reading as the Android app. Reading only.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// What a node says about itself, and what the server makes of it. `rssiDbm` is nil unless the node is on a Wi-Fi link that is up.

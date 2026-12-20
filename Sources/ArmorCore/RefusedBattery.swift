@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - a battery stack whose readings the server is refusing, from GET /api/v1/system/ingest (the same rule as Studio and the Android app): the topic has an error
 // newer than the last reading the server took, and the message was a battery's.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public struct RefusedBattery: Equatable {

@@ -1,4 +1,6 @@
 // swift-tools-version:5.9
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>
+// GPL-3.0-or-later - see LICENSE
 // ARMOR-IOS-CONTROL - the rules of the iPhone app (server link, models, languages, lock policy) in a package with no UIKit or SwiftUI, so they are tested without a phone.
 import PackageDescription
 

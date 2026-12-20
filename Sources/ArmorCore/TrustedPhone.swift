@@ -3,7 +3,7 @@
 // OFF by default, and only offered when the administrator turned on `client.trusted_devices` in Studio (announced in `capabilities.security` of the session). The private half is made inside the Secure
 // Enclave, cannot be exported and can be used only while the phone is unlocked. The server keeps the public half, hands out a one-time challenge, and opens a session of the length the administrator chose
 // only to the phone that signs it. The administrator (or the person) can end the phone from Studio at any time, and turning the switch off here ends it too.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The key pair of the phone, behind a protocol so the rules can be tested without a phone (the real one is in the Secure Enclave).

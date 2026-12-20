@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - what the widget of the home screen says about the system, as the tile and the widget of the Android app do: only whether it is armed, from the word the server gives for the mode.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum SystemFace: Equatable, Sendable, CaseIterable {

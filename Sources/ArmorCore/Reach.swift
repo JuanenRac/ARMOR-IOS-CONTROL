@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - which address of the installation to use and what to tell the person when the house cannot be reached; the quality of the camera away from home.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The saved installation: the two addresses and what the person chose to keep.

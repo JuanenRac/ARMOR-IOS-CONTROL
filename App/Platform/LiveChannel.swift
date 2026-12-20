@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the open channel to one server (WebSocket /api/v1/events). It reconnects by itself (two seconds, doubling, a minute at most), carries the session cookie,
 // hands every notice to `onNotice` and never sends anything: what the server says is read, never answered.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import ArmorCore
 

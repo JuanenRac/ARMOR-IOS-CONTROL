@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the text of the pairing QR code: the id of a node and the address of the server, nothing else (the same text the shared Python library writes).
 // The code holds no password, no token and no certificate; reading it refuses anything that could hold a secret.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public struct Pairing: Equatable, Sendable {

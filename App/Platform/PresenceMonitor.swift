@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the circle around home that the phone watches for the reminder on leaving (CoreLocation region monitoring). iOS wakes the app when the phone leaves it, even if the app was closed.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import CoreLocation
 import ArmorCore
 

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - takes the pictures of the app for the README on a simulator, against a real ARMOR-SERVER that the workflow starts on the same Mac.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 // The address and the folder come from the environment (TEST_RUNNER_ARMOR_SERVER_HOST, _PORT and _SHOTS_DIR); without them every test here is skipped.
 import XCTest
 

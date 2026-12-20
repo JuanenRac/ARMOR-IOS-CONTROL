@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the words of an alarm, by the code the server gives it (the same codes and phrases as the other clients).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum AlarmText {

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - shows the alarm notices while the app is open (the system shows nothing in the foreground unless the app asks for it).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import UserNotifications
 import ArmorCore
 

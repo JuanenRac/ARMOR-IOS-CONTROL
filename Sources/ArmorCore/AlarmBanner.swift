@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the alarm window of the open app: a pulsing banner over the screens while an alarm waits for a person (the same rules as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// What the banner says: the worst alarm that nobody has confirmed, and how many wait. `key` changes whenever the set of waiting alarms changes, so a closed banner comes back for a new alarm.

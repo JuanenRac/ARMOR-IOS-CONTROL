@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - where today's widest cell gap of a battery came from, and the readings the server left out of it (the same as the Android app). Read only: the day is started again in Studio.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One end of the widest gap: which module, which cell and its volts.

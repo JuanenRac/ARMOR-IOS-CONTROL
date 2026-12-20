@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - solar inverters and batteries: what the server reports, its parsing and its wording. The same reading as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The sums the server makes over the equipment that is reporting (a device that has gone quiet is left out of them).

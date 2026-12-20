@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the reports of the server for administrators and operators: the summary of a day and the activity heat map of a camera.
 // Each is off in the server until an administrator turns it on, and a refusal is told in words that say what to do. Nothing is invented when a report fails.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import UIKit
 import ArmorCore

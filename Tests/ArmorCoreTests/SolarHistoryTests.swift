@@ -1,5 +1,5 @@
 // The history behind the solar charts: what the server sends, the bank added up and the ends of the axis. Made-up figures.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import XCTest
 @testable import ArmorCore
 

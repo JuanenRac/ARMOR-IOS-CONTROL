@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the alarms on an Apple Watch: what the phone says to the watch of ARMOR-WATCH and what it does with the confirmation that comes back. Off by default.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // The contract is the one of ARMOR-WATCH (docs/watch_alert_contract.json): four messages (the switch of the relay, an alert, the clear of an alert and the confirmation), a version, limits of size
 // and an alert that lives at most ten minutes. It is the same as ARMOR-ANDROID-CONTROL sends to a Wear OS watch; only the carrier differs (WatchConnectivity here). The phone sends only the title and the

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the library of recordings: the photos and videos the cameras made, as the server lists them. The same reading as the Android app (its evidence tab).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One photo ("snapshot") or video ("recording") kept by the server.

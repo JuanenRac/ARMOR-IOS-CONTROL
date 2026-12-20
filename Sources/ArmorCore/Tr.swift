@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the languages of the app: the eight of A.R.M.O.R. (English, Spanish, German, French, Italian, Japanese, Chinese, Portuguese of Portugal).
 // The source text is Spanish and each phrase is looked up by it in a table per language (Resources/i18n/<code>.json: Spanish phrase -> translation), the same scheme as the Android app.
 // A phrase with a hole is written with %s (or %d) and filled by `trf`. A phrase missing in a language shows in Spanish rather than nothing; a test keeps every phrase in every table.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public final class Translator: @unchecked Sendable {

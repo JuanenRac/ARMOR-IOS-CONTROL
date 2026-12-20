@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the security of the account: the second factor (an authenticator app), the open sessions, and how the server sees this phone.
 // The way in from outside the house (the VPN and the dynamic address) is set up in Studio, where its keys are shown once; the lock of the phone is in its own screen.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

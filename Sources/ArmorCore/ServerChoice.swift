@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the servers whose session is kept on the phone, as the sign-in offers them: how one is written on a button and how it fills the address fields.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum ServerChoice {

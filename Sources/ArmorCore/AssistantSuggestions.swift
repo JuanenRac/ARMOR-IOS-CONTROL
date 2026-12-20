@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the phrases the assistant understands that the screen offers to tap. The same list as the Android app; the server understands them in every language of the app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum AssistantSuggestions {

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - what the widget says about the system: armed or disarmed only for the two words of the server, and its words in the eight languages.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import XCTest
 @testable import ArmorCore

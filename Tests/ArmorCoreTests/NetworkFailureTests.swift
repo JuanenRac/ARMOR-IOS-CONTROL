@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the client when the network or the server fails (no connection, a timeout, an answer that is not JSON or is too long, an outage that ends), and what a read-only account can never do.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking

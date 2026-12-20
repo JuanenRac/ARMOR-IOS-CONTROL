@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the picture in the notice of a camera, as the Android app has it: when the person turned it on, the phone asks its own server for the still picture of that camera
 // (GET /api/v1/cameras/{id}/snapshot, with the saved session) and attaches it to the notice. It never goes through the push service of Apple or Google; off by default, and without a session
 // or an answer the notice stays as it was.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum NoticePhoto {

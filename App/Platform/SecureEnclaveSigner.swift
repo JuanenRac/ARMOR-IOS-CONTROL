@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the key pair of a trusted phone, made inside the Secure Enclave: the private half cannot be exported and can be used only while the phone is unlocked.
 // The Keychain keeps only the opaque handle CryptoKit gives (it is of no use on another phone). A phone without a Secure Enclave (a simulator) offers nothing, and the app then never shows the phone as a trusted one.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import CryptoKit
 import Foundation
 import Security

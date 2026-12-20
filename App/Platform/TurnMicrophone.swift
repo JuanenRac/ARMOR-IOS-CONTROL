@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the microphone of the spoken turn: one phrase recorded with AVAudioEngine and handed over as 16 kHz mono 16-bit sound.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // The rules (the switch, the voice token, the permission, the number of the challenge) are in ArmorCore/SpokenTurn.swift and are tested without a phone. This file is what needs one. It is called only
 // by the controller of the spoken turn, after the switch, the token and the permission have been checked, and it keeps nothing: the sound goes back to the controller and nowhere else.

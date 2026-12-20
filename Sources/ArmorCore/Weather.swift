@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the weather of the place the person chooses, from Open-Meteo (no key; CC BY 4.0): now, the rain of the next hour, warnings the forecast implies, 48 hours, ten days, the air and
 // pollen, and the sun and the moon. Nothing is asked until a place is chosen, and only its coordinates leave the phone; no ARMOR-SERVER call is involved. The same reading as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public struct Place: Equatable, Sendable, Codable {

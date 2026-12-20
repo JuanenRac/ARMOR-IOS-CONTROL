@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - where an alarm takes the person: the screen that handles what raised it. The same routes as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The screen that handles an alarm.
