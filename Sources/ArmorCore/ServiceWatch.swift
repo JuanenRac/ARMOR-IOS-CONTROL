@@ -2,7 +2,7 @@
 // mode, writes a short alert in the language of the person and hands it to the watch with the same messages as any other alert (needsAck is always false). The id of such an alert starts with "svc-",
 // which is how the watch knows it is an event of the mode and raises a notification with a soft vibration; the questions that wait for an answer and a cut in the chain are stronger.
 // The same rules as the Android app. Written without a Mac: not built or run yet.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One event of the mode, as an alert for the watch. `clears` are the alerts of the same session that are over now (a question that was answered, the end of the session).

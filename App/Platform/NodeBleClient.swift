@@ -4,7 +4,7 @@
 //
 // Everything here runs on the main queue (the central manager is given the main queue and the screen calls it from the main actor), so the state needs no lock. The operations take
 // a completion closure instead of being `async`, because an `async` method of a plain class would leave the main actor and race with the delegate callbacks.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import CoreBluetooth
 import ArmorCore

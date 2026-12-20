@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - which sound each alarm makes: one per severity, and one per kind of alarm when the person wants it, from a sound file of their own.
 // iOS gives an app no list of the phone's own sounds, and a notification can only play a sound file that is inside the app (Library/Sounds) in the formats iOS plays for notifications
 // (linear PCM, IMA4, uLaw or aLaw in an .aiff, .wav or .caf file, 30 seconds at most), so the choice here is the default of the severity or a file of the person.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// What plays for a notice: the sound of its severity as it is (`default`: the notification sound of the system; a critical notice is time-sensitive, never a critical alert), or a file the person chose

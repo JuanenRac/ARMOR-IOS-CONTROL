@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the wording of the battery service mode (the source phrases are Spanish; the translator gives them in the language chosen), the same phrases as the Android app, so the eight
 // language tables hold one set. Written without a Mac: not built or run yet.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum BatteryServiceText {

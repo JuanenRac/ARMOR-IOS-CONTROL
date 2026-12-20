@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - how often the screens that watch live equipment ask the server again. The values live in Resources/polling.json, not in the code; a missing or odd file falls back to these defaults.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public struct ScreenPolling: Equatable, Sendable {

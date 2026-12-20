@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the alarms (to confirm), the alarm panels (arm, disarm, silence) and the history.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

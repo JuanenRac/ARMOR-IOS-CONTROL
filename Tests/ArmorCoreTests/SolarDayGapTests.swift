@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - where today's widest gap came from and what was left out of it (the same cases as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import XCTest
 @testable import ArmorCore

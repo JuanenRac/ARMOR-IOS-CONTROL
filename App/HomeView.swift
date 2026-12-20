@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the status: whether the system is armed, the nodes, what would be wrong if it were armed now, and the buttons to arm and disarm.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

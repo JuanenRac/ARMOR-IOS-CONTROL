@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the settings of the notices: which ones the phone shows, the sound of each one, and the voice that says them.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import UIKit
 import UniformTypeIdentifiers

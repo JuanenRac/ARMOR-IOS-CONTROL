@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - trust in the certificate of the server: trust on first use of the public key of the installation's certificate authority (or of the server's own certificate), kept per server,
 // or a pin that came in a QR code from Studio. The calculation of the hash of a key is done by the app (it needs the system's crypto); the decision is made here, where a test can reach it.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The answer of the chain and certificate check that follows a matching pin.

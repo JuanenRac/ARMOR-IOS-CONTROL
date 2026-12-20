@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - every service of the system, running or not: the programs of the machine (read from systemd) and the field nodes (read from what they last reported). Reading only.
 // The same reading as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// "running", "stopped", "failed", "starting", "not_installed", "online", "offline" or "unknown".

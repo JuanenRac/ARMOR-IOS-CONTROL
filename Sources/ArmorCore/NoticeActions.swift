@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the actions of a notice: "Confirm" for a notice that knows its alarm (it acknowledges the alarm with the session the phone keeps, without opening the app) and "Open camera" for a
 // notice about a camera (the app opens on that camera), as the Android app does.
 // The notices are posted by the app itself from the news it read, so the actions travel in the notice: a category with the actions, and the ids in its user info.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum NoticeActions {

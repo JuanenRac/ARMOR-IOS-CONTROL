@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the local network as the network nodes see it: whether there is internet, the devices, the outages and what changed; and the panel that finds nodes on the network for the
 // Solar and Electrical screens. It asks the server again every few seconds (the pace is in Resources/polling.json) while it is open.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

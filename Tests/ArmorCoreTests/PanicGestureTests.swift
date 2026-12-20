@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the hidden panic gesture: only while the server offers it, only for a person who may operate, silent whatever the answer, and no trace in the report.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking

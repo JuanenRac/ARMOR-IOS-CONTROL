@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - controlling the nodes from the phone, as the server reports it: the orders given (restart, pause, resume, standby, identify, diagnostics, maintenance), for one node or for
 // every node, and the line of each node (sent, acknowledged, applied, back...). The same as the Android app. The token that moves an order never reaches the phone. No operation erases settings
 // or credentials or puts a node to deep sleep: the list below is the whole contract. See ARMOR-SERVER src/node_control.ts.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One node's line of an order: how far it went and, once known, the state the node is in.

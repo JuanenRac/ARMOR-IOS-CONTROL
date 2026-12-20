@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the alarm window of the open app: which alarm it shows, when it comes back after being closed, and what it never shows (the same cases as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import XCTest
 @testable import ArmorCore

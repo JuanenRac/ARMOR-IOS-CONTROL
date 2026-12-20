@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the trusted phone: off by default, registered only when the person asked and the server offers it, a session renewed by signing a challenge, and forgotten when it is ended
 // (the same cases as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import XCTest
 @testable import ArmorCore

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - which events wake the operator, how they read, and the memory that keeps one event from being announced twice.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// `severity` is "critical", "high" or "warning". `kind` says what the notice is about (see `NoticeKinds`) so that the person can switch kinds off.

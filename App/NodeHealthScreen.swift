@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the health of the nodes: the same report from every radar, solar, electrical, alarm and wall-panel node (uptime, why it restarted, memory, link, how often it lost the
 // broker, the last error) and the warnings the server raised about each. Reading only. The same screen as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

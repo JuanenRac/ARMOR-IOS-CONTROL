@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - hides the content of the app in the app switcher while opening it asks for Face ID, Touch ID or the passcode.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import UIKit
 
 /// A window of its own above everything, so an open sheet is covered too.

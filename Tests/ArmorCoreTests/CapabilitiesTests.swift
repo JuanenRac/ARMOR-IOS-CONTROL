@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - what the session announces the person may do, and what the app falls back to with a server that announces nothing.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import XCTest
 @testable import ArmorCore
 

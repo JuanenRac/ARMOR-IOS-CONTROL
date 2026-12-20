@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the local network as the ARMOR-NETWORK nodes see it: what the server reports, its parsing and its wording, and the finder of nodes that look like ARMOR nodes.
 // The same reading as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// What an operator has said about a device: a name, whether it is known. Nil fields were never set.

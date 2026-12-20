@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the spoken turn: the phone listens to one phrase, sends it to the server as audio and shows the number of the challenge mode when the server asks for it.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // OFF by default, and the only part of the app that ever opens the microphone. Until the person turns the switch on (More > Spoken command) nothing here records, asks for the permission or
 // sends a sound: the Assistant keeps working with written commands and the keyboard's own dictation, which sends only text. With the switch on, one tap records up to ten seconds of 16 kHz

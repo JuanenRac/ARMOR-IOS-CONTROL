@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the report a person can share with whoever helps them: what the app is, what the phone allows it, and the last answers the server gave, with no secret in it.
 // The same report as the Android app writes (DiagnosticReport.kt). Nothing here leaves the phone by itself: the person chooses the button and then the app to send it with. It holds no
 // password, token, PIN, cookie, address with a sign-in, camera name or message text.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The last answers of the server, kept in memory only (never written to disk): the shape of the route and the status, nothing of the request or the answer.

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the history of the solar equipment the server keeps (GET /api/v1/solar/history): its parsing and the arithmetic of the charts, the same as the Android app and Studio.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One moment of a history: the numbers it carries by the server's own names (voltage_v, soc_percent, cell1...). A number the server did not record is simply not there.

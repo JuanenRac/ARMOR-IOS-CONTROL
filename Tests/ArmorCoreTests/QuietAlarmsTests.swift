@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - a battery alarm the server keeps discreet is a mark: no banner, no count (the same cases as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import XCTest
 @testable import ArmorCore

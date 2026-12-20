@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the two reports of the server for administrators and operators: the summary of a day and the activity heat map of a camera.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// A pattern the summary found: what kind, about what (a code and a zone, a node, a zone) and how many times.

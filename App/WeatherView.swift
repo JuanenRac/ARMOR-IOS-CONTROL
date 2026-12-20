@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the weather of the chosen place: now, the rain of the next hour, warnings, 24 hours, ten days, the air and pollen, the sun and the moon, and the live rain-and-cloud radar map.
 // It talks to Open-Meteo directly, never to the server; nothing is asked until a place is chosen, and only its coordinates (or the text of a search) leave the phone.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import WebKit
 import ArmorCore

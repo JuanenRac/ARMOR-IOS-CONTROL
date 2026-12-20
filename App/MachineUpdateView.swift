@@ -2,7 +2,7 @@
 // apply the update with the program's name typed again, a new proof of identity (the same sheet as for the other critical actions), the one-time code and the lock of the phone. Only a signed
 // release is put in place; the switch is off at the server and on the maintenance helper until the owner turns it on, and then this screen offers nothing. The same screen as the Android app.
 // Written without a Mac: not built or seen on a device yet.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

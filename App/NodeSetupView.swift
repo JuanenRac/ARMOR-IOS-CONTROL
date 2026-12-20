@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - configure a field node over Bluetooth: find it, sign in (or create its administrator), and set its name, Wi-Fi, address and broker; and show or scan the pairing QR code
 // of a node. The same flow as the Android app. For a node that has no Ethernet cable or no address yet. The protocol is ARMOR-NODE-RADAR's docs/BLE_PROVISIONING.md; the rules are in ArmorCore.
 // Written without a Mac: it is built by the CI but has not been run against a node or an iPhone.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import CoreBluetooth
 import CoreImage.CIFilterBuiltins

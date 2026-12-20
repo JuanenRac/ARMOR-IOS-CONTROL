@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the sound files of the person and the voice that says the alarms.
 // A notification can only play a sound file that is inside the app, in the folder Library/Sounds, so a file the person picks is copied there (under a name the rules of ArmorCore make) and the
 // notification names it. The voice is AVSpeechSynthesizer, with the voice, pitch and pace that ArmorCore works out from the choices of the person.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import AVFoundation
 import Foundation
 import ArmorCore

@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - SHA-256 and HMAC-SHA256 in plain Swift (FIPS 180-4, RFC 2104), so the core needs no platform crypto framework and is tested the same on every platform.
 // Used only for the set-up code of a node board (see NodeBle.swift); it is not used for anything secret that must resist timing attacks.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 public enum Sha256 {

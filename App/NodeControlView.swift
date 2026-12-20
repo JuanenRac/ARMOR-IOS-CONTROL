@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - Control of the nodes, for administrators: restart, pause, resume, standby ("work off, still connected"), identify, diagnostics and maintenance, for one node or for all of them,
 // and how far each node went. A restart, a pause and a standby ask for the node's name typed again (the word RESTART, PAUSE or STANDBY for all of them); the new proof of identity the server asks
 // for is asked by the same sheet as for the other critical actions. Nothing here erases settings or credentials or puts a node to deep sleep. The same screen as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

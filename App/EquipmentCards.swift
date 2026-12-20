@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the two cards of the status screen for the solar installation and the electrical network: one line each, and a tap opens the full screen.
 // Only for administrators and operators (the server answers the others with a refusal), and only when there is something to show.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

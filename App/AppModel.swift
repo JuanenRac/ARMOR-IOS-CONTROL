@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the state the screens show. It owns the pieces (server link, vault, lock) and does nothing but call ArmorCore and publish the result.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import Network
 import SwiftUI

@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the field for a password, PIN or key: hidden at first, with an eye to show what was typed and hide it again.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // Every field that hides what is typed goes through this one (a check in the tests fails when another one appears), so the person can always see what was typed.
 import SwiftUI

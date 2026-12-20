@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the windows of a camera that has two lenses in one stream.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// Which part of the picture a window shows: all of it, or the upper or the lower lens of a camera that has two lenses in one stream.

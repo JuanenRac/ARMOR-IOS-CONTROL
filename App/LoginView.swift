@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the sign-in: the two addresses of the house (at home and away), the user and the password, and the second factor when the account has it.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the notification service extension: the system hands it each push of the server that allows a change ("mutable-content") before showing it. It only does one
 // thing, and only when the person turned it on in the app: the words and the picture of the notice are replaced by neutral words. It opens no network connection and keeps nothing.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import UserNotifications
 import ArmorCore

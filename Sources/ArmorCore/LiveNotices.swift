@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the small live notices of the server (WebSocket /api/v1/events), the rules without the socket so they are tested without a phone.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// Besides the whole state, the server tells the consoles that something they may be showing changed: `{"type":"alarm","id":"alm-00001","version":12}` and nothing more.

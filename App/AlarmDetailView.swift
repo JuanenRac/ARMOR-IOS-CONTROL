@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the detail of one alarm: what happened, where, when, and every fact it carries with its label in the language of the person.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

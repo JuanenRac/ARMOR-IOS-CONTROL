@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - what the server says of the solar equipment beyond the readings: the cell gap at the last full charges (GET /api/v1/solar/full-charges), the state of the reader of an
 // inverter's Wi-Fi dongle (GET /api/v1/solar/dongle) and how long a battery has left, worked out on the phone from what it reports. Read only; the same rules as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// One full charge of a battery stack: when it ended (milliseconds since 1970), how many minutes were looked at and the mean and widest gap between its cells in them, in millivolts.

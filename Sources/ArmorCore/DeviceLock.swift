@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the lock of the phone, used to protect the app: Face ID, Touch ID or the passcode of the phone itself, asked before the sensitive actions and, if wanted, to open the app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
 // Everything here is a choice of the person, with the careful default: before arming, disarming, silencing a siren, unlocking and the other critical orders the app asks for Face ID or Touch ID
 // when the phone has one (and for nothing when it has no passcode at all). Opening the app behind the lock is off until the person turns it on. The server can only RAISE this (the security

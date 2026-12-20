@@ -1,5 +1,5 @@
 // What an inverter reading says about its AC side, its panel fields and where the house is fed from. Derived on the phone from the reading, never sent by the node; shown only, nothing is written to an inverter.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 public enum HouseSupply: Equatable, Sendable { case grid, solar, solarBattery, battery, off, unknown }
 
 public struct PvField: Equatable, Sendable {

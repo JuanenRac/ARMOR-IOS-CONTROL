@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the address of a field node's own configuration panel, checked. The panel is a web page the node itself serves on the local network (or the server relays it to a signed-in
 // session, so a node can be configured from outside the house); the app shows that real page, so what the node offers is what the phone offers. The same rules as the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// The address of a node's panel on the local network: an IPv4 address of a private range, with its port when it is not the usual one.

@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the charts of the Solar screen: the history the server keeps of the bank, each stack, each battery, its cells and each inverter, in sections that fold away and
 // stay as the person left them (the same as the Android app).
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

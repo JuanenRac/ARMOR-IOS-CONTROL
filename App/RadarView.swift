@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the Radar screen: the site as Studio designed it, in 2D, with the targets of the radars moving on it. The same plan as the Android app (which also has a 3D view; the 3D view
 // is not ported yet). The people come from the status the app already reads; the design is read from the server and can be reloaded.
 // Written without a Mac: it is built by the CI but has not been run on an iPhone.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

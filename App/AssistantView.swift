@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the assistant: written commands (a closed list the voice service of the server understands, in eight languages), with a confirmation bound to the person for arming and disarming.
 // Dictation is the keyboard's own microphone key. The app records audio itself only through the second button, the spoken turn, which exists once the person turned it on in More
 // (SpokenTurnViews.swift); it sends the sound to the server and shows the number of the challenge mode when the server asks for one.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

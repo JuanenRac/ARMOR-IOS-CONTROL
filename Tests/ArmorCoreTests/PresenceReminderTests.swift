@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the reminder on leaving home: what it says, when it keeps quiet, and what it keeps.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 #if canImport(FoundationNetworking)
 import FoundationNetworking

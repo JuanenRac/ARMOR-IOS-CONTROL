@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - the action "Open camera" of a notice: what travels in the notice, which ids are acted on and what the screen of the cameras does with the request.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 import XCTest
 @testable import ArmorCore

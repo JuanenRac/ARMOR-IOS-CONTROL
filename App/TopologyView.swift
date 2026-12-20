@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the installation of the energy accounting inside the Solar screen: which batteries and inverter paths are whose, what is heard and nobody owns, and the comparison of the
 // inverters with their groups; and the list of silenced batteries. Read only.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

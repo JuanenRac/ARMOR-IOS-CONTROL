@@ -1,5 +1,5 @@
 // ARMOR-IOS-CONTROL - how the phone says an alarm aloud: the voice (woman, man), the age, the style and the speed, the same choices as the voice of Studio and of the Android app.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import Foundation
 
 /// A voice of the phone's speech engine as far as the choice needs it: its identifier, the language it speaks and, when the system says it, its gender ("female", "male" or "").

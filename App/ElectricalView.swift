@@ -1,6 +1,6 @@
 // ARMOR-IOS-CONTROL - the electrical network: the grid input, the circuits and the DC buses the electrical nodes measure. Reading only.
 // It asks the server again every few seconds (the pace is in Resources/polling.json) while it is open.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import ArmorCore
 

@@ -2,7 +2,7 @@
 // that page itself on the local network, or the server relays it to a signed-in session so a node can be configured from outside the house. Instead of rebuilding its pages one by one - which would
 // always be a copy that lags behind the node - this shows the real page in a web view. The web view may only go where the node is, and the node must be an address of the local network.
 // Written without a Mac: it is built by the CI but has not been run against a node or an iPhone.
-// Copyright (C) 2026 JuanenRac (Electro Hobby 3D). GPL-3.0-or-later.
+// Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 import SwiftUI
 import WebKit
 import ArmorCore
