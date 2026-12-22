@@ -7,6 +7,7 @@ All notable changes to this project are documented here.
 ### Changed
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
+- The Swift tests of ArmorCore now run with code coverage on and the workflow publishes the totals and the coverage of each file in the summary of the run. No floor is set yet.
 
 ## [0.1.6] - Long balancing alarm words, watch confirmations need the phone unlocked and no critical alerts
 
