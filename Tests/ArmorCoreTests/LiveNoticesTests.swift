@@ -22,6 +22,14 @@ final class LiveNoticesTests: XCTestCase {
         XCTAssertNil(LiveNotices.parse(String(repeating: "x", count: 2000)))
     }
 
+    func testAVersionThatIsNotAWholeNumberIsIgnoredInsteadOfBeingCutOrSaturated() {
+        XCTAssertNil(LiveNotices.parse("{\"type\":\"alarm\",\"id\":\"a\",\"version\":1.5}"))
+        XCTAssertNil(LiveNotices.parse("{\"type\":\"alarm\",\"id\":\"a\",\"version\":1e30}"))
+        XCTAssertNil(LiveNotices.parse("{\"type\":\"alarm\",\"id\":\"a\",\"version\":true}"))
+        XCTAssertNil(LiveNotices.parse("{\"type\":\"alarm\",\"id\":\"a\",\"version\":99999999999999999999}"))
+        XCTAssertEqual(LiveNotices.parse("{\"type\":\"alarm\",\"id\":\"a\",\"version\":5000000000}"), LiveNotice(type: "alarm", id: "a", version: 5_000_000_000))
+    }
+
     func testTheAddressOfTheChannelFollowsTheSchemeOfTheServer() {
         XCTAssertEqual(LiveNotices.url("http://192.168.0.180:18080")?.absoluteString, "ws://192.168.0.180:18080/api/v1/events")
         XCTAssertEqual(LiveNotices.url("https://armor.example.org/")?.absoluteString, "wss://armor.example.org/api/v1/events")
