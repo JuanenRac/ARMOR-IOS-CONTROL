@@ -48,7 +48,20 @@ jobs:
       - name: Run the unit tests
         env:
           ARMOR_REQUIRE_SIBLINGS: "1"
-        run: swift test
+        run: swift test --enable-code-coverage
+      # The coverage of the tests is measured and published, with no floor yet: the totals and the coverage of each file of Sources/ go to the summary of the run.
+      - name: Publish the coverage
+        run: |
+          json="$(swift test --show-codecov-path)"
+          jq -r '
+            [.data[0].files[] | select(.filename | contains("/Sources/"))] as $files
+            | def pct(k): ([$files[].summary[k].covered] | add) as $c | ([$files[].summary[k].count] | add) as $n | if $n == 0 then "n/a" else (($c * 10000 / $n | round) / 100 | tostring) + "%" end;
+              "COVERAGE lines=\(pct("lines")) functions=\(pct("functions")) regions=\(pct("regions"))",
+              "",
+              "| File | Lines | Functions | Regions |",
+              "| --- | --- | --- | --- |",
+              ($files | sort_by(.summary.lines.percent) | .[] | "| \(.filename | split("/Sources/")[1]) | \(.summary.lines.percent * 100 | round / 100)% | \(.summary.functions.percent * 100 | round / 100)% | \(.summary.regions.percent * 100 | round / 100)% |")
+          ' "$json" | tee -a "$GITHUB_STEP_SUMMARY"
 
   app-build:
     name: Build the app for the simulator
