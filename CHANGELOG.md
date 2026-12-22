@@ -6,6 +6,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The code files carry the header of authorship:** the name of the repository and the path of the file, the author with the mail and the licence, in the comment style of each language (comments only, no change of behaviour).
+
 - The name and e-mail of the author are now in the file headers and at the start of the README.
 - The Swift tests of ArmorCore now run with code coverage on and the workflow publishes the totals and the coverage of each file in the summary of the run. No floor is set yet.
 - 38 new unit tests of the gaps the coverage showed: the exact limits of the figures and layout of the energy accounting (kilowatt-hour change at 1000, 100 000, seconds rounded to the minute, not finite figures, junk in the answer), the notice levels at their exact minimum and the critical exception, the lines of the history, the memory of the events already told, the camera quality and the answers of an older server. The count in the structure file is now 670. Written without a Mac, not built or run yet: the CI on macOS is the judge.
