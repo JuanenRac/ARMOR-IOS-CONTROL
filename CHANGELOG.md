@@ -4,11 +4,21 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A live notice whose version is not a whole number is ignored:** the version was read with `int64Value`, which cut 1.5 to 1 and turned a huge number into the largest whole number; only a JSON whole number that fits in 64 bits is taken now (a decimal, a boolean or a number too large are ignored), with a regression test, as in the Android app. The count in the structure file is now 705. Written without a Mac, not built or run yet: the CI on macOS is the judge.
+
 ### Changed
 
 - **The workflows that fetch other repositories try a failed clone again:** up to three attempts with a short wait, so a network hiccup no longer turns the run red.
+- **The pictures of the app are taken again:** they showed earlier screens; they are the app on a simulator against a server started for the purpose, with no private data.
+
+- **The code files carry the header of authorship:** the name of the repository and the path of the file, the author with the mail and the licence, in the comment style of each language (comments only, no change of behaviour).
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
+- The Swift tests of ArmorCore now run with code coverage on and the workflow publishes the totals and the coverage of each file in the summary of the run. No floor is set yet.
+- 38 new unit tests of the gaps the coverage showed: the exact limits of the figures and layout of the energy accounting (kilowatt-hour change at 1000, 100 000, seconds rounded to the minute, not finite figures, junk in the answer), the notice levels at their exact minimum and the critical exception, the lines of the history, the memory of the events already told, the camera quality and the answers of an older server. The count in the structure file is now 670. Written without a Mac, not built or run yet: the CI on macOS is the judge.
+- 34 new unit tests of the modules the coverage table still showed low: the exact words of the battery service mode (fallbacks, shared codes, the hole of a refused order and the translation of a phrase), the energy installation at its edges (missing names, entries left out, what counts as loose, the words of the warnings and verdicts, a partly empty comparison), the solar extras (the words of the dongle reader, the half-ampere limit of the time left, rounding, hours and minutes, partial full charges) and the answers of the protocol defaults for a server without a route. The count in the structure file is now 704. Written without a Mac, not built or run yet: the CI on macOS is the judge.
 
 ## [0.1.6] - Long balancing alarm words, watch confirmations need the phone unlocked and no critical alerts
 

@@ -26,10 +26,18 @@ public enum LiveNotices {
               let object = (try? JSONSerialization.jsonObject(with: data)) as? [String: Any],
               let type = object["type"] as? String, types.contains(type),
               let id = object["id"] as? String, id.count <= maxId,
-              let version = object["version"] as? NSNumber else { return nil }
-        let value = version.doubleValue
-        guard value.isFinite else { return nil }
-        return LiveNotice(type: type, id: id, version: version.int64Value)
+              let raw = object["version"] as? NSNumber,
+              let version = wholeNumber(raw) else { return nil }
+        return LiveNotice(type: type, id: id, version: version)
+    }
+
+    /// The value of a JSON whole number that fits in 64 bits; nil for 1.5, 1e30, a boolean or a number too large (int64Value would cut or saturate them).
+    static func wholeNumber(_ number: NSNumber) -> Int64? {
+        switch String(cString: number.objCType) {
+        case "q", "l", "i", "s": return number.int64Value
+        case "Q", "L", "I", "S": return number.uint64Value <= UInt64(Int64.max) ? Int64(number.uint64Value) : nil
+        default: return nil
+        }
     }
 
     /// The address of the channel of a server: ws for http and wss for https; nil when it is not an address.
