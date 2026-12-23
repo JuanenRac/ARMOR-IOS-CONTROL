@@ -43,7 +43,10 @@ jobs:
           cat "$RUNNER_TEMP/server.log"; exit 1
 
       - name: Fetch the Apple Watch app (it is built inside this one)
-        run: git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-WATCH.git" ../ARMOR-WATCH
+        run: |
+          # a clone that fails on the network is tried again, three times in all
+          retry() { attempt=1; until "$@"; do if [ "$attempt" -ge 3 ]; then return 1; fi; attempt=$((attempt + 1)); echo "::warning::$1 $2 failed, attempt $attempt of 3 in $((attempt * 10)) s"; sleep $((attempt * 10)); done; }
+          retry git clone --depth 1 "$GITHUB_SERVER_URL/$GITHUB_REPOSITORY_OWNER/ARMOR-WATCH.git" ../ARMOR-WATCH
       - name: Make the Xcode project
         run: |
           brew install xcodegen
