@@ -10,6 +10,8 @@ All notable changes to this project are documented here.
 
 ### Changed
 
+- **The pictures of the app are taken again:** they showed earlier screens; they are the app on a simulator against a server started for the purpose, with no private data.
+
 - **The code files carry the header of authorship:** the name of the repository and the path of the file, the author with the mail and the licence, in the comment style of each language (comments only, no change of behaviour).
 
 - The name and e-mail of the author are now in the file headers and at the start of the README.
