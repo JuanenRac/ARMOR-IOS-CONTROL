@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.7] - Stricter version of live notices, more tests with coverage and authorship headers
+
 ### Fixed
 
 - **A live notice whose version is not a whole number is ignored:** the version was read with `int64Value`, which cut 1.5 to 1 and turned a huge number into the largest whole number; only a JSON whole number that fits in 64 bits is taken now (a decimal, a boolean or a number too large are ignored), with a regression test, as in the Android app. The count in the structure file is now 705. Written without a Mac, not built or run yet: the CI on macOS is the judge.
