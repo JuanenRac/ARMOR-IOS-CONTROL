@@ -108,7 +108,7 @@ extension Int {
     /// The whole number nearest towards zero, kept inside what an `Int` can hold; 0 for what is not a number. A server is never believed enough to stop the app.
     static func clamping(_ value: Double) -> Int {
         guard value.isFinite else { return 0 }
-        return Int(max(-9.0e15, min(9.0e15, value)))
+        return Int(Swift.max(-9.0e15, Swift.min(9.0e15, value)))
     }
 }
 
