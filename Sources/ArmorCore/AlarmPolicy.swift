@@ -139,20 +139,32 @@ public enum AlarmPolicy {
 public final class SeenEvents: @unchecked Sendable {
     private let lock = NSLock()
     private var newest: Int?
+    /// When the newest announced event happened: the numbers alone do not say which server they are of.
+    private var newestAt: String?
     public init(newest: Int? = nil) { self.newest = newest }
 
     public var last: Int? { lock.lock(); defer { lock.unlock() }; return newest }
 
+    /// Forgets the history that was followed (signing out): the next reading only records where the new one stands.
+    public func reset() { lock.lock(); newest = nil; newestAt = nil; lock.unlock() }
+
     /// The events not seen before, oldest first.
     public func fresh(_ events: [ArmorEvent]) -> [ArmorEvent] {
         lock.lock(); defer { lock.unlock() }
-        let top = events.map(\.id).max()
+        let last = events.max { $0.id < $1.id }
+        // another server numbers from 1 on its own: its history ends before the number kept, or has another event under that number
+        if let baseline = newest, let top = last?.id, top < baseline || events.contains(where: { $0.id == baseline && newestAt != nil && $0.at != newestAt }) {
+            newest = nil
+        }
         guard let baseline = newest else {
-            newest = top ?? 0
+            newest = last?.id ?? 0
+            newestAt = last?.at
             return []
         }
-        let unseen = events.filter { $0.id > baseline }.sorted { $0.id < $1.id }
-        if let top, top > baseline { newest = top }
+        // an event of an earlier day than the newest announced one is history, not news
+        let day = newestAt.map { String($0.prefix(10)) }
+        let unseen = events.filter { $0.id > baseline && (day == nil || String($0.at.prefix(10)) >= day!) }.sorted { $0.id < $1.id }
+        if let last, last.id > baseline { newest = last.id; newestAt = last.at }
         return unseen
     }
 }
