@@ -682,6 +682,16 @@
    "zh": "某个雷达节点的传感器被遮挡",
    "pt": "Os sensores de um nó radar estão tapados"
   },
+  "node_sensor_lost": {
+   "en": "A radar sensor of a node stopped answering",
+   "es": "Un sensor de radar de un nodo ha dejado de responder",
+   "de": "Ein Radarsensor eines Knotens antwortet nicht mehr",
+   "fr": "Un capteur radar d'un nœud ne répond plus",
+   "it": "Un sensore radar di un nodo non risponde più",
+   "ja": "ノードのレーダーセンサーが応答しなくなりました",
+   "zh": "某个节点的雷达传感器停止响应",
+   "pt": "Um sensor de radar de um nó deixou de responder"
+  },
   "node_wifi_jam": {
    "en": "A radar node suspects Wi-Fi jamming",
    "es": "Un nodo radar sospecha de un inhibidor de Wi-Fi",

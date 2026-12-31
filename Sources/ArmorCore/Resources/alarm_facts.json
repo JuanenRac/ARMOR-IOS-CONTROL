@@ -1244,6 +1244,16 @@
    "zh": "含义: 雷达传感器似乎被遮挡：探测范围比以前小得多。\n检查: 检查前方是否放了东西（纸箱、植物、油漆、遮盖物）或传感器是否被转动。被遮挡的传感器无法保护其区域；请清除遮挡并检查该区域。",
    "pt": "Significa: Um sensor de radar parece tapado ou bloqueado: vê muito menos do que antes.\nVerifique: Se foi colocado algo à frente (uma caixa, uma planta, tinta, uma cobertura) ou se o sensor foi rodado. Um sensor tapado deixa de proteger a sua zona; liberte-o e verifique a zona."
   },
+  "node_sensor_lost": {
+   "en": "Means: A radar sensor of the node stopped sending good data: the area it watches is not protected.\nCheck: Its cable and its power, then restart the node. If it keeps failing, replace the sensor.",
+   "es": "Significa: Un sensor de radar del nodo ha dejado de enviar datos válidos: la zona que vigila no está protegida.\nRevisa: Su cable y su alimentación, y reinicia el nodo. Si sigue fallando, cambia el sensor.",
+   "de": "Bedeutung: Ein Radarsensor des Knotens liefert keine gültigen Daten mehr: Sein Bereich ist nicht geschützt.\nPrüfen: Kabel und Stromversorgung, dann den Knoten neu starten. Bleibt der Fehler, den Sensor ersetzen.",
+   "fr": "Signification: Un capteur radar du nœud n'envoie plus de données valables : la zone qu'il surveille n'est pas protégée.\nÀ vérifier: Son câble et son alimentation, puis redémarrez le nœud. Si la panne persiste, remplacez le capteur.",
+   "it": "Significato: Un sensore radar del nodo non invia più dati validi: la zona che sorveglia non è protetta.\nControlla: Il cavo e l'alimentazione, poi riavvia il nodo. Se continua, sostituisci il sensore.",
+   "ja": "意味: ノードのレーダーセンサーから正しいデータが届かなくなりました。そのセンサーが見ているエリアは守られていません。\n確認: ケーブルと電源を確認し、ノードを再起動してください。直らない場合はセンサーを交換してください。",
+   "zh": "含义: 节点的某个雷达传感器不再发送有效数据：它监视的区域未受保护。\n检查: 检查它的线缆和供电，然后重启节点。如果仍然故障，请更换传感器。",
+   "pt": "Significa: Um sensor de radar do nó deixou de enviar dados válidos: a zona que vigia não está protegida.\nVerifique: O cabo e a alimentação, depois reinicie o nó. Se continuar a falhar, substitua o sensor."
+  },
   "node_wifi_jam": {
    "en": "Means: A node saw its Wi-Fi blocked in a way that looks like jamming.\nCheck: Whether several devices lost Wi-Fi at the same moment, and the cameras. Jamming can come before a break-in: check the doors and windows, and use a wired link if you have one.",
    "es": "Significa: Un nodo vio bloqueado su Wi-Fi de una forma que parece un inhibidor.\nRevisa: Si varios dispositivos perdieron el Wi-Fi a la vez, y las cámaras. Un inhibidor puede preceder a una entrada: revisa puertas y ventanas y usa un enlace por cable si lo tienes.",

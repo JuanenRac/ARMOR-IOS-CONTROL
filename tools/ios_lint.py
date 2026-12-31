@@ -141,6 +141,9 @@ def check_watch(problems: list[str]) -> None:
         watch_value = re.search(rf'{key}: "([^"]+)"', watch)
         if not phone_value or not watch_value or phone_value.group(1) != watch_value.group(1):
             problems.append(f"{key} of the watch app is not the one of the app of the phone")
+    # one build number, written once: the bundle takes the one of the settings
+    if set(re.findall(r'CFBundleVersion: "([^"]+)"', project)) != {"$(CURRENT_PROJECT_VERSION)"}:
+        problems.append("CFBundleVersion must be $(CURRENT_PROJECT_VERSION) in every target")
     marketing = {key: (re.search(rf'{key}: "([^"]+)"', watch) or [None, None])[1] for key in ("CFBundleShortVersionString", "MARKETING_VERSION")}
     if marketing["CFBundleShortVersionString"] is None or marketing["CFBundleShortVersionString"] != marketing["MARKETING_VERSION"]:
         problems.append("CFBundleShortVersionString and MARKETING_VERSION of the watch app differ")
