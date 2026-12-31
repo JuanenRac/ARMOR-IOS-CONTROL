@@ -12,6 +12,7 @@ and the secrets that must never be in the sources. The Swift tests of ArmorCore 
 from __future__ import annotations
 
 import json
+import os
 import re
 import sys
 from pathlib import Path
@@ -304,6 +305,10 @@ def server_paths_of_swift() -> set[str]:
 def check_contract(problems: list[str]) -> None:
     """Every path the app calls is a path the Android client calls too (the two clients speak the same contract), and the contract of COMMON knows it when the sibling is there."""
     android = ROOT.parent / "ARMOR-ANDROID-CONTROL" / "app/src/main/java/es/electrohobby3d/armor/network/ArmorApiClient.kt"
+    watch = ROOT.parent / "ARMOR-WATCH" / "armor.project.json"
+    # a run that says it compares against the other clients fails when one of them is not there, instead of passing having compared nothing
+    if os.environ.get("ARMOR_REQUIRE_CLIENTS") == "1":
+        problems.extend(f"{sibling.relative_to(ROOT.parent).parts[0]} is not next to this repository" for sibling in (android, watch) if not sibling.is_file())
     swift = server_paths_of_swift()
     if not swift:
         problems.append("no API paths found in ArmorApiClient.swift")
