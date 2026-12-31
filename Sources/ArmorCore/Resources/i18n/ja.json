@@ -1001,6 +1001,7 @@
  "Señal Wi-Fi débil": "Wi-Fi 信号が弱い",
  "El Bluetooth propio de un sensor está abierto": "センサー自体のBluetoothが開いています",
  "Los sensores del radar están tapados": "レーダーのセンサーが覆われています",
+ "Un sensor del radar ha dejado de responder": "レーダーのセンサーが応答しません",
  "Posible bloqueo de la Wi-Fi": "Wi-Fiが妨害されている可能性",
  "alimentación conectada": "電源投入",
  "pin de reinicio": "リセットピン",

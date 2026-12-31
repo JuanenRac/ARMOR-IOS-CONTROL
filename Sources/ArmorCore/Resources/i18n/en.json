@@ -1001,6 +1001,7 @@
  "Señal Wi-Fi débil": "Weak Wi-Fi signal",
  "El Bluetooth propio de un sensor está abierto": "A sensor's own Bluetooth is open",
  "Los sensores del radar están tapados": "The radar's sensors are covered",
+ "Un sensor del radar ha dejado de responder": "A radar sensor stopped answering",
  "Posible bloqueo de la Wi-Fi": "Possible Wi-Fi jamming",
  "alimentación conectada": "power switched on",
  "pin de reinicio": "reset pin",

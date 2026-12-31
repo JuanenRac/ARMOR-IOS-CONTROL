@@ -23,7 +23,7 @@ public struct NodeHealthView: Equatable, Sendable, Identifiable {
     public let brokerConnections: Int, lowStackTasks: Int
     public let lastError: String?
     public let restarts24h: Int
-    /// The codes of the warnings the server raised: "node_low_memory", "node_frequent_resets", "node_link_flapping", "node_weak_signal", and for a radar node "node_sensor_bluetooth_open", "node_radar_masked" and "node_wifi_jam".
+    /// The codes of the warnings the server raised: "node_low_memory", "node_frequent_resets", "node_link_flapping", "node_weak_signal", "node_sensor_lost", and for a radar node "node_sensor_bluetooth_open", "node_radar_masked" and "node_wifi_jam".
     public let warnings: [String]
     /// What the control of the node says: "running", "paused" or "standby" (empty when the server says nothing), and whether maintenance is on.
     public let controlState: String
@@ -108,6 +108,7 @@ public enum NodeHealthText {
         case "node_weak_signal": return t.tr("Señal Wi-Fi débil")
         case "node_sensor_bluetooth_open": return t.tr("El Bluetooth propio de un sensor está abierto")
         case "node_radar_masked": return t.tr("Los sensores del radar están tapados")
+        case "node_sensor_lost": return t.tr("Un sensor del radar ha dejado de responder")
         case "node_wifi_jam": return t.tr("Posible bloqueo de la Wi-Fi")
         default: return code
         }
