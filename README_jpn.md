@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 | 役割 | ARMOR-SERVER 用の iPhone オペレーター向けクライアント（ファミリー：Clients、親：ARMOR-SERVER） |
 | 技術 | Swift 5.9+ / SwiftUI, iOS 16+ |
 | テスト | 727 (`swift test`) |
-| 言語 | 8（言語ごとに 1425 フレーズ、`ios_lint.py` が検査） |
+| 言語 | 8（言語ごとに 1793 フレーズ、`ios_lint.py` が検査） |
 | 動作環境 | iOS 16+ の iPhone。テストは macOS または Linux で実行 |
 | 実機での確認 | iPhone や Apple Watch ではまだ実行していません。ルールは Linux でテスト済みで、アプリは模擬サーバーと模擬ウォッチを相手に動きます |
 | シミュレーション | 模擬サーバー（`SimulatedServer`）と模擬ウォッチ（`SimulatedWatch`）により、ハードウェアなしでアプリを端から端まで動かせます。シナリオテストが実際のコントローラーを駆動します |
@@ -196,7 +196,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | アラームポリシーとアラームコード |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太陽光、バッテリー、電力網、クライアントの呼び出し |
 
-727 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 120、8 言語の 1425 フレーズ、サーバーパス 81。実機で動くテストはありません。
+727 件のテストは実サーバーのデータで動きます。`tools/ios_lint.py` は Mac なしで通ります：Swift ファイル 133、8 言語の 1793 フレーズ、サーバーパス 86。実機で動くテストはありません。
 
 ## 🏗️ ビルドとリリース
 

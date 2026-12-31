@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 | 角色 | ARMOR-SERVER 的 iPhone 操作客户端（家族：Clients，上级：ARMOR-SERVER） |
 | 技术栈 | Swift 5.9+ / SwiftUI, iOS 16+ |
 | 测试 | 727 (`swift test`) |
-| 语言 | 8（每种语言 1425 条短语，由 `ios_lint.py` 检查） |
+| 语言 | 8（每种语言 1793 条短语，由 `ios_lint.py` 检查） |
 | 运行位置 | iOS 16+ 的 iPhone；测试在 macOS 或 Linux 上运行 |
 | 真实硬件 | 尚未在 iPhone 或 Apple Watch 上运行；规则在 Linux 上测试，应用对模拟服务器和模拟手表运行 |
 | 模拟 | 模拟服务器（`SimulatedServer`）和模拟手表（`SimulatedWatch`）让应用无需硬件即可端到端运行；场景测试驱动真实的控制器 |
@@ -196,7 +196,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | 报警策略和报警代码 |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | 太阳能、电池、电网和客户端调用 |
 
-这 727 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：120 个 Swift 文件、8 种语言的 1425 条短语、81 条服务器路径。没有任何测试在真机上运行。
+这 727 个测试使用真实服务器的数据。`tools/ios_lint.py` 无需 Mac 即可通过：133 个 Swift 文件、8 种语言的 1793 条短语、86 条服务器路径。没有任何测试在真机上运行。
 
 ## 🏗️ 构建与发布
 

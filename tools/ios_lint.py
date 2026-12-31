@@ -315,8 +315,9 @@ def check_contract(problems: list[str]) -> None:
         return
     if android.is_file():
         known = set()
-        for match in re.finditer(r'"(/api/v1/[^"?]*)', android.read_text(encoding="utf-8")):
-            known.add(re.sub(r"\$\{[^}]*\}", "{}", match.group(1)).rstrip("/"))
+        # the placeholders go first: one may hold quotes of its own, such as ${if (start) "start" else "stop"}
+        for match in re.finditer(r'"(/api/v1/[^"?]*)', re.sub(r"\$\{[^{}\n]*\}", "{}", android.read_text(encoding="utf-8"))):
+            known.add(match.group(1).rstrip("/"))
         for path in sorted(swift):
             if path.rstrip("/") not in known:
                 problems.append(f"the app calls {path}, which the Android client does not")

@@ -48,7 +48,7 @@ GPL-3.0-or-later - see LICENSE
 | Rôle | Client opérateur iPhone pour ARMOR-SERVER (famille : Clients, parent : ARMOR-SERVER) |
 | Technologie | Swift 5.9+ / SwiftUI, iOS 16+ |
 | Tests | 727 (`swift test`) |
-| Langues | 8 (1425 phrases par langue, vérifiées par `ios_lint.py`) |
+| Langues | 8 (1793 phrases par langue, vérifiées par `ios_lint.py`) |
 | Fonctionne sur | Un iPhone avec iOS 16+ ; les tests tournent sous macOS ou Linux |
 | Sur matériel réel | Pas encore exécuté sur un iPhone ni sur une Apple Watch ; les règles sont testées sous Linux et l'app fonctionne face à un serveur et une montre simulés |
 | Simulation | Un serveur simulé (`SimulatedServer`) et une montre simulée (`SimulatedWatch`) font fonctionner l'app de bout en bout sans matériel ; des tests de scénarios pilotent le vrai contrôleur |
@@ -196,7 +196,7 @@ python -I tools/armor_ci_validate.py
 | `PolicyTests.swift`, `AlarmCodesTests.swift`, `AlarmFactsTests.swift` | 6 + 4 + 7 | La politique d'alarme et les codes d'alarme |
 | `SolarTests.swift`, `BatteryTests.swift`, `ElectricalTests.swift`, `ScreenPollingTests.swift`, `EquipmentClientTests.swift`, `AlarmRouteTests.swift`, `NetworkTests.swift`, `WeatherTests.swift`, `ServicesSecurityTests.swift` | 14 + 10 + 5 + 3 + 10 + 2 + 9 + 11 + 8 | Solaire, batteries, réseau électrique et appels du client |
 
-Les 727 tests utilisent des données d'un vrai serveur. `tools/ios_lint.py` réussit sans Mac : 120 fichiers Swift, 1425 phrases en 8 langues, 81 chemins du serveur. Aucun test ne tourne sur un appareil.
+Les 727 tests utilisent des données d'un vrai serveur. `tools/ios_lint.py` réussit sans Mac : 133 fichiers Swift, 1793 phrases en 8 langues, 86 chemins du serveur. Aucun test ne tourne sur un appareil.
 
 ## 🏗️ Compilation et publication
 
