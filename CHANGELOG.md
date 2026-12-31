@@ -4,6 +4,10 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- README: the app calls 86 paths of the server, not 81.
+
 ## [0.1.9] - Honest screens, notices with the app closed and no password kept
 
 ### Added

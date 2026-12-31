@@ -134,7 +134,7 @@ Die Berechtigungstexte (Face ID, lokales Netzwerk, Bluetooth, Kamera, Mikrofon u
 
 ## 🔌 Schnittstellen
 
-Er ist ein Client: Er ruft 81 Pfade von ARMOR-SERVER auf (`tools/ios_lint.py` zählt sie und prüft, dass auch der Android-Client sie aufruft) und zerlegt den MJPEG-Strom der Kameras mit eigenem Parser (`MjpegParser.swift`).
+Er ist ein Client: Er ruft 86 Pfade von ARMOR-SERVER auf (`tools/ios_lint.py` zählt sie und prüft, dass auch der Android-Client sie aufruft) und zerlegt den MJPEG-Strom der Kameras mit eigenem Parser (`MjpegParser.swift`).
 
 | Teil | Was sie festlegt |
 |---|---|

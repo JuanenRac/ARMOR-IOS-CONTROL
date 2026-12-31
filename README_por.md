@@ -134,7 +134,7 @@ Os textos de permissões (Face ID, rede local, Bluetooth, câmara, microfone e l
 
 ## 🔌 Interfaces
 
-É um cliente: chama 81 caminhos do ARMOR-SERVER (o `tools/ios_lint.py` conta-os e verifica que o cliente Android também os chama) e corta o fluxo MJPEG das câmaras com um analisador próprio (`MjpegParser.swift`).
+É um cliente: chama 86 caminhos do ARMOR-SERVER (o `tools/ios_lint.py` conta-os e verifica que o cliente Android também os chama) e corta o fluxo MJPEG das câmaras com um analisador próprio (`MjpegParser.swift`).
 
 | Parte | O que define |
 |---|---|

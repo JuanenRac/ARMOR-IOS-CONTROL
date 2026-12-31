@@ -134,7 +134,7 @@ I testi dei permessi (Face ID, rete locale, Bluetooth, fotocamera, microfono e p
 
 ## 🔌 Interfacce
 
-È un client: chiama 81 percorsi di ARMOR-SERVER (`tools/ios_lint.py` li conta e verifica che li chiami anche il client Android) e taglia il flusso MJPEG delle telecamere con un parser proprio (`MjpegParser.swift`).
+È un client: chiama 86 percorsi di ARMOR-SERVER (`tools/ios_lint.py` li conta e verifica che li chiami anche il client Android) e taglia il flusso MJPEG delle telecamere con un parser proprio (`MjpegParser.swift`).
 
 | Parte | Cosa imposta |
 |---|---|
