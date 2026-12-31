@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.8] - The watch hears the answer and notices are kept
+
 ### Added
 
 - **The Apple Watch is told what happened with its confirmation:** done or not done. It needs a watch app that shows it.
