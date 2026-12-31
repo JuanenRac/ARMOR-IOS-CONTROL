@@ -1752,5 +1752,15 @@
  "El del servidor (%s)": "Wie der Server (%s)",
  "No se pudo guardar el nivel de aviso.": "Die Meldestufe konnte nicht gespeichert werden.",
  "Estado desconocido (%s)": "Unbekannter Zustand (%s)",
- "Problema desconocido (%s).": "Unbekanntes Problem (%s)."
+ "Problema desconocido (%s).": "Unbekanntes Problem (%s).",
+ "Dar una orden del modo de servicio": "Einen Befehl des Servicemodus geben",
+ "Olvidar el nodo %s": "Den Knoten %s vergessen",
+ "Confiar en este teléfono": "Diesem Telefon vertrauen",
+ "Tomar una foto con %s": "Ein Foto mit %s aufnehmen",
+ "Armar en modo %s": "Im Modus %s scharf schalten",
+ "Confirmar una alarma": "Einen Alarm bestätigen",
+ "Cambiar la marca de falsa alarma": "Die Fehlalarm-Markierung ändern",
+ "Confirmar todas las alarmas": "Alle Alarme bestätigen",
+ "Abrir el panel de %s": "Die Seite von %s öffnen",
+ "En espera: %s": "Wartet: %s"
 }

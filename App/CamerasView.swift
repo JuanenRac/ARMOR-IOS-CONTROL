@@ -136,7 +136,7 @@ struct CameraDetail: View {
 
     private func snapshot() async {
         guard let origin = model.activeOrigin else { return }
-        await model.order(model.tr("Foto guardada.")) { _ in try await model.controller.api.snapshot(origin, cameraId: camera.serverId) }
+        await model.order(model.tr("Foto guardada."), waiting: model.trf("Tomar una foto con %s", camera.name)) { _ in try await model.controller.api.snapshot(origin, cameraId: camera.serverId) }
     }
 
     private func ptz(_ command: String) async {

@@ -192,12 +192,12 @@ struct HomeView: View {
     }
 
     private func arm() async {
-        await model.order(model.tr("Armar el sistema")) { asker in try await model.controller.arm(asker: asker) }
+        await model.order(model.tr("Armar el sistema"), waiting: model.tr("Armar el sistema")) { asker in try await model.controller.arm(asker: asker) }
     }
 
     private func disarm() async {
         let typed = pin.isEmpty ? nil : pin
         pin = ""
-        await model.order(model.tr("Desarmar el sistema")) { asker in try await model.controller.disarm(pin: typed, asker: asker) }
+        await model.order(model.tr("Desarmar el sistema"), waiting: model.tr("Desarmar el sistema")) { asker in try await model.controller.disarm(pin: typed, asker: asker) }
     }
 }

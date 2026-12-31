@@ -1752,5 +1752,15 @@
  "El del servidor (%s)": "Comme le serveur (%s)",
  "No se pudo guardar el nivel de aviso.": "Le niveau d'avis n'a pas pu être enregistré.",
  "Estado desconocido (%s)": "État inconnu (%s)",
- "Problema desconocido (%s).": "Problème inconnu (%s)."
+ "Problema desconocido (%s).": "Problème inconnu (%s).",
+ "Dar una orden del modo de servicio": "Donner un ordre du mode de service",
+ "Olvidar el nodo %s": "Oublier le nœud %s",
+ "Confiar en este teléfono": "Faire confiance à ce téléphone",
+ "Tomar una foto con %s": "Prendre une photo avec %s",
+ "Armar en modo %s": "Armer en mode %s",
+ "Confirmar una alarma": "Confirmer une alarme",
+ "Cambiar la marca de falsa alarma": "Modifier la marque de fausse alarme",
+ "Confirmar todas las alarmas": "Confirmer toutes les alarmes",
+ "Abrir el panel de %s": "Ouvrir le panneau de %s",
+ "En espera: %s": "En attente : %s"
 }

@@ -40,7 +40,7 @@ struct NodesView: View {
 
     /// Opens the panel of a node through the server.
     @MainActor private func openViaServer(_ id: String) async {
-        await model.order { asker in
+        await model.order(waiting: model.trf("Abrir el panel de %s", id)) { asker in
             if let panel = try await model.controller.nodePanel(id, asker: asker) { opened = OpenedPanel(address: panel.address, first: panel.first) }
         }
     }
@@ -49,7 +49,7 @@ struct NodesView: View {
     private func forget(_ id: String) async {
         guard let origin = model.activeOrigin else { return }
         let api = model.controller.api
-        await model.order(model.tr("Nodo olvidado")) { asker in
+        await model.order(model.tr("Nodo olvidado"), waiting: model.trf("Olvidar el nodo %s", id)) { asker in
             try await model.controller.guarded(reason: model.tr("Olvidar nodo"), needs: CapabilityAction.administer, asker: asker) { _ in try await api.forgetNode(origin, id: id) }
         }
         await health.load(model: model)

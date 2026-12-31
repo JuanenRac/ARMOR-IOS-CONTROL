@@ -65,6 +65,7 @@ struct ElevationSheet: View {
     var body: some View {
         NavigationStack {
             Form {
+                if !request.order.isEmpty { Section { Text(model.trf("En espera: %s", request.order)).font(.headline) } }
                 Section(footer: Text(model.tr("Estás usando el servidor desde fuera de casa y esta acción es crítica. Escribe tu contraseña de nuevo (o un código de la aplicación) para continuar."))) {
                     SecretField(model.tr("Tu contraseña (para confirmar que eres tú)"), text: $password)
                     TextField(model.tr("o código de la aplicación"), text: $code).keyboardType(.numberPad)

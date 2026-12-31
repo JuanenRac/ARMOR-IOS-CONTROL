@@ -105,6 +105,19 @@ final class WatchRelayTests: XCTestCase {
         XCTAssertFalse(WatchRelay.enabled(store))
     }
 
+    func testTheWatchIsToldWhetherItsConfirmationWasCarriedOut() throws {
+        func object(_ text: String) -> [String: Any] { (try? JSONSerialization.jsonObject(with: Data(text.utf8)) as? [String: Any]) ?? [:] }
+        let done = WatchRelay.answers("al-1", done: true).map(object)
+        XCTAssertEqual(done.map { $0["type"] as? String }, ["alert_result", "alert_clear"])
+        XCTAssertEqual(done.first?["done"] as? Bool, true)
+        XCTAssertEqual(done.first?["alertId"] as? String, "al-1")
+        let failed = WatchRelay.answers("al-1", done: false).map(object)
+        XCTAssertEqual(failed.map { $0["type"] as? String }, ["alert_result"])
+        XCTAssertEqual(failed.first?["done"] as? Bool, false)
+        let types = try XCTUnwrap(try contract()["types"] as? [String: [String]])
+        XCTAssertTrue(types["toWatch"]?.contains("alert_result") == true)
+    }
+
     // The contract of the watch (docs/watch_alert_contract.json) is one file kept identically in ARMOR-WATCH, here and in the Android app: the phone's side is held to its limits and examples.
     private func contract() throws -> [String: Any] {
         var folder = URL(fileURLWithPath: #filePath)

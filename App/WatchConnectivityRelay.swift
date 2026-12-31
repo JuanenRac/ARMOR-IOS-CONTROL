@@ -45,16 +45,18 @@ final class WatchConnectivityRelay: NSObject, WatchTransport, WCSessionDelegate 
 
     func sessionDidDeactivate(_ session: WCSession) { session.activate() }
 
-    /// The confirmation of the watch: a request, acted on only for an alert the phone sent a moment ago, once, with the session the phone keeps; then the watch is told the alert is over.
+    /// The confirmation of the watch: a request, acted on only for an alert the phone sent a moment ago, once, with the session the phone keeps; then the watch is told what happened.
     func session(_ session: WCSession, didReceiveMessage message: [String: Any]) {
-        guard message["path"] as? String == WatchRelay.pathToPhone, let text = message["text"] as? String,
-              let found = WatchRelay.alarmToAcknowledge(enabled: isEnabled, text: text) else { return }
+        guard isEnabled, message["path"] as? String == WatchRelay.pathToPhone, let text = message["text"] as? String, let asked = WatchRelay.parseAck(text) else { return }
+        // an alert this phone did not send, one that expired or one already used is answered as not done too: the watch is waiting
+        let found = WatchRelay.alarmToAcknowledge(enabled: true, text: text)
         Task {
-            if await acknowledge?(found.alarmId) == true {
-                send(path: WatchRelay.pathToWatch, payload: WatchRelay.clearMessage(found.alertId))
-            } else {
-                WatchRelay.sent.remember(alertId: found.alertId, alarmId: found.alarmId, ttlSeconds: WatchRelay.otherTtlSeconds)   // the server did not take it: the watch may ask again
+            var done = false
+            if let found {
+                done = await acknowledge?(found.alarmId) == true
+                if !done { WatchRelay.sent.remember(alertId: found.alertId, alarmId: found.alarmId, ttlSeconds: WatchRelay.otherTtlSeconds) }   // not taken: the watch may ask again
             }
+            for answer in WatchRelay.answers(asked, done: done) { send(path: WatchRelay.pathToWatch, payload: answer) }
         }
     }
 }

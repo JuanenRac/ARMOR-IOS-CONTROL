@@ -21,7 +21,7 @@ struct AlarmBannerView: View {
                 Button(model.tr("Cerrar")) { onClose(banner.key) }
                 Button(model.tr("Ver alarmas")) { model.selectedTab = .alarms }
                 if model.state.facts.can(CapabilityAction.acknowledge) {
-                    Button(model.tr("Confirmar")) { Task { await model.order { _ in try await model.controller.acknowledge(banner.alarm.id) } } }.buttonStyle(.borderedProminent)
+                    Button(model.tr("Confirmar")) { Task { await model.order(waiting: model.tr("Confirmar una alarma")) { _ in try await model.controller.acknowledge(banner.alarm.id) } } }.buttonStyle(.borderedProminent)
                 }
             }.buttonStyle(.bordered).tint(colour).font(.caption)
         }

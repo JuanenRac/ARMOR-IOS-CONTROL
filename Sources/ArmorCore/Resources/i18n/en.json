@@ -1752,5 +1752,15 @@
  "El del servidor (%s)": "Same as the server (%s)",
  "No se pudo guardar el nivel de aviso.": "The notice level could not be saved.",
  "Estado desconocido (%s)": "Unknown state (%s)",
- "Problema desconocido (%s).": "Unknown problem (%s)."
+ "Problema desconocido (%s).": "Unknown problem (%s).",
+ "Dar una orden del modo de servicio": "Give an order of the service mode",
+ "Olvidar el nodo %s": "Forget the node %s",
+ "Confiar en este teléfono": "Trust this phone",
+ "Tomar una foto con %s": "Take a picture with %s",
+ "Armar en modo %s": "Arm in %s mode",
+ "Confirmar una alarma": "Acknowledge an alarm",
+ "Cambiar la marca de falsa alarma": "Change the false-alarm mark",
+ "Confirmar todas las alarmas": "Acknowledge all the alarms",
+ "Abrir el panel de %s": "Open the panel of %s",
+ "En espera: %s": "Waiting: %s"
 }

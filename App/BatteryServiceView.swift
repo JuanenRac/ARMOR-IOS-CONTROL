@@ -78,7 +78,7 @@ final class BatteryServiceScreenState: ObservableObject {
         } catch let error as ArmorApiError where error.isElevationRequired {
             let answer = ServiceAnswer()
             let carried = OrderBody(body)
-            await model.order { asker in
+            await model.order(waiting: model.tr("Dar una orden del modo de servicio")) { asker in
                 do {
                     try await model.controller.guarded(reason: translator.tr("Modo mantenimiento de baterías"), needs: CapabilityAction.operate, asker: asker) { origin in
                         answer.order = try await api.serviceOrder(origin, body: carried.value)

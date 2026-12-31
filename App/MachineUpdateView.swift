@@ -79,7 +79,7 @@ final class MachineUpdateScreenState: ObservableObject {
             catch let error as ArmorApiError where error.isElevationRequired { /* asked below */ }
             catch { message = MachineUpdateText.errorText(error, translator); return }
         }
-        await model.order { asker in
+        await model.order(waiting: reason) { asker in
             do {
                 try await model.controller.guarded(reason: reason, needs: CapabilityAction.administer, asker: asker) { origin in try await call(origin) }
             } catch let error as ArmorApiError {

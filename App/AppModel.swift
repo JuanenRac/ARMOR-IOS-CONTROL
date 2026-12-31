@@ -73,7 +73,9 @@ final class AppModel: ObservableObject {
     final class ElevationRequest: Identifiable {
         let id = UUID()
         let continuation: CheckedContinuation<(password: String, code: String)?, Never>
-        init(_ continuation: CheckedContinuation<(password: String, code: String)?, Never>) { self.continuation = continuation }
+        /// What is waiting for the proof, in the words of the person; the sheet says it.
+        let order: String
+        init(_ continuation: CheckedContinuation<(password: String, code: String)?, Never>, order: String = "") { self.continuation = continuation; self.order = order }
     }
 
     init() {
@@ -601,12 +603,12 @@ final class AppModel: ObservableObject {
 
     /// Runs an order of the controller, with the proof of identity asked on a screen if the server wants it, and the result said in words.
     @discardableResult
-    func order(_ done: String? = nil, _ action: @escaping (@escaping ElevationAsker) async throws -> Void) async -> Bool {
+    func order(_ done: String? = nil, waiting: String, _ action: @escaping (@escaping ElevationAsker) async throws -> Void) async -> Bool {
         busy = true; defer { busy = false }
         let asker: ElevationAsker = { [weak self] in
             guard let self else { return nil }
             return await withCheckedContinuation { continuation in
-                Task { @MainActor in self.pendingElevation = ElevationRequest(continuation) }
+                Task { @MainActor in self.pendingElevation = ElevationRequest(continuation, order: waiting) }
             }
         }
         do {
@@ -632,7 +634,7 @@ final class AppModel: ObservableObject {
     func armInMode(_ mode: String, pin: String?, confirmUnassigned: Bool) async -> String? {
         final class Refusal: @unchecked Sendable { var code: String? }
         let refusal = Refusal()
-        let done = await order(nil) { asker in
+        let done = await order(nil, waiting: trf("Armar en modo %s", ArmingText.name(mode, translator))) { asker in
             do { try await self.controller.armInMode(mode, pin: pin, confirmUnassigned: confirmUnassigned, asker: asker) }
             catch let error as ArmorApiError where ArmingText.isAskable(error.code) { refusal.code = error.code }
         }
@@ -715,10 +717,11 @@ final class AppModel: ObservableObject {
         trustedSettings.enabled = on
         trustedOn = on
         if !on { await controller.untrustThisPhone(); return }
+        let waiting = tr("Confiar en este teléfono")
         let asker: ElevationAsker = { [weak self] in
             guard let self else { return nil }
             return await withCheckedContinuation { continuation in
-                Task { @MainActor in self.pendingElevation = ElevationRequest(continuation) }
+                Task { @MainActor in self.pendingElevation = ElevationRequest(continuation, order: waiting) }
             }
         }
         switch await controller.trustThisPhone(asker: asker) {

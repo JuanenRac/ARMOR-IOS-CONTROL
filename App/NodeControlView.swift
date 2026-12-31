@@ -49,7 +49,7 @@ final class NodeControlState: ObservableObject {
         let started = Started()
         let api = model.controller.api
         let translator = model.translator
-        let ok = await model.order { asker in
+        let ok = await model.order(waiting: reason) { asker in
             do {
                 try await model.controller.guarded(reason: reason, needs: CapabilityAction.administer, asker: asker) { origin in started.value = try await call(api, origin) }
             } catch let error as ArmorApiError {
