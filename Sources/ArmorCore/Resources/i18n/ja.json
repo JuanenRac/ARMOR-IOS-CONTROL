@@ -1752,5 +1752,16 @@
  "El del servidor (%s)": "サーバーと同じ（%s）",
  "No se pudo guardar el nivel de aviso.": "通知レベルを保存できませんでした。",
  "Estado desconocido (%s)": "不明な状態（%s）",
- "Problema desconocido (%s).": "不明な問題（%s）。"
+ "Problema desconocido (%s).": "不明な問題（%s）。",
+ "Dar una orden del modo de servicio": "サービスモードの指示を出す",
+ "Olvidar el nodo %s": "ノード %s を削除",
+ "Confiar en este teléfono": "この端末を信頼する",
+ "Tomar una foto con %s": "%s で写真を撮る",
+ "Armar en modo %s": "%s モードで警戒開始",
+ "Confirmar una alarma": "アラームの確認",
+ "Cambiar la marca de falsa alarma": "誤報マークの変更",
+ "Confirmar todas las alarmas": "すべてのアラームを確認",
+ "Abrir el panel de %s": "%s のパネルを開く",
+ "En espera: %s": "保留中: %s",
+ "Silenciar la sirena de %s": "%s のサイレンを止める"
 }

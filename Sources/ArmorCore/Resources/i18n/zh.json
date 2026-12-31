@@ -1752,5 +1752,16 @@
  "El del servidor (%s)": "与服务器相同（%s）",
  "No se pudo guardar el nivel de aviso.": "无法保存通知级别。",
  "Estado desconocido (%s)": "未知状态（%s）",
- "Problema desconocido (%s).": "未知问题（%s）。"
+ "Problema desconocido (%s).": "未知问题（%s）。",
+ "Dar una orden del modo de servicio": "下达维护模式指令",
+ "Olvidar el nodo %s": "忘记节点 %s",
+ "Confiar en este teléfono": "信任此手机",
+ "Tomar una foto con %s": "用 %s 拍照",
+ "Armar en modo %s": "以%s模式布防",
+ "Confirmar una alarma": "确认一个警报",
+ "Cambiar la marca de falsa alarma": "更改误报标记",
+ "Confirmar todas las alarmas": "确认所有警报",
+ "Abrir el panel de %s": "打开 %s 的面板",
+ "En espera: %s": "待执行：%s",
+ "Silenciar la sirena de %s": "关闭 %s 的警报器"
 }

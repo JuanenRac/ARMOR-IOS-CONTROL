@@ -225,7 +225,7 @@ struct DevicesView: View {
     }
 
     private func send(_ device: SiteDevice, _ command: String, _ confirmed: Bool) async {
-        await model.order { asker in try await model.controller.command(device: device, command: command, confirmed: confirmed, asker: asker) }
+        await model.order(waiting: model.trf("Ordenar a %s", device.name)) { asker in try await model.controller.command(device: device, command: command, confirmed: confirmed, asker: asker) }
         await load()
     }
 }

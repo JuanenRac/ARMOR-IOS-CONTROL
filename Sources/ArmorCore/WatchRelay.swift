@@ -90,6 +90,12 @@ public enum WatchRelay {
 
     public static func clearMessage(_ alertId: String) -> String { json(["type": "alert_clear", "protocolVersion": protocolVersion, "alertId": alertId]) }
 
+    /// What became of a confirmation of the watch: true, the server took it; false, it was not carried out.
+    public static func resultMessage(_ alertId: String, done: Bool) -> String { json(["type": "alert_result", "protocolVersion": protocolVersion, "alertId": alertId, "done": done]) }
+
+    /// What the watch is told after a confirmation, in order: the outcome, and after a success that the alert is over.
+    public static func answers(_ alertId: String, done: Bool) -> [String] { done ? [resultMessage(alertId, done: true), clearMessage(alertId)] : [resultMessage(alertId, done: false)] }
+
     /// The start of a text that fits in `max` UTF-16 units, the way the watch counts them (an emoji takes two or more), without cutting a character in half.
     static func clipped(_ text: String, _ max: Int) -> String {
         var out = ""

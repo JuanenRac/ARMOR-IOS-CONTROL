@@ -53,14 +53,14 @@ struct ActiveAlarms: View {
                     HStack {
                         Button(model.tr("Detalles")) { detail = alarm }.accessibilityHint(model.tr("Ver detalles de la alarma"))
                         if !alarm.acknowledged, model.state.facts.can(CapabilityAction.acknowledge) {
-                            Button(model.tr("Confirmar")) { Task { await model.order { _ in try await model.controller.acknowledge(alarm.id) } } }
+                            Button(model.tr("Confirmar")) { Task { await model.order(waiting: model.tr("Confirmar una alarma")) { _ in try await model.controller.acknowledge(alarm.id) } } }
                         }
                     }.buttonStyle(.bordered).tint(Theme.accent)
                 }
                 .listRowBackground(Theme.surface)
             }
             if model.state.unconfirmedAlarms > 1, model.state.facts.can(CapabilityAction.acknowledge) {
-                Button(model.tr("Confirmar todas")) { Task { await model.order { _ in try await model.controller.acknowledgeAll() } } }
+                Button(model.tr("Confirmar todas")) { Task { await model.order(waiting: model.tr("Confirmar todas las alarmas")) { _ in try await model.controller.acknowledgeAll() } } }
             }
             if !model.state.recent.isEmpty {
                 Section(model.tr("Alarmas confirmadas")) {
@@ -148,7 +148,7 @@ struct PanelsList: View {
     private func open(_ panel: AlarmPanelView, _ what: String) { pin = ""; action = what; target = panel }
 
     private func arm(_ panel: AlarmPanelView, _ mode: String) async {
-        await model.order(model.trf("%s: orden de armar enviada", panel.nodeId)) { asker in try await model.controller.armPanel(panel.nodeId, mode: mode, force: false, profile: nil, asker: asker) }
+        await model.order(model.trf("%s: orden de armar enviada", panel.nodeId), waiting: model.trf("Armar %s", panel.nodeId)) { asker in try await model.controller.armPanel(panel.nodeId, mode: mode, force: false, profile: nil, asker: asker) }
     }
 
     private func send() async {
@@ -156,9 +156,9 @@ struct PanelsList: View {
         let typed = pin.isEmpty ? nil : pin
         target = nil; pin = ""
         if action == "silence" {
-            await model.order(nil) { asker in try await model.controller.silencePanel(panel.nodeId, pin: typed, asker: asker) }
+            await model.order(nil, waiting: model.trf("Silenciar la sirena de %s", panel.nodeId)) { asker in try await model.controller.silencePanel(panel.nodeId, pin: typed, asker: asker) }
         } else {
-            await model.order(model.trf("%s: orden de desarmar enviada", panel.nodeId)) { asker in try await model.controller.disarmPanel(panel.nodeId, pin: typed, asker: asker) }
+            await model.order(model.trf("%s: orden de desarmar enviada", panel.nodeId), waiting: model.trf("Desarmar %s", panel.nodeId)) { asker in try await model.controller.disarmPanel(panel.nodeId, pin: typed, asker: asker) }
         }
     }
 }

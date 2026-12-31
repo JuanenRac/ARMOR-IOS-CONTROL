@@ -13,7 +13,8 @@
     "titleMax": 60,
     "textMax": 160,
     "ttlSeconds": [5, 600],
-    "pendingMax": 8
+    "pendingMax": 8,
+    "resultShownSeconds": 30
   },
   "settings": {
     "bindSender": {
@@ -24,7 +25,7 @@
     }
   },
   "types": {
-    "toWatch": ["relay", "alert", "alert_clear", "solar"],
+    "toWatch": ["relay", "alert", "alert_clear", "alert_result", "solar"],
     "toPhone": ["alert_ack"]
   },
   "valid": [
@@ -35,6 +36,8 @@
     {"type": "alert", "protocolVersion": 1, "alertId": "w", "severity": "warning", "title": "Camera", "text": "A camera stopped answering.", "needsAck": false, "ttlSeconds": 600},
     {"type": "alert_clear", "protocolVersion": 1, "alertId": "al-001"},
     {"type": "alert_ack", "protocolVersion": 1, "alertId": "al-001"},
+    {"type": "alert_result", "protocolVersion": 1, "alertId": "al-001", "done": true},
+    {"type": "alert_result", "protocolVersion": 1, "alertId": "al-001", "done": false},
     {"type": "solar", "protocolVersion": 1, "title": "House fed from", "text": "Solar\nPV total 1.2 kW\nBattery 81 %", "ttlSeconds": 600}
   ],
   "invalid": [
@@ -51,6 +54,9 @@
     {"why": "alert id with a space", "type": "alert_clear", "protocolVersion": 1, "alertId": "a b"},
     {"why": "alert id over 64 characters", "type": "alert_clear", "protocolVersion": 1, "alertId": {"repeat": "a", "count": 65}},
     {"why": "acknowledgement without an id", "type": "alert_ack", "protocolVersion": 1},
+    {"why": "result without an outcome", "type": "alert_result", "protocolVersion": 1, "alertId": "a"},
+    {"why": "result outcome as a text", "type": "alert_result", "protocolVersion": 1, "alertId": "a", "done": "true"},
+    {"why": "result without an id", "type": "alert_result", "protocolVersion": 1, "done": true},
     {"why": "unknown severity", "type": "alert", "protocolVersion": 1, "alertId": "a", "severity": "panic", "title": "t", "text": "x", "needsAck": true, "ttlSeconds": 60},
     {"why": "blank title", "type": "alert", "protocolVersion": 1, "alertId": "a", "severity": "info", "title": "  ", "text": "x", "needsAck": false, "ttlSeconds": 60},
     {"why": "title over 60 characters", "type": "alert", "protocolVersion": 1, "alertId": "a", "severity": "info", "title": {"repeat": "t", "count": 61}, "text": "x", "needsAck": false, "ttlSeconds": 60},

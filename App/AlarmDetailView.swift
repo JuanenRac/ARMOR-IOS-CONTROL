@@ -71,7 +71,7 @@ struct AlarmDetailView: View {
     private func mark(_ value: Bool?) {
         let done = value == nil ? model.tr("Marca de falsa alarma quitada") : model.tr("Marcada como falsa alarma")
         Task {
-            if await model.order(done, { _ in try await model.controller.markFalseAlarm(alarm.id, value: value) }) {
+            if await model.order(done, waiting: model.tr("Cambiar la marca de falsa alarma"), { _ in try await model.controller.markFalseAlarm(alarm.id, value: value) }) {
                 await model.refresh()
                 dismiss()
             }

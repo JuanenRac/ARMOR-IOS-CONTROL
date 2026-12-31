@@ -4,6 +4,11 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **The Apple Watch is told what happened with its confirmation:** done or not done. It needs a watch app that shows it.
+- **The proof-of-identity sheet says which order is waiting,** in the eight languages.
+
 ### Fixed
 
 - **A new notice is not lost while an order is going out;** it is handed over by the next reading.
