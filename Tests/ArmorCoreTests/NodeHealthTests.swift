@@ -57,7 +57,7 @@ final class NodeHealthTests: XCTestCase {
     func testTheWordingIsPlainSpanishAndNeverShowsACode() {
         for family in ["radar", "solar", "electrical", "alarm", "hmi"] { XCTAssertNotEqual(family, NodeHealthText.family(family, t)) }
         for status in ["ok", "warning", "stale"] { XCTAssertNotEqual(status, NodeHealthText.status(status, t)) }
-        for code in ["node_low_memory", "node_frequent_resets", "node_link_flapping", "node_weak_signal", "node_sensor_bluetooth_open", "node_radar_masked", "node_wifi_jam"] {
+        for code in ["node_low_memory", "node_frequent_resets", "node_link_flapping", "node_weak_signal", "node_sensor_lost", "node_sensor_bluetooth_open", "node_radar_masked", "node_wifi_jam"] {
             XCTAssertNotEqual(code, NodeHealthText.warning(code, t))
         }
         for reason in ["power_on", "external", "software", "panic", "int_wdt", "task_wdt", "other_wdt", "deep_sleep", "brownout", "sdio", "usb", "jtag", "efuse", "power_glitch", "cpu_lockup"] {
