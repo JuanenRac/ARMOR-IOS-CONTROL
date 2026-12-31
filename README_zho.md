@@ -134,7 +134,7 @@ ARMOR-IOS-CONTROL 是 iPhone 通往同一个 [ARMOR-SERVER](https://github.com/J
 
 ## 🔌 接口
 
-它是客户端：调用 ARMOR-SERVER 的 81 条路径（`tools/ios_lint.py` 会统计并检查 Android 客户端也调用它们），并用自己的解析器切分摄像头的 MJPEG 流（`MjpegParser.swift`）。
+它是客户端：调用 ARMOR-SERVER 的 86 条路径（`tools/ios_lint.py` 会统计并检查 Android 客户端也调用它们），并用自己的解析器切分摄像头的 MJPEG 流（`MjpegParser.swift`）。
 
 | 部分 | 作用 |
 |---|---|

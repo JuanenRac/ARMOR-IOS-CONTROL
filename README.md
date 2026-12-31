@@ -134,7 +134,7 @@ Permission texts (Face ID, local network, Bluetooth, camera, microphone and loca
 
 ## 🔌 Interfaces
 
-It is a client: it calls 81 paths of ARMOR-SERVER (`tools/ios_lint.py` counts them and checks that the Android client calls them too), and cuts the MJPEG stream of the cameras with its own parser (`MjpegParser.swift`).
+It is a client: it calls 86 paths of ARMOR-SERVER (`tools/ios_lint.py` counts them and checks that the Android client calls them too), and cuts the MJPEG stream of the cameras with its own parser (`MjpegParser.swift`).
 
 | Part | What it sets |
 |---|---|
