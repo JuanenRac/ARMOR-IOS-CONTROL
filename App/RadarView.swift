@@ -67,6 +67,7 @@ struct RadarView: View {
     var body: some View {
         let nodes = model.state.snapshot.nodes
         VStack(spacing: 8) {
+            if model.state.lastRefreshFailed { Text(model.tr("Servidor sin respuesta")).font(.footnote).foregroundColor(Theme.amber) }
             if !loaded {
                 ProgressView().frame(maxWidth: .infinity, maxHeight: .infinity)
             } else if failed {

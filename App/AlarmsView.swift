@@ -36,7 +36,7 @@ struct ActiveAlarms: View {
 
     var body: some View {
         List {
-            if model.state.active.isEmpty { Text(model.tr("Sin alarmas")).foregroundColor(Theme.muted) }
+            if model.state.active.isEmpty { Text(model.state.alarmsKnown ? model.tr("Sin alarmas") : model.tr("Buscando datos…")).foregroundColor(Theme.muted) }
             ForEach(model.state.active) { alarm in
                 VStack(alignment: .leading, spacing: 4) {
                     HStack {
@@ -49,7 +49,7 @@ struct ActiveAlarms: View {
                         Text(alarm.acknowledged ? model.tr("confirmada") : model.tr("Sin confirmar")).font(.caption).foregroundColor(alarm.acknowledged ? Theme.muted : Theme.amber)
                     }
                     Text(AlarmText.text(alarm.code, model.translator))
-                    Text("\(alarm.sourceId) · \(alarm.raisedAt)").font(.caption).foregroundColor(Theme.muted)
+                    Text("\(alarm.sourceId) · \(TimeText.full(alarm.raisedAt))").font(.caption).foregroundColor(Theme.muted)
                     HStack {
                         Button(model.tr("Detalles")) { detail = alarm }.accessibilityHint(model.tr("Ver detalles de la alarma"))
                         if !alarm.acknowledged, model.state.facts.can(CapabilityAction.acknowledge) {
@@ -67,7 +67,7 @@ struct ActiveAlarms: View {
                     ForEach(model.state.recent) { alarm in
                         VStack(alignment: .leading) {
                             Text(AlarmText.text(alarm.code, model.translator))
-                            Text("\(alarm.sourceId) · \(alarm.raisedAt)").font(.caption).foregroundColor(Theme.muted)
+                            Text("\(alarm.sourceId) · \(TimeText.full(alarm.raisedAt))").font(.caption).foregroundColor(Theme.muted)
                             Button(model.tr("Detalles")) { detail = alarm }.buttonStyle(.bordered).tint(Theme.accent).accessibilityHint(model.tr("Ver detalles de la alarma"))
                         }.listRowBackground(Theme.surface)
                     }
@@ -130,7 +130,7 @@ struct PanelsList: View {
         .refreshable { await model.refresh() }
         .alert(action == "silence" ? model.tr("Silenciar la alarma") : model.tr("Desarmar el sistema"), isPresented: Binding(get: { target != nil }, set: { if !$0 { target = nil } })) {
             SecretField(model.tr("PIN (si tienes uno)"), text: $pin).keyboardType(.numberPad)
-            Button(action == "silence" ? model.tr("Silenciar la alarma") : model.tr("Sí, desarmar"), role: .destructive) { Task { await send() } }
+            Button(action == "silence" ? model.tr("Silenciar la alarma") : model.tr("Sí, desarmar"), role: .destructive) { send() }
             Button(model.tr("Cancelar"), role: .cancel) { target = nil }
         }
     }
@@ -151,11 +151,17 @@ struct PanelsList: View {
         await model.order(model.trf("%s: orden de armar enviada", panel.nodeId), waiting: model.trf("Armar %s", panel.nodeId)) { asker in try await model.controller.armPanel(panel.nodeId, mode: mode, force: false, profile: nil, asker: asker) }
     }
 
-    private func send() async {
+    /// What was asked is read at the tap: closing the alert clears it before a task would run.
+    private func send() {
         guard let panel = target else { return }
         let typed = pin.isEmpty ? nil : pin
+        let asked = action
         target = nil; pin = ""
-        if action == "silence" {
+        Task { await send(panel, asked, typed) }
+    }
+
+    private func send(_ panel: AlarmPanelView, _ asked: String, _ typed: String?) async {
+        if asked == "silence" {
             await model.order(nil, waiting: model.trf("Silenciar la sirena de %s", panel.nodeId)) { asker in try await model.controller.silencePanel(panel.nodeId, pin: typed, asker: asker) }
         } else {
             await model.order(model.trf("%s: orden de desarmar enviada", panel.nodeId), waiting: model.trf("Desarmar %s", panel.nodeId)) { asker in try await model.controller.disarmPanel(panel.nodeId, pin: typed, asker: asker) }
@@ -171,7 +177,7 @@ struct HistoryList: View {
             ForEach(model.state.events) { event in
                 VStack(alignment: .leading) {
                     Text(AlarmPolicy.describe(event, model.translator))
-                    Text(event.at).font(.caption).foregroundColor(Theme.muted)
+                    Text(TimeText.full(event.at)).font(.caption).foregroundColor(Theme.muted)
                 }.listRowBackground(Theme.surface)
             }
         }
@@ -200,7 +206,7 @@ struct ConnectionsList: View {
                 ForEach(clients) { client in
                     VStack(alignment: .leading, spacing: 2) {
                         Text(ConnectionsParser.title(client, model.translator)).font(.subheadline.weight(.semibold))
-                        Text(model.trf("Última vez: %s", client.lastSeen)).font(.caption).foregroundColor(Theme.muted)
+                        Text(model.trf("Última vez: %s", TimeText.full(client.lastSeen))).font(.caption).foregroundColor(Theme.muted)
                         Text([model.trf("Sesiones abiertas: %d", client.activeSessions), model.trf("Inicios de sesión: %d", client.loginsOk), model.trf("Rechazados: %d", client.loginsFailed)].joined(separator: " · "))
                             .font(.caption).foregroundColor(client.loginsFailed > 0 ? Theme.amber : Theme.muted)
                         if let ip = client.ip { Text(ip).font(.caption).foregroundColor(Theme.muted) }

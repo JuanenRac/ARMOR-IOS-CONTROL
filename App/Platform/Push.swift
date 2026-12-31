@@ -18,6 +18,8 @@ final class AppDelegate: NSObject, UIApplicationDelegate {
 
     func application(_ application: UIApplication, didFinishLaunchingWithOptions launchOptions: [UIApplication.LaunchOptionsKey: Any]? = nil) -> Bool {
         _ = PresenceMonitor.shared   // the circle around home is watched from the start, also when the app was woken by the phone leaving it
+        UNUserNotificationCenter.current().delegate = NotificationPresenter.shared   // the buttons of a notice are heard from the launch, and notices show while the app is open
+        _ = AppModel.shared   // what answers them, and the watch, exist before anybody signs in
         #if canImport(FirebaseMessaging)
         if Bundle.main.path(forResource: "GoogleService-Info", ofType: "plist") != nil {
             FirebaseApp.configure()

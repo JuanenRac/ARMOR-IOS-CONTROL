@@ -153,5 +153,7 @@ func makeController(api: FakeApi = FakeApi(), auth: FakeAuth = FakeAuth(), langu
     let translator = plain(language)
     let gate = LockGate(policy: policy, auth: auth, translator: translator)
     let vault = SessionVault(secrets: MemorySecrets(), prefs: prefs)
-    return (ArmorController(api: api, vault: vault, gate: gate, lockSettings: settings, translator: translator), api, auth, settings, vault)
+    let controller = ArmorController(api: api, vault: vault, gate: gate, lockSettings: settings, translator: translator)
+    controller.now = { TimeText.date("2026-03-04T10:00:00Z")! }   // the events of the tests are of that moment
+    return (controller, api, auth, settings, vault)
 }

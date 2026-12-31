@@ -149,7 +149,7 @@ private struct NodePanelSheet: View {
                         Button(model.tr("Reintentar")) { failed = false; attempt += 1 }
                     }.padding(12).frame(maxWidth: .infinity, alignment: .leading)
                 }
-                NodePanelWeb(address: address, load: attempt == 0 ? first ?? address : address, store: store, cookie: NodeServerPanel.isViaServer(address, origin: origin) ? model.controller.api.sessionCookie(origin) : nil, onFail: { failed = true })
+                NodePanelWeb(address: address, load: attempt == 0 ? first ?? address : address, store: store, cookie: NodeServerPanel.isViaServer(address, origin: origin) ? model.controller.api.sessionCookie(origin) : nil, trust: model.trust, onFail: { failed = true })
                     .id(attempt)
             }
             .background(Theme.background)
@@ -165,9 +165,10 @@ private struct NodePanelWeb: UIViewRepresentable {
     let load: String
     let store: WKWebsiteDataStore
     let cookie: SessionCookie?
+    let trust: TrustDelegate
     let onFail: () -> Void
 
-    func makeCoordinator() -> Coordinator { Coordinator(address: address, onFail: onFail) }
+    func makeCoordinator() -> Coordinator { Coordinator(address: address, trust: trust, onFail: onFail) }
 
     func makeUIView(context: Context) -> WKWebView {
         let configuration = WKWebViewConfiguration()
@@ -194,7 +195,13 @@ private struct NodePanelWeb: UIViewRepresentable {
     final class Coordinator: NSObject, WKNavigationDelegate {
         let address: String
         let onFail: () -> Void
-        init(address: String, onFail: @escaping () -> Void) { self.address = address; self.onFail = onFail }
+        private let trust: TrustDelegate
+        init(address: String, trust: TrustDelegate, onFail: @escaping () -> Void) { self.address = address; self.trust = trust; self.onFail = onFail }
+
+        /// The same certificate rules as the rest of the app: a paired server with its own authority opens here too.
+        func webView(_ webView: WKWebView, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
+            trust.urlSession(URLSession.shared, didReceive: challenge, completionHandler: completionHandler)
+        }
 
         func webView(_ webView: WKWebView, decidePolicyFor navigationAction: WKNavigationAction, decisionHandler: @escaping (WKNavigationActionPolicy) -> Void) {
             guard let target = navigationAction.request.url else { decisionHandler(.cancel); return }

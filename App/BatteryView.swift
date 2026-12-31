@@ -5,6 +5,9 @@
 import SwiftUI
 import ArmorCore
 
+/// Carries the answer out of the closure an order runs in.
+private final class BatteryAnswer: @unchecked Sendable { var value: BatteryOperationView? }
+
 @MainActor
 final class BatteryState: ObservableObject {
     @Published var overview: BatteryOverview?
@@ -33,27 +36,37 @@ final class BatteryState: ObservableObject {
     }
 
     func arm(model: AppModel, node: String, port: Int, op: String, output: String, state: String, serial: String) async {
-        guard let origin = model.activeOrigin else { return }
-        busy = true; message = nil
-        defer { busy = false }
-        do { active = try await model.controller.api.batteryArm(origin, node: node, port: port, op: op, output: output, state: state, serial: serial) }
-        catch { message = BatteryText.errorText(error, model.translator) }
+        let api = model.controller.api
+        await act(model, model.tr("Mantenimiento de baterías")) { origin in try await api.batteryArm(origin, node: node, port: port, op: op, output: output, state: state, serial: serial) }
     }
 
     func execute(model: AppModel, serial: String) async {
-        guard let origin = model.activeOrigin, let current = active else { return }
-        busy = true; message = nil
-        defer { busy = false }
-        do { active = try await model.controller.api.batteryExecute(origin, id: current.id, serial: serial) }
-        catch { message = BatteryText.errorText(error, model.translator) }
+        guard let current = active else { return }
+        let api = model.controller.api
+        await act(model, model.tr("Mantenimiento de baterías")) { origin in try await api.batteryExecute(origin, id: current.id, serial: serial) }
     }
 
     func cancel(model: AppModel) async {
-        guard let origin = model.activeOrigin, let current = active else { return }
+        guard let current = active else { return }
+        let api = model.controller.api
+        await act(model, model.tr("Mantenimiento de baterías")) { origin in try await api.batteryCancel(origin, id: current.id) }
+    }
+
+    /// Writing on a battery goes like every other critical order: the lock of the phone first and, if the server asks for it, a new proof of identity.
+    private func act(_ model: AppModel, _ reason: String, _ call: @escaping @Sendable (String) async throws -> BatteryOperationView) async {
         busy = true; message = nil
         defer { busy = false }
-        do { active = try await model.controller.api.batteryCancel(origin, id: current.id) }
-        catch { message = BatteryText.errorText(error, model.translator) }
+        let answer = BatteryAnswer()
+        let translator = model.translator
+        await model.order(waiting: reason) { asker in
+            do {
+                try await model.controller.guarded(reason: reason, needs: CapabilityAction.administer, asker: asker) { origin in answer.value = try await call(origin) }
+            } catch let error as ArmorApiError where error.status != nil && !error.isElevationRequired {
+                // a refusal of the server is told here; no answer at all, the lock and the proof of identity are told by `order`
+                self.message = BatteryText.errorText(error, translator)
+            }
+        }
+        if let value = answer.value { active = value }
     }
 }
 
@@ -88,6 +101,8 @@ struct BatteryView: View {
         .navigationTitle(model.tr("Mantenimiento de baterías"))
         .task { await battery.watch(model: model) }
         .refreshable { await battery.reload(model: model) }
+        // the serial is typed again for "Do it now": what was typed to prepare is not carried over
+        .onChange(of: battery.active?.stage) { stage in if stage == "armed" { serial = "" } }
         .onChange(of: nodes) { list in if !list.contains(node) { node = list.first ?? "" } }
     }
 

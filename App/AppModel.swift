@@ -12,6 +12,8 @@ struct Toast: Identifiable, Equatable { let id = UUID(); let text: String; let i
 
 @MainActor
 final class AppModel: ObservableObject {
+    /// The one model of the app: it exists from the launch (see AppDelegate), so a notice answered, a watch or a place heard while the app was closed finds somebody.
+    static let shared = AppModel()
     // pieces
     let prefs = PreferencesStore()
     let translator: Translator
@@ -33,6 +35,10 @@ final class AppModel: ObservableObject {
     private var liveChannel: LiveChannel?
     private var lastNoticeAt: Date?
     private var noticeRead = false
+    private var failedReads = 0
+    private var relocating = false
+    /// A secret (the key of the second factor, the recovery codes) is on the screen: the app switcher must not show it.
+    var secretsOnScreen = false
 
     // what the screens show
     @Published var screen: Screen = .starting
@@ -117,7 +123,12 @@ final class AppModel: ObservableObject {
         self.tiedToUnlock = vault.tiedToUnlock
         monitor.pathUpdateHandler = { [weak self] path in
             let place: NetworkPlace = path.usesInterfaceType(.wifi) || path.usesInterfaceType(.wiredEthernet) ? .home : (path.usesInterfaceType(.cellular) ? .away : .unknown)
-            Task { @MainActor in self?.place = place; self?.networkAvailable = path.status == .satisfied }
+            Task { @MainActor in
+                guard let self else { return }
+                let changed = self.place != place || self.networkAvailable != (path.status == .satisfied)
+                self.place = place; self.networkAvailable = path.status == .satisfied
+                if changed && path.status == .satisfied { await self.relocate() }
+            }
         }
         monitor.start(queue: DispatchQueue(label: "armor.network"))
         PresenceMonitor.shared.onLeft = { [weak self] in await self?.remindOnLeaving() }
@@ -125,6 +136,19 @@ final class AppModel: ObservableObject {
         PresenceMonitor.shared.onAuthorization = { [weak self] in Task { @MainActor in self?.objectWillChange.send() } }
         PresenceMonitor.shared.apply()
         shareNoticeSettings()
+        installNoticeHooks()
+        installPushHooks()
+    }
+
+    /// Who answers the buttons of the notices and the watch: set at the launch, not after signing in.
+    private func installNoticeHooks() {
+        registerNoticeCategories()
+        NotificationPresenter.shared.onAcknowledge = { [weak self] id in await self?.acknowledgeFromNotice(id) }
+        NotificationPresenter.shared.onOpenCamera = { [weak self] id in await self?.openCameraFromNotice(id) }
+        WatchConnectivityRelay.shared.isEnabled = watchRelayOn
+        WatchConnectivityRelay.shared.acknowledge = { [weak self] alarm in await self?.acknowledgeForWatch(alarm) ?? false }
+        WatchConnectivityRelay.shared.onReachable = { [weak self] in await self?.refreshSolarForWatch(force: true) }
+        WatchConnectivityRelay.shared.start()
     }
 
     // MARK: reminder on leaving home
@@ -141,9 +165,7 @@ final class AppModel: ObservableObject {
     /// The picture of a camera as a file the notice can attach, asked of the own server with the session the phone keeps; nil without a session, an answer or a picture.
     private func noticePhotoAttachment(_ camera: String) async -> UNNotificationAttachment? {
         guard NoticePhoto.validCameraId(camera) else { return nil }
-        if !controller.state.signedIn || activeOrigin == nil {
-            guard await connect(), let origin = activeOrigin, await controller.restore(origin: origin) else { return nil }
-        }
+        guard await openForBackground() else { return nil }
         guard let origin = activeOrigin, let data = try? await controller.api.cameraStill(origin, cameraId: camera, limit: NoticePhoto.maxBytes), let ext = NoticePhoto.fileExtension(of: data) else { return nil }
         let file = FileManager.default.temporaryDirectory.appendingPathComponent("armor-notice-\(UUID().uuidString).\(ext)")
         do { try data.write(to: file, options: .atomic) } catch { return nil }
@@ -172,10 +194,7 @@ final class AppModel: ObservableObject {
     /// The phone crossed the circle: tells the server only the word, with the session the phone keeps; nothing when there is no usable session or the person turned it off.
     func tellPresence(_ word: String) async {
         guard presenceStore.share, PresenceShare.valid(word) else { return }
-        if !controller.state.signedIn || activeOrigin == nil {
-            guard await connect(), let origin = activeOrigin, await controller.restore(origin: origin) else { return }
-        }
-        guard let origin = activeOrigin else { return }
+        guard await openForBackground(), let origin = activeOrigin else { return }
         try? await controller.api.setPresence(origin, state: word)   // tried again at the next change of side
     }
 
@@ -184,7 +203,7 @@ final class AppModel: ObservableObject {
         let store = presenceStore
         guard store.enabled else { return }
         var mode: String?
-        if await connect(), let origin = activeOrigin, await controller.restore(origin: origin) { mode = (try? await controller.api.status(origin))?.mode }
+        if await openForBackground(), let origin = activeOrigin, let read = try? await controller.api.status(origin), read.hasMode { mode = read.mode }
         let now = Int64(Date().timeIntervalSince1970 * 1000)
         guard let kind = PresenceDecision.onLeft(mode: mode, lastReminderMs: store.lastReminderMs, nowMs: now) else { return }
         store.lastReminderMs = now
@@ -222,17 +241,18 @@ final class AppModel: ObservableObject {
         }
     }
 
-    /// "I cannot": forgets the session and the remembered login of this phone; the server and its alarms are not touched.
+    /// "I cannot": closes the kept sessions at their servers when it can, ends the trusted phone and forgets the session and the remembered login; the alarms are not touched.
     func forgetAndSignInAgain() {
-        vault.forgetAll()
+        stopPolling()
+        trustedOn = false
         screen = .login
-        refreshLock()
+        Task { await controller.abandonAll(); state = controller.state; refreshLock() }
     }
 
     func refreshLock() { lockStatus = policy.status() }
 
     func scenePhaseChanged(_ phase: ScenePhase) {
-        PrivacyCover.set(phase != .active && policy.openRequired())
+        PrivacyCover.set(phase != .active && (policy.openRequired() || secretsOnScreen))
         switch phase {
         case .background, .inactive: policy.left()
         case .active:
@@ -248,11 +268,51 @@ final class AppModel: ObservableObject {
     /// Chooses the address (private at home, the other away, the other one if the chosen does not answer).
     @discardableResult
     func connect() async -> Bool {
-        let selection = await Connector.select(api: controller.api, installation: installation, place: place, networkAvailable: networkAvailable, pinMismatch: { [trust] in trust.takeMismatch() }, schemes: schemes)
+        let selection = await Connector.select(api: controller.api, installation: installation, place: place, networkAvailable: networkAvailable, pinMismatch: { [trust] in trust.takeMismatch() }, unpaired: { [trust] in trust.takeUnpaired() }, schemes: schemes)
         switch selection {
         case .reached(let endpoint): activeOrigin = endpoint.origin; problem = nil; return true
         case .failed(let reason): activeOrigin = nil; problem = reason; return false
         }
+    }
+
+    private func addresses(of installation: SavedInstallation) -> [String] { [installation.endpoints.home?.origin, installation.endpoints.away?.origin].compactMap { $0 } }
+
+    /// The network changed, or the server stopped answering: the address is chosen again and the session goes with it between the two of the installation.
+    func relocate() async {
+        guard screen == .main, !relocating else { return }
+        relocating = true; defer { relocating = false }
+        let before = activeOrigin
+        guard await connect(), let origin = activeOrigin else { activeOrigin = before; return }
+        guard origin != controller.state.origin else { return }
+        if await controller.move(to: origin, sameServer: addresses(of: installation).contains(controller.state.origin ?? "")) {
+            state = controller.state
+            startPolling()
+        } else { activeOrigin = before }
+    }
+
+    /// "Save and connect again": the address typed is the one used from now on, also by the orders. A server without a kept session asks to sign in; nothing of the other one stays.
+    func saveAndReconnect(_ draft: SavedInstallation) async {
+        saveInstallation(draft)
+        guard await connect(), let origin = activeOrigin else { return }
+        if controller.state.signedIn, origin != controller.state.origin {
+            if !(await controller.move(to: origin, sameServer: false)) {
+                stopPolling(); controller.leave(); state = controller.state; screen = .login
+                return
+            }
+            state = controller.state
+            startPolling()
+        }
+        await refresh()
+    }
+
+    /// Opens a session for something done with the app closed: the kept one of the address that answers, or the one of the other address of the installation over https.
+    private func openForBackground() async -> Bool {
+        let signedIn = controller.state.signedIn
+        if signedIn, let active = activeOrigin, active == controller.state.origin { return true }
+        guard await connect(), let origin = activeOrigin else { return false }
+        if signedIn && origin == controller.state.origin { return true }
+        let other = addresses(of: installation).first { $0 != origin && vault.loadSession(origin: $0) != nil }
+        return await controller.move(to: origin, sameServer: true, from: signedIn ? nil : other)
     }
 
     func saveInstallation(_ new: SavedInstallation) {
@@ -281,7 +341,8 @@ final class AppModel: ObservableObject {
 
     /// Goes back to a server the person signed in to before: its address is set (the away address of the previous one is dropped) and its kept session is tried, so the password is not asked again.
     func pickServer(_ origin: String) async {
-        guard let picked = ServerChoice.installation(for: origin) else { return }
+        guard let picked = ServerChoice.installation(for: origin, current: installation) else { return }
+        schemes.forgetChanged(from: installation, to: picked)
         installation = picked
         picked.save(to: prefs)
         await openKept()
@@ -334,6 +395,7 @@ final class AppModel: ObservableObject {
     }
 
     private func enterMain() {
+        failedReads = 0
         state = controller.state
         screen = .main
         Task { await refresh() }
@@ -421,6 +483,11 @@ final class AppModel: ObservableObject {
     func refresh() async {
         let notices = await controller.refresh()
         state = controller.state
+        if state.lastRefreshFailed && state.signedIn {
+            failedReads += 1
+            if failedReads >= 2 { failedReads = 0; Task { await relocate() } }
+        } else { failedReads = 0 }
+        if watchRelayOn && state.alarmsKnown { for message in WatchRelay.followed(active: state.active, recent: state.recent) { WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: message) } }
         if !state.signedIn, screen == .main { stopPolling(); screen = .login; show(tr("La sesión ha caducado: inicia sesión de nuevo"), error: true) }
         for notice in notices { post(notice) }
     }
@@ -458,6 +525,7 @@ final class AppModel: ObservableObject {
         let shared = PreferencesStore(defaults)
         NoticePrivacy.setHidden(shared, noticeTextHidden)
         shared.put("language", language)
+        NoticePreferences.save(shared, notices)
     }
 
     func setConfirmNeedsUnlock(_ on: Bool) {
@@ -467,14 +535,6 @@ final class AppModel: ObservableObject {
     }
 
     private func requestNotificationPermission() {
-        UNUserNotificationCenter.current().delegate = NotificationPresenter.shared   // the notices also show while the app is open
-        registerNoticeCategories()
-        NotificationPresenter.shared.onAcknowledge = { [weak self] id in await self?.acknowledgeFromNotice(id) }
-        NotificationPresenter.shared.onOpenCamera = { [weak self] id in await self?.openCameraFromNotice(id) }
-        WatchConnectivityRelay.shared.isEnabled = watchRelayOn
-        WatchConnectivityRelay.shared.acknowledge = { [weak self] alarm in await self?.acknowledgeForWatch(alarm) ?? false }
-        WatchConnectivityRelay.shared.onReachable = { [weak self] in await self?.refreshSolarForWatch(force: true) }
-        WatchConnectivityRelay.shared.start()
         UNUserNotificationCenter.current().requestAuthorization(options: [.alert, .sound, .badge]) { _, _ in }
     }
 
@@ -527,14 +587,11 @@ final class AppModel: ObservableObject {
     }
 
     /// The action "Confirm" of a notice: the alarm is acknowledged with the session the phone keeps; if the app was woken just for this, the server is reached and the kept session tried first.
-    /// Nothing is shown when it fails: the person can still open the app.
+    /// When it fails a notice says so: the one that was answered is gone, and the person would think the alarm confirmed.
     func acknowledgeFromNotice(_ alarmId: String) async {
         guard NoticeActions.validAlarmId(alarmId) else { return }
-        if !controller.state.signedIn || activeOrigin == nil {
-            guard await connect(), let origin = activeOrigin, await controller.restore(origin: origin) else { return }
-        }
-        guard let origin = activeOrigin else { return }
-        try? await controller.api.acknowledgeAlarm(origin, id: alarmId)
+        if await openForBackground(), let origin = activeOrigin, (try? await controller.api.acknowledgeAlarm(origin, id: alarmId)) != nil { return }
+        post(AlarmNotice(id: PresenceConfig.noticeId + 1, title: tr("No se pudo confirmar"), text: tr("La alarma sigue sin confirmar: abre la app."), severity: "high", alarmId: alarmId))
     }
 
     /// The confirmation that came from the watch: the same as the action of a notice, but it says whether the server took it.
@@ -542,10 +599,7 @@ final class AppModel: ObservableObject {
         guard NoticeActions.validAlarmId(alarmId) else { return false }
         // the person asked for the phone to be unlocked before an alarm is confirmed (on by default): a locked phone takes no confirmation from the wrist
         if AlarmConfirmLock.watchRefused(required: confirmNeedsUnlock, phoneLocked: !UIApplication.shared.isProtectedDataAvailable) { return false }
-        if !controller.state.signedIn || activeOrigin == nil {
-            guard await connect(), let origin = activeOrigin, await controller.restore(origin: origin) else { return false }
-        }
-        guard let origin = activeOrigin else { return false }
+        guard await openForBackground(), let origin = activeOrigin else { return false }
         return (try? await controller.api.acknowledgeAlarm(origin, id: alarmId)) != nil
     }
 
@@ -590,7 +644,7 @@ final class AppModel: ObservableObject {
         WatchConnectivityRelay.shared.send(path: WatchRelay.pathToWatch, payload: WatchRelay.relayMessage(on))   // the watch forgets what it showed when the option goes off
     }
 
-    func setNotices(_ next: NoticeSettings) { notices = next; NoticePreferences.save(prefs, next) }
+    func setNotices(_ next: NoticeSettings) { notices = next; NoticePreferences.save(prefs, next); shareNoticeSettings() }
     func setVoice(_ next: VoiceSettings) { voice = next; VoicePreferences.save(prefs, next) }
     func setSpeaksAlarms(_ on: Bool) { speaksAlarms = on; VoicePreferences.setSpeaks(prefs, on) }
     func setSounds(_ next: SoundSettings) {
@@ -623,9 +677,17 @@ final class AppModel: ObservableObject {
             case .notAllowed: show(tr("Tu usuario no tiene permiso para esta acción."), error: true)
             case .notSignedIn: show(tr("Inicia sesión primero."), error: true)
             case .elevationDeclined: show(tr("No se ha hecho nada: hace falta confirmar tu identidad."), error: true)
+            case .factsUnknown: show(tr("No se han podido leer tus permisos: no se ha hecho nada."), error: true)
             }
             return false
-        } catch let error as ArmorApiError { show(describe(error), error: true); return false }
+        } catch let error as ArmorApiError {
+            // no answer at all: the order may have reached the server
+            if error.status == nil && !error.message.contains("reached over https before") {
+                show(tr("No se sabe si se ha hecho: comprueba el estado antes de repetirlo."), error: true)
+                await refresh()
+            } else { show(describe(error), error: true) }
+            return false
+        }
         catch { show(tr("Algo ha fallado. Vuelve a intentarlo."), error: true); return false }
     }
 
@@ -678,6 +740,7 @@ final class AppModel: ObservableObject {
     func show(_ text: String, error: Bool) {
         let item = Toast(text: text, isError: error)
         toast = item
+        UIAccessibility.post(notification: .announcement, argument: text)
         Task { try? await Task.sleep(nanoseconds: 4_000_000_000); if toast == item { toast = nil } }
     }
 
@@ -714,9 +777,6 @@ final class AppModel: ObservableObject {
 
     /// The switch of the trusted phone: on registers this phone (asking for a new proof of identity first when the server wants one), off makes the server forget it.
     func setTrusted(_ on: Bool) async {
-        trustedSettings.enabled = on
-        trustedOn = on
-        if !on { await controller.untrustThisPhone(); return }
         let waiting = tr("Confiar en este teléfono")
         let asker: ElevationAsker = { [weak self] in
             guard let self else { return nil }
@@ -724,6 +784,14 @@ final class AppModel: ObservableObject {
                 Task { @MainActor in self.pendingElevation = ElevationRequest(continuation, order: waiting) }
             }
         }
+        if !on {
+            // off only when the server forgot the phone: otherwise it is still trusted there and the switch stays to try again
+            if await controller.untrustThisPhone(asker: asker) { trustedSettings.enabled = false; trustedOn = false }
+            else { show(tr("No se pudo quitar este teléfono en el servidor: sigue siendo de confianza."), error: true) }
+            return
+        }
+        trustedSettings.enabled = true
+        trustedOn = true
         switch await controller.trustThisPhone(asker: asker) {
         case .done: show(tr("Este teléfono ya es de confianza."), error: false)
         case .unavailable: show(tr("Este servidor no ofrece teléfonos de confianza."), error: true)

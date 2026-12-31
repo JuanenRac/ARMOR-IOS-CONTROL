@@ -43,11 +43,9 @@ public enum EvidenceParser {
         "/api/v1/media/\(ArmorApiClient.part(item.cameraId))/\(item.isPhoto ? "snapshots" : "recordings")/\(ArmorApiClient.part(item.file))"
     }
 
-    /// The day and the minute a file was made (UTC, as the server wrote it): "2026-03-05 10:42". A date that does not look like one is shown as it came.
-    public static func when(_ iso: String) -> String {
-        let text = iso.trimmingCharacters(in: .whitespaces)
-        guard text.count >= 16, let t = text.firstIndex(of: "T"), text.distance(from: text.startIndex, to: t) == 10 else { return text }
-        return String(text.prefix(10)) + " " + String(text[text.index(after: t)...].prefix(5))
+    /// The day and the minute a file was made, in the time zone of the phone: "05/03/2026 11:42". A date that does not look like one is shown as it came.
+    public static func when(_ iso: String, timeZone: TimeZone = .current) -> String {
+        TimeText.full(iso.trimmingCharacters(in: .whitespaces), timeZone: timeZone)
     }
 
     /// The size in the unit a person reads: "820 KB", "3.4 MB".

@@ -23,7 +23,7 @@ public func withLensWindows(_ cameras: [CameraView], _ t: Translator) -> [Camera
     cameras.flatMap { camera -> [CameraView] in
         guard camera.layout == "split" else { return [camera] }
         return [(LensHalf.upper, t.tr("Objetivo superior")), (LensHalf.lower, t.tr("Objetivo inferior"))].map { half, label in
-            CameraView(id: "\(camera.id).\(half.rawValue)", name: "\(camera.name) · \(label)", liveVideoAvailable: camera.liveVideoAvailable, layout: nil, lens: half, sourceId: camera.id)
+            CameraView(id: "\(camera.id).\(half.rawValue)", name: "\(camera.name) · \(label)", liveVideoAvailable: camera.liveVideoAvailable, layout: nil, lens: half, sourceId: camera.id).keeping(movementOf: camera)
         }
     }
 }

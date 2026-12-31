@@ -59,6 +59,18 @@ public enum NoticeActions {
     }
 }
 
+extension NoticeActions {
+    /// What the data of a push of the server says about the notice the system is going to show: the ids for its buttons, the category and whether it is urgent. Nil for a push that is not an event.
+    public static func push(_ data: [AnyHashable: Any]) -> (info: [String: String], category: String?, critical: Bool, severity: String, kind: String)? {
+        guard let type = data["type"] as? String, ["alarm", "alert", "node", "camera", "device"].contains(type) else { return nil }
+        let alarm = type == "alarm" ? data["alarm_id"] as? String : nil
+        let camera: String? = type == "camera" ? data["camera_id"] as? String : (type == "alarm" && data["source_type"] as? String == "camera" ? data["source"] as? String : nil)
+        let severity = data["severity"] as? String ?? (type == "alert" ? "high" : "warning")
+        let kind = type == "alarm" ? NoticeKinds.ofAlarm(data["source_type"] as? String) : type
+        return (userInfo(alarmId: alarm, cameraId: camera), category(alarmId: alarm, cameraId: camera), severity == "critical", severity, kind)
+    }
+}
+
 /// Whether the "Confirm" action of an alarm notice asks for the phone to be unlocked first. On by default (as in the Android app); the person can turn it off.
 /// What a notice says on a locked phone. By default the whole text (and the picture, if asked for); the person can keep them out, and the notice then only says that something arrived.
 public enum NoticePrivacy {

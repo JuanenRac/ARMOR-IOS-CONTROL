@@ -21,6 +21,16 @@ struct MoreView: View {
             notificationsAllowed: notificationsAllowed, recent: DiagnosticLog.shared.recent(), nowMs: Int64(Date().timeIntervalSince1970 * 1000)))
     }
 
+    private var roleName: String {
+        switch model.state.facts.role {
+        case "admin": return model.tr("Administrador")
+        case "operator": return model.tr("Operador")
+        case "viewer": return model.tr("Solo mirar")
+        case "": return "-"
+        default: return model.state.facts.role
+        }
+    }
+
     var body: some View {
         NavigationStack {
             List {
@@ -55,7 +65,7 @@ struct MoreView: View {
                     NavigationLink(model.tr("Configurar un nodo")) { NodeSetupView() }
                 }.listRowBackground(Theme.surface)
                 Section {
-                    LabeledContent(model.tr("Usuario"), value: model.state.facts.role)
+                    LabeledContent(model.tr("Usuario"), value: roleName)
                     LabeledContent(model.tr("Servidor"), value: model.activeOrigin ?? "-")
                     LabeledContent(model.tr("Versión"), value: Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String ?? "-")
                     ShareLink(item: diagnosticText, subject: Text(diagnosticSubject)) { Label(model.tr("Compartir diagnóstico"), systemImage: "square.and.arrow.up") }
@@ -87,8 +97,7 @@ struct ServerSettings: View {
             Section(header: Text(model.tr("Servidor"))) { AddressFields(draft: $draft) }
             Section {
                 Button(model.tr("Guardar y volver a conectar")) {
-                    model.saveInstallation(draft)
-                    Task { await model.connect(); await model.refresh() }
+                    Task { await model.saveAndReconnect(draft) }
                 }
                 if let problem = model.problem { Text(problem.message(model.translator)).foregroundColor(Theme.amber) }
             }
@@ -181,13 +190,17 @@ struct LanguageView: View {
 
 struct DevicesView: View {
     @EnvironmentObject var model: AppModel
-    @State private var devices: [SiteDevice] = []
+    @State private var devices: [SiteDevice]?
+    @State private var failed = false
     @State private var confirm: (SiteDevice, String)?
 
     var body: some View {
         List {
-            if devices.isEmpty { Text(model.tr("Sin dispositivos")).foregroundColor(Theme.muted) }
-            ForEach(devices) { device in
+            // a list that could not be read is not an empty one
+            if failed { Text(model.tr("No se pudo leer la lista de dispositivos.")).foregroundColor(Theme.amber) }
+            else if devices == nil { Text(model.tr("Buscando datos…")).foregroundColor(Theme.muted) }
+            else if devices?.isEmpty == true { Text(model.tr("Sin dispositivos")).foregroundColor(Theme.muted) }
+            ForEach(devices ?? []) { device in
                 VStack(alignment: .leading, spacing: 6) {
                     HStack { Text(device.name); Spacer(); Pill(text: device.online ? model.tr("en línea") : model.tr("fuera de línea"), color: device.online ? Theme.ok : Theme.amber) }
                     if device.canCommand, model.state.facts.canChange {
@@ -211,7 +224,7 @@ struct DevicesView: View {
 
     private func load() async {
         guard let origin = model.activeOrigin else { return }
-        devices = (try? await model.controller.api.devices(origin)) ?? devices
+        do { devices = try await model.controller.api.devices(origin); failed = false } catch { failed = true }
     }
 
     private func run(_ device: SiteDevice, _ command: String) {

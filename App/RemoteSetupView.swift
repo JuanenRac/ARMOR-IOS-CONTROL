@@ -21,11 +21,26 @@ final class RemoteSetupState: ObservableObject {
         do { setup = try await model.controller.api.remoteSetup(origin) } catch { message = SecurityText.errorText(error, model.translator) }
     }
 
-    private func run(_ model: AppModel, _ action: (String) async throws -> Void) async {
+    /// Every change here goes like the other critical orders: the lock of the phone first and, if the server asks for it, a new proof of identity.
+    private func run(_ model: AppModel, _ action: @escaping (String) async throws -> Void) async {
         guard let origin = model.activeOrigin else { return }
         busy = true; message = nil
         defer { busy = false }
-        do { try await action(origin) } catch { message = SecurityText.errorText(error, model.translator) }
+        let translator = model.translator
+        let reason = model.tr("Acceso desde fuera de casa")
+        await model.order(waiting: reason) { asker in
+            guard await model.gate.allow(reason: reason) else { throw ControllerError.lockRefused }
+            do {
+                do { try await action(origin) }
+                catch let error as ArmorApiError where error.isElevationRequired {
+                    guard let proof = await asker() else { throw ControllerError.elevationDeclined }
+                    try await model.controller.api.elevate(origin, password: proof.password, code: proof.code)
+                    try await action(origin)
+                }
+            } catch let error as ArmorApiError where error.status != nil {
+                self.message = SecurityText.errorText(error, translator)
+            }
+        }
     }
 
     func vpnSetup(model: AppModel, endpoint: String, port: Int, lan: String, route: String) async {

@@ -115,7 +115,7 @@ public enum SolarDetail {
             row(tr("Número de serie"), said(r, "serial")),
             row(tr("Firmware"), said(r, "firmware")),
             joined(tr("Salida"), [amount(r, "out_v", "V"), amount(r, "out_hz", "Hz"), amount(r, "out_va", "VA")]),
-            joined(tr("Corriente de los paneles"), [amount(r, "pv_a", "A"), amount(r, "pv2_a", "A")]),
+            joined(tr("Corriente de los paneles"), [amount(r, "pv_a", "A"), amount(r, "pv2_a", "A"), amount(r, "pv3_a", "A")]),
             row(tr("Bus de continua"), amount(r, "bus_v", "V")),
             row(tr("Potencia aparente del sistema"), amount(r, "total_out_va", "VA")),
             row(tr("Carga del sistema"), amount(r, "total_load_percent", "%")),

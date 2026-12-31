@@ -39,10 +39,14 @@ public enum SolarSupply {
         }
     }
 
-    /// One entry per panel field: the second exists only when the reading names its voltage. pvW is the sum of both.
+    /// One entry per panel field: the second and the third exist only when the reading names their voltage. pvW is the sum of all.
     public static func pvFields(_ r: SolarInverterReading) -> [PvField] {
         let second = r.pv2V != nil
-        let first = PvField(field: 1, volts: r.pvV, amps: r.pvA, watts: r.pvW.map { max(0, $0 - (second ? r.pv2W ?? 0 : 0)) })
-        return second ? [first, PvField(field: 2, volts: r.pv2V, amps: r.pv2A, watts: r.pv2W)] : [first]
+        let third = r.pv3V != nil
+        let others = (second ? r.pv2W ?? 0 : 0) + (third ? r.pv3W ?? 0 : 0)
+        var fields = [PvField(field: 1, volts: r.pvV, amps: r.pvA, watts: r.pvW.map { max(0, $0 - others) })]
+        if second { fields.append(PvField(field: 2, volts: r.pv2V, amps: r.pv2A, watts: r.pv2W)) }
+        if third { fields.append(PvField(field: 3, volts: r.pv3V, amps: r.pv3A, watts: r.pv3W)) }
+        return fields
     }
 }

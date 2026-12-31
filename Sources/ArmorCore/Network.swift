@@ -107,7 +107,7 @@ public enum NetworkParser {
         let value = json.str(key)
         return value.trimmingCharacters(in: .whitespaces).isEmpty ? nil : value
     }
-    private static func whole(_ json: JSON, _ key: String) -> Int? { json.double(key).map { Int($0) } }
+    private static func whole(_ json: JSON, _ key: String) -> Int? { json.double(key).map { Int.clamping($0) } }
 
     public static func overview(_ root: JSON) -> NetworkOverview {
         var out = NetworkOverview()
@@ -205,7 +205,7 @@ public enum NetworkText {
     public static func duration(_ seconds: Int, _ t: Translator) -> String {
         let s = max(0, seconds)
         if s < 60 { return "\(s) s" }
-        let m = Int((Double(s) / 60).rounded())
+        let m = Int.clamping((Double(s) / 60).rounded())
         if m < 60 { return "\(m) min" }
         let h = m / 60
         if h < 24 { return m % 60 != 0 ? t.trf("%s h %s min", h, m % 60) : "\(h) h" }

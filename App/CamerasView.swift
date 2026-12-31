@@ -9,6 +9,7 @@ import ArmorCore
 final class CameraList: ObservableObject {
     @Published var cameras: [CameraView] = []
     @Published var health: [String: String] = [:]
+    @Published var recording: Set<String> = []
     @Published var loaded = false
 
     func load(model: AppModel) async {
@@ -16,7 +17,8 @@ final class CameraList: ObservableObject {
         let api = model.controller.api
         cameras = (try? await api.cameraViews(origin)) ?? cameras
         let list = (try? await api.cameraStatus(origin)) ?? []
-        health = Dictionary(uniqueKeysWithValues: list.map { ($0.id, $0.status) })
+        health = Dictionary(list.map { ($0.id, $0.status) }, uniquingKeysWith: { _, last in last })
+        if let catalogue = try? await api.media(origin) { recording = catalogue.activeCameraIds }
         loaded = true
     }
 }
@@ -48,7 +50,9 @@ struct CamerasView: View {
                                 HStack {
                                     Text(camera.name).font(.caption.weight(.semibold)).foregroundColor(.white)
                                     Spacer()
+                                    if list.recording.contains(camera.serverId) { Image(systemName: "record.circle.fill").foregroundColor(Theme.danger).accessibilityLabel(model.tr("Grabando")) }
                                     Circle().fill(list.health[camera.serverId] == "online" ? Theme.ok : Theme.amber).frame(width: 8, height: 8)
+                                        .accessibilityLabel(list.health[camera.serverId] == "online" ? model.tr("en línea") : model.tr("sin señal"))
                                 }
                             }
                         }
@@ -90,6 +94,7 @@ struct CameraTile: View {
             } else {
                 Image(systemName: camera.liveVideoAvailable ? "video" : "video.slash").foregroundColor(Theme.muted)
             }
+            SignalNotice(stream: stream)
         }
         .aspectRatio(16.0 / 9.0, contentMode: .fit)
         .clipShape(RoundedRectangle(cornerRadius: 10))
@@ -111,6 +116,7 @@ struct CameraDetail: View {
     let camera: CameraView
     @StateObject private var stream = MjpegStream()
     @State private var pad = false
+    @State private var recording = false
 
     var body: some View {
         VStack(spacing: 12) {
@@ -118,13 +124,15 @@ struct CameraDetail: View {
                 Rectangle().fill(Theme.surface)
                 if let image = stream.image { Image(uiImage: image).resizable().scaledToFit() }
                 else { ProgressView().tint(Theme.accent) }
+                SignalNotice(stream: stream)
             }
             .aspectRatio(16.0 / 9.0, contentMode: .fit)
             HStack {
                 Button { Task { await snapshot() } } label: { Label(model.tr("Foto"), systemImage: "camera") }
-                Button { pad.toggle() } label: { Label(model.tr("Mover la cámara"), systemImage: "dpad") }
+                Button { Task { await record() } } label: { Label(recording ? model.tr("Parar grabación") : model.tr("Grabar"), systemImage: recording ? "stop.circle.fill" : "record.circle") }
+                if camera.hasMovement { Button { pad.toggle() } label: { Label(model.tr("Mover la cámara"), systemImage: "dpad") } }
             }.buttonStyle(.bordered).tint(Theme.accent).disabled(!model.state.facts.can(CapabilityAction.cameraControl))
-            if pad { PtzPad { command in Task { await ptz(command) } } }
+            if pad { PtzPad(pan: camera.canPanTilt, zoom: camera.canZoom) { command in Task { await ptz(command) } } }
             Spacer()
         }
         .padding()
@@ -132,6 +140,20 @@ struct CameraDetail: View {
         .navigationTitle(camera.name)
         .onAppear { if let origin = model.activeOrigin { stream.half = camera.lens; stream.start(api: model.controller.api, trust: model.trust, origin: origin, cameraId: camera.serverId) } }
         .onDisappear { stream.stop() }
+        .task { await readRecording() }
+    }
+
+    private func readRecording() async {
+        guard let origin = model.activeOrigin, let catalogue = try? await model.controller.api.media(origin) else { return }
+        recording = catalogue.activeCameraIds.contains(camera.serverId)
+    }
+
+    private func record() async {
+        guard let origin = model.activeOrigin else { return }
+        let start = !recording
+        if await model.order(start ? model.tr("Grabando") : model.tr("Grabación guardada."), waiting: model.trf("Cambiar la grabación de %s", camera.name), { _ in try await model.controller.api.recording(origin, cameraId: camera.serverId, start: start) }) {
+            recording = start
+        }
     }
 
     private func snapshot() async {
@@ -141,19 +163,24 @@ struct CameraDetail: View {
 
     private func ptz(_ command: String) async {
         guard let origin = model.activeOrigin else { return }
-        try? await model.controller.api.ptz(origin, cameraId: camera.serverId, command: command)
+        do { try await model.controller.api.ptz(origin, cameraId: camera.serverId, command: command) }
+        catch { model.show(model.tr("La cámara no ha podido moverse."), error: true) }
     }
 }
 
 struct PtzPad: View {
     @EnvironmentObject var model: AppModel
+    let pan: Bool
+    let zoom: Bool
     let action: (String) -> Void
     var body: some View {
         VStack(spacing: 6) {
-            key("chevron.up", "up", model.tr("Arriba"))
-            HStack(spacing: 6) { key("chevron.left", "left", model.tr("Izquierda")); key("stop.fill", "stop", model.tr("Parar")); key("chevron.right", "right", model.tr("Derecha")) }
-            key("chevron.down", "down", model.tr("Abajo"))
-            HStack(spacing: 6) { key("minus.magnifyingglass", "zoomOut", model.tr("Alejar")); key("plus.magnifyingglass", "zoomIn", model.tr("Acercar")) }
+            if pan {
+                key("chevron.up", "up", model.tr("Arriba"))
+                HStack(spacing: 6) { key("chevron.left", "left", model.tr("Izquierda")); key("stop.fill", "stop", model.tr("Parar")); key("chevron.right", "right", model.tr("Derecha")) }
+                key("chevron.down", "down", model.tr("Abajo"))
+            }
+            if zoom { HStack(spacing: 6) { key("minus.magnifyingglass", "zoomOut", model.tr("Alejar")); key("stop.fill", "stop", model.tr("Parar")); key("plus.magnifyingglass", "zoomIn", model.tr("Acercar")) } }
         }
     }
     private func key(_ symbol: String, _ command: String, _ label: String) -> some View {
@@ -196,6 +223,9 @@ final class MjpegLoader: NSObject, URLSessionDataDelegate {
 @MainActor
 final class MjpegStream: ObservableObject {
     @Published var image: UIImage?
+    /// When the last picture came, and since when one is being waited for; both nil while the stream is off.
+    @Published private(set) var lastFrameAt: Date?
+    @Published private(set) var startedAt: Date?
     /// The part of the picture this window shows: a camera with two lenses in one stream has a window for each half.
     var half: LensHalf = .whole
     private var task: Task<Void, Never>?
@@ -206,6 +236,7 @@ final class MjpegStream: ObservableObject {
         if runningFor == cameraId, task != nil { return }
         stop()
         runningFor = cameraId
+        startedAt = Date()
         task = Task { [weak self] in
             var backoff = Backoff()
             while !Task.isCancelled {
@@ -226,7 +257,7 @@ final class MjpegStream: ObservableObject {
             let once = Once(done)
             let made = MjpegLoader(trust: trust, onFrame: { [weak self] data in
                 // one picture decoded at a time, the newest wins: a slow phone drops pictures instead of piling them up
-                if let picture = UIImage(data: data) { Task { @MainActor in if let stream = self { stream.image = picture.showing(stream.half) } } }
+                if let picture = UIImage(data: data) { Task { @MainActor in if let stream = self { stream.image = picture.showing(stream.half); stream.lastFrameAt = Date() } } }
                 gotPicture = true
             }, onEnd: { once.finish() })
             loader = made
@@ -236,7 +267,22 @@ final class MjpegStream: ObservableObject {
         if gotPicture { backoff.succeeded() }
     }
 
-    func stop() { task?.cancel(); task = nil; loader?.close(); loader = nil; runningFor = nil }
+    func stop() { task?.cancel(); task = nil; loader?.close(); loader = nil; runningFor = nil; startedAt = nil; lastFrameAt = nil }
+}
+
+/// Over a picture that stopped coming: the last one would otherwise look live.
+struct SignalNotice: View {
+    @EnvironmentObject var model: AppModel
+    @ObservedObject var stream: MjpegStream
+
+    var body: some View {
+        TimelineView(.periodic(from: Date(), by: 1)) { context in
+            if let since = stream.lastFrameAt ?? stream.startedAt, context.date.timeIntervalSince(since) > 8 {
+                Text(stream.lastFrameAt.map { model.trf("Sin señal desde %s", TimeText.short($0, now: context.date)) } ?? model.tr("Sin señal de la cámara"))
+                    .font(.caption.weight(.semibold)).padding(6).foregroundColor(.white).background(Color.black.opacity(0.7), in: RoundedRectangle(cornerRadius: 6))
+            }
+        }
+    }
 }
 
 /// Resumes a continuation once, whatever the number of times the stream says it ended.

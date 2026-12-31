@@ -53,6 +53,8 @@ public protocol ArmorApi: Sendable {
     /// `quality` is what the app asks for explicitly: "low" (the lighter picture), "normal" or "auto" (the server decides by where the person came from).
     func streamTicket(_ origin: String, cameraId: String, quality: String) async throws -> String
     func snapshot(_ origin: String, cameraId: String) async throws
+    /// Starts or stops the recording of a camera on the server.
+    func recording(_ origin: String, cameraId: String, start: Bool) async throws
     /// The photos and videos the cameras made, newest first as the server lists them, and the cameras recording right now.
     func media(_ origin: String) async throws -> MediaCatalogueView
     /// Deletes one file of the library from the server (it cannot be undone); the server refuses a viewer.
@@ -197,6 +199,7 @@ extension ArmorApi {
     func cameraStill(_ origin: String, cameraId: String, limit: Int) async throws -> Data { throw ArmorApiError(message: "not supported", status: nil) }
     func voiceTurn(_ origin: String, pcm: Data, language: String, voiceToken: String) async throws -> JSON { throw ArmorApiError(message: "not supported", status: nil) }
     func mobileVoiceTurn(_ origin: String, pcm: Data, language: String) async throws -> JSON { throw ArmorApiError(message: "not supported", status: nil) }
+    func recording(_ origin: String, cameraId: String, start: Bool) async throws { throw ArmorApiError(message: "not supported", status: nil) }
     func media(_ origin: String) async throws -> MediaCatalogueView { throw ArmorApiError(message: "not supported", status: nil) }
     func deleteMedia(_ origin: String, item: MediaItemView) async throws { throw ArmorApiError(message: "not supported", status: nil) }
     func mediaFile(_ origin: String, item: MediaItemView) async throws -> URL { throw ArmorApiError(message: "not supported", status: nil) }

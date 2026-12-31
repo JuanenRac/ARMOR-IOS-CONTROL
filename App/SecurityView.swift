@@ -58,6 +58,7 @@ struct SecurityView: View {
     @StateObject private var security = SecurityState()
     @State private var password = ""
     @State private var code = ""
+    private var showsSecret: Bool { security.setup != nil || !security.recoveryCodes.isEmpty }
 
     private func when(_ ms: Int) -> String {
         if ms <= 0 { return "-" }
@@ -77,6 +78,10 @@ struct SecurityView: View {
         .scrollContentBackground(.hidden).background(Theme.background)
         .navigationTitle(model.tr("Seguridad"))
         .task { await security.load(model: model) }
+        // the key of the second factor and the recovery codes are kept out of the picture the app switcher takes
+        .onChange(of: showsSecret) { shown in model.secretsOnScreen = shown }
+        .onAppear { model.secretsOnScreen = showsSecret }
+        .onDisappear { model.secretsOnScreen = false }
         .refreshable { await security.load(model: model) }
     }
 

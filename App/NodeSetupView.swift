@@ -17,7 +17,9 @@ final class NodeSetupModel: ObservableObject {
     @Published var found: [FoundNode] = []
     @Published var hello: NodeHello?
     @Published var busy = false
-    @Published var message = ""
+    @Published var message = "" { didSet { informative = false } }
+    /// The message tells what is going on, not that something went wrong.
+    @Published var informative = false
     @Published var admin = false
     @Published var networks: [WifiNetwork] = []
     @Published var problems: [String] = []
@@ -85,7 +87,7 @@ final class NodeSetupModel: ObservableObject {
     func connect(_ node: FoundNode) {
         stopScan()
         step = .connecting
-        message = t.trf("Conectando con %s… (iOS puede pedir emparejar)", node.name)
+        message = t.trf("Conectando con %s… (iOS puede pedir emparejar)", node.name); informative = true
         Task {
             if !(await link(node)) { step = .search; message = t.trf("No se pudo conectar con %s.", node.name); return }
             let reply = await ask("hello")
@@ -116,11 +118,11 @@ final class NodeSetupModel: ObservableObject {
     }
 
     func searchNetworks() {
-        busy = true; message = t.tr("Buscando redes Wi-Fi… (unos segundos)")
+        busy = true; message = t.tr("Buscando redes Wi-Fi… (unos segundos)"); informative = true
         Task {
             let reply = await ask("wifi.scan", timeout: 40)
             busy = false
-            if reply.ok { networks = WifiNetwork.list(reply.data); message = networks.isEmpty ? t.tr("No se oyó ninguna red.") : "" }
+            if reply.ok { networks = WifiNetwork.list(reply.data); message = networks.isEmpty ? t.tr("No se oyó ninguna red.") : ""; informative = true }
             else { message = NodeProtocol.errorText(reply.error, t) }
         }
     }
@@ -151,7 +153,7 @@ final class NodeSetupModel: ObservableObject {
     func check(firstWait: TimeInterval = 0) {
         guard let target else { return }
         step = .verify; busy = true; checking = true; outcome = nil; saved = false
-        message = t.tr("El nodo se reinicia. Comprobando su conexión…")
+        message = t.tr("El nodo se reinicia. Comprobando su conexión…"); informative = true
         checkTask?.cancel()
         checkTask = Task {
             if firstWait > 0 { try? await Task.sleep(nanoseconds: UInt64(firstWait * 1_000_000_000)) }
@@ -172,7 +174,7 @@ final class NodeSetupModel: ObservableObject {
                         if case .failed = last { failures += 1; if failures >= 2 { break } }   // the second time the same reason is not a coincidence
                     }
                 }
-                message = t.trf("Comprobando la conexión… (intento %s de 12)", attempt)
+                message = t.trf("Comprobando la conexión… (intento %s de 12)", attempt); informative = true
                 try? await Task.sleep(nanoseconds: 6_000_000_000)
             }
             if Task.isCancelled { return }
@@ -207,7 +209,7 @@ struct NodeSetupView: View {
     var body: some View {
         List {
             if !setup.message.isEmpty {
-                Section { Text(setup.message).foregroundColor(setup.saved ? Theme.ok : Theme.danger) }.listRowBackground(Theme.surface)
+                Section { Text(setup.message).foregroundColor(setup.saved ? Theme.ok : (setup.informative ? Theme.muted : Theme.danger)) }.listRowBackground(Theme.surface)
             }
             switch setup.step {
             case .search: SearchStep(setup: setup, paired: $paired)

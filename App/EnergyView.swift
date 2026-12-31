@@ -63,7 +63,7 @@ private struct EnergyBody: View {
                 }
                 Toggle(model.tr("Comparar con el periodo anterior"), isOn: $compare).font(.footnote)
                 if failed {
-                    Text(model.tr("El servidor no respondió a esta consulta. Pruebe un intervalo más corto o un paso mayor.")).font(.caption).foregroundColor(Theme.amber)
+                    Text(model.tr("El servidor no respondió a esta consulta. Prueba un intervalo más corto o un paso mayor.")).font(.caption).foregroundColor(Theme.amber)
                 } else if let answer {
                     EnergyResult(answer: answer)
                 } else {
@@ -72,15 +72,21 @@ private struct EnergyBody: View {
             }
         }
         .task {
-            guard let origin = model.activeOrigin else { return }
-            guard let read = try? await model.controller.api.energySubjects(origin) else { unavailable = true; return }
-            // an older server has no installation to declare: the sources are still offered
-            topology = try? await model.controller.api.energyTopology(origin)
-            subjects = read
+            // asked again while the section is open: a server that did not answer once may answer later
+            while !Task.isCancelled {
+                if let origin = model.activeOrigin, let read = try? await model.controller.api.energySubjects(origin) {
+                    // an older server has no installation to declare: the sources are still offered
+                    topology = try? await model.controller.api.energyTopology(origin)
+                    subjects = read; unavailable = false
+                    return
+                }
+                unavailable = true
+                try? await Task.sleep(nanoseconds: 10_000_000_000)
+            }
         }
         .task(id: EnergyKey(value: current?.value ?? "", range: rangeId, step: step, compare: compare)) {
             guard let origin = model.activeOrigin, let item = current else { return }
-            failed = false
+            failed = false; answer = nil   // the figures of the earlier choice are not shown under the new one
             let now = Int(Date().timeIntervalSince1970 * 1000)
             let query = EnergyQuery(kind: item.kind, subject: item.subject, step: step, fromMs: now - range.ms, toMs: now, compare: compare)
             if let read = try? await model.controller.api.energyHistory(origin, query: query) { answer = read } else { answer = nil; failed = true }

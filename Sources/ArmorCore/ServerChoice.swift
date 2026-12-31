@@ -18,6 +18,13 @@ public enum ServerChoice {
         return SavedInstallation(homeHost: (secure ? "https://" : "") + host, homePort: String(port), awayHost: "", awayPort: "443")
     }
 
+    /// What choosing a kept server makes of the saved installation: one of the two addresses of the installation in use leaves it as it is (its address for away stays); any other names a server alone.
+    public static func installation(for origin: String, current: SavedInstallation) -> SavedInstallation? {
+        let endpoints = current.endpoints
+        if let picked = ServerEndpoint.parse(origin), picked == endpoints.home || picked == endpoints.away { return current }
+        return installation(for: origin)
+    }
+
     /// The servers to offer: those with a session kept that the app still accepts, each once, with the one in use first.
     public static func offered(_ kept: [String], inUse: String) -> [String] {
         var seen = Set<String>()

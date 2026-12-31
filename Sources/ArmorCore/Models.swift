@@ -104,6 +104,14 @@ public struct SessionFacts: Equatable, Sendable {
 
 public struct TargetPoint: Equatable, Sendable { public let x: Double; public let y: Double }
 
+extension Int {
+    /// The whole number nearest towards zero, kept inside what an `Int` can hold; 0 for what is not a number. A server is never believed enough to stop the app.
+    static func clamping(_ value: Double) -> Int {
+        guard value.isFinite else { return 0 }
+        return Int(Swift.max(-9.0e15, Swift.min(9.0e15, value)))
+    }
+}
+
 public struct FieldNode: Equatable, Sendable, Identifiable {
     public let id: String
     public let online: Bool
@@ -125,6 +133,8 @@ public struct ArmorSnapshot: Equatable, Sendable {
     /// What the alarm panels did about that mode (only while the server syncs the modes to the panels); nil otherwise.
     public var panelSync: PanelSyncView?
     public var armed: Bool { mode == "armed" }
+    /// False when the answer did not say whether the system is armed.
+    public var hasMode = true
 
     public static func parse(_ root: JSON) -> ArmorSnapshot {
         let nodeObject = root.object("nodes") ?? [:]
@@ -134,7 +144,9 @@ public struct ArmorSnapshot: Equatable, Sendable {
                              alertLevel: node.str("alert_level", "normal"), stale: node.bool("stale"), targets: SiteParser.targets(node))
         }
         let armingMode = root.str("arming_mode")
-        return ArmorSnapshot(mode: root.str("mode", "disarmed"), revision: root.int("revision"), updatedAt: root.str("updated_at"), nodes: nodes, armingMode: armingMode.isEmpty ? nil : armingMode, panelSync: PanelSyncView.parse(root.object("panel_sync")))
+        var snapshot = ArmorSnapshot(mode: root.str("mode", "disarmed"), revision: root.int("revision"), updatedAt: root.str("updated_at"), nodes: nodes, armingMode: armingMode.isEmpty ? nil : armingMode, panelSync: PanelSyncView.parse(root.object("panel_sync")))
+        snapshot.hasMode = !root.str("mode").isEmpty
+        return snapshot
     }
 }
 
@@ -454,6 +466,15 @@ public struct CameraView: Equatable, Sendable, Identifiable {
     public let lens: LensHalf
     /// The real camera behind a window (the identifier the server knows).
     public let sourceId: String?
+    /// What the camera can do, as the operator noted it in Studio: nil when it never said (every button is shown).
+    public var ptz: Bool? = nil
+    public var zoom: Bool? = nil
+    public var canPanTilt: Bool { ptz != false }
+    public var canZoom: Bool { zoom != false }
+    /// A fixed camera with no zoom has nothing to move.
+    public var hasMovement: Bool { canPanTilt || canZoom }
+    /// The same window with what the camera it belongs to can move.
+    func keeping(movementOf camera: CameraView) -> CameraView { var window = self; window.ptz = camera.ptz; window.zoom = camera.zoom; return window }
 
     public init(id: String, name: String, liveVideoAvailable: Bool, layout: String? = nil, lens: LensHalf = .whole, sourceId: String? = nil) {
         self.id = id; self.name = name; self.liveVideoAvailable = liveVideoAvailable; self.layout = layout; self.lens = lens; self.sourceId = sourceId
@@ -467,7 +488,10 @@ public struct CameraView: Equatable, Sendable, Identifiable {
             let id = camera.str("id")
             if id.isEmpty { return nil }
             let layout = camera.str("layout")
-            return CameraView(id: id, name: camera.str("name", id), liveVideoAvailable: camera.bool("liveVideoAvailable"), layout: layout.isEmpty ? nil : layout)
+            var view = CameraView(id: id, name: camera.str("name", id), liveVideoAvailable: camera.bool("liveVideoAvailable"), layout: layout.isEmpty ? nil : layout)
+            if camera.has("ptz") { view.ptz = camera.bool("ptz", true) }
+            if camera.has("zoom") { view.zoom = camera.bool("zoom", true) }
+            return view
         }
     }
 }

@@ -48,6 +48,40 @@ public enum AlarmPolicy {
         t.trf("%s avisos de %s equipos: %s", event.count ?? 1, event.devices ?? 1, AlarmText.text(event.code ?? "", t))
     }
 
+    /// Older than this an event is history and wakes nobody, unless it raised an alarm that is still waiting.
+    public static let maxAge: TimeInterval = 15 * 60
+
+    /// Whether the event is older than `maxAge`; a time that cannot be read is not late.
+    public static func isLate(_ at: String, now: Date) -> Bool {
+        guard let then = TimeText.date(at) else { return false }
+        return now.timeIntervalSince(then) > maxAge
+    }
+
+    /// The events that are still news: the recent ones and, of the older ones, one for each raised alarm that nobody has confirmed and that goes on. `active` nil means the alarms could not be
+    /// read: the old raised alarms are then told rather than lost.
+    public static func stillNews(_ events: [ArmorEvent], active: [Alarm]?, now: Date) -> [ArmorEvent] {
+        var told = Set<String>()
+        var kept = Set<Int>()
+        for event in events.sorted(by: { $0.id > $1.id }) {
+            if !isLate(event.at, now: now) { kept.insert(event.id); continue }
+            guard event.type == "alarm", event.to == "raised" else { continue }
+            guard let active else { kept.insert(event.id); continue }
+            let found = active.first { alarm in
+                !alarm.acknowledged && !alarm.cleared && (event.alarmId.map { $0 == alarm.id } ?? (alarm.code == event.code && alarm.sourceId == event.subject))
+            }
+            if let found, told.insert(found.id).inserted { kept.insert(event.id) }
+        }
+        return events.filter { kept.contains($0.id) }
+    }
+
+    /// A notice that arrives late says when it happened.
+    public static func withTimes(_ notices: [AlarmNotice], of events: [ArmorEvent], now: Date, timeZone: TimeZone = .current) -> [AlarmNotice] {
+        notices.map { notice in
+            guard let event = events.first(where: { $0.id == notice.id }), isLate(event.at, now: now), let time = TimeText.short(event.at, now: now, timeZone: timeZone) else { return notice }
+            return AlarmNotice(id: notice.id, title: notice.title, text: notice.text + " · " + time, severity: notice.severity, kind: notice.kind, alarmId: notice.alarmId, cameraId: notice.cameraId, code: notice.code)
+        }
+    }
+
     /// The events worth a notification, oldest first: a node reaching HIGH, a camera that stops answering, and (only while armed) a node that goes offline or silent.
     /// An alarm raised by a device, by solar or electrical equipment, by an alarm panel or by a network node always wakes the operator.
     public static func notices(_ events: [ArmorEvent], armed: Bool, _ t: Translator, minLevel: Int? = nil) -> [AlarmNotice] {

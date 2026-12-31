@@ -233,9 +233,9 @@ public struct SolarOverview: Equatable, Sendable {
 
 public enum SolarParser {
     private static func numbers(_ list: Any?) -> [Double] { (list as? [Any])?.compactMap { ($0 as? Double) ?? ($0 as? Int).map { Double($0) } } ?? [] }
-    private static func whole(_ json: JSON, _ key: String) -> Int? { json.double(key).map { Int($0.rounded()) } }
+    private static func whole(_ json: JSON, _ key: String) -> Int? { json.double(key).map { Int.clamping($0.rounded()) } }
     private static func strings(_ list: Any?) -> [String] { (list as? [Any])?.compactMap { $0 as? String }.filter { !$0.trimmingCharacters(in: .whitespaces).isEmpty } ?? [] }
-    private static func ints(_ list: Any?) -> [Int] { numbers(list).map { Int($0) }.filter { $0 >= 0 } }
+    private static func ints(_ list: Any?) -> [Int] { numbers(list).map { Int.clamping($0) }.filter { $0 >= 0 } }
 
     public static func overview(_ root: JSON) -> SolarOverview {
         var out = SolarOverview()
@@ -380,7 +380,7 @@ public enum SolarParser {
     private static func moduleOf(_ m: JSON) -> SolarModule {
         var counters: [String: Int] = [:]
         for (key, value) in (m.object("counters") ?? [:]) {
-            if let number = (value as? Int) ?? (value as? Double).map({ Int($0) }), number >= 0 { counters[key] = number }
+            if let number = (value as? Int) ?? (value as? Double).map({ Int.clamping($0) }), number >= 0 { counters[key] = number }
         }
         return SolarModule(number: m.int("n"), present: m.bool("present"), voltageV: m.double("voltage_v"), currentA: m.double("current_a"), temperatureC: m.double("temperature_c"), socPercent: whole(m, "soc_percent"), state: m.str("state"),
                            cellsV: numbers(m["cells_v"]), temperaturesC: numbers(m["temperatures_c"]), capacityAh: m.double("capacity_ah"), fullCapacityAh: m.double("full_capacity_ah"), cycles: whole(m, "cycles"),
@@ -591,7 +591,7 @@ public enum SolarText {
     }
     public static func volts(_ value: Double?, _ digits: Int = 1) -> String { value.map { String(format: "%.\(digits)f V", $0) } ?? "—" }
     public static func amps(_ value: Double?, _ digits: Int = 1) -> String { value.map { String(format: "%.\(digits)f A", $0) } ?? "—" }
-    public static func percent(_ value: Double?) -> String { value.map { "\(Int($0.rounded())) %" } ?? "—" }
+    public static func percent(_ value: Double?) -> String { value.map { "\(Int.clamping($0.rounded())) %" } ?? "—" }
     public static func percent(_ value: Int?) -> String { value.map { "\($0) %" } ?? "—" }
     public static func hertz(_ value: Double?) -> String { value.map { String(format: "%.1f Hz", $0) } ?? "—" }
     public static func celsius(_ value: Double?) -> String { value.map { String(format: "%.0f °C", $0) } ?? "—" }
@@ -638,7 +638,7 @@ public enum SolarText {
     /// The spread between the highest and the lowest cell, in millivolts: the number that tells an unbalanced pack.
     public static func cellSpreadMv(_ cells: [Double]) -> Int? {
         guard cells.count >= 2, let high = cells.max(), let low = cells.min() else { return nil }
-        return Int(((high - low) * 1000).rounded())
+        return Int.clamping(((high - low) * 1000).rounded())
     }
 
     /// The color class of a state of charge for the screens: "alert" under 20 %, "warn" under 40 %, "ok" above, "none" without a reading.

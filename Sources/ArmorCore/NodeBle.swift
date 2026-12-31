@@ -229,10 +229,13 @@ public enum SetupCode {
 public enum NodeSettingsPatch {
     public struct Form: Equatable, Sendable {
         public var name = ""
-        public var useWifi = false
+        public var useWifi = false { didSet { connectionChosen = true } }
+        /// True once the person chose the connection (or the kind of address): until then the node keeps its own.
+        public private(set) var connectionChosen = false
         public var wifiSsid = ""
         public var wifiPassword = ""
-        public var fixedAddress = false
+        public var fixedAddress = false { didSet { addressingChosen = true } }
+        public private(set) var addressingChosen = false
         public var address = ""
         public var netmask = "255.255.255.0"
         public var gateway = ""
@@ -280,7 +283,7 @@ public enum NodeSettingsPatch {
         func trimmed(_ s: String) -> String { s.trimmingCharacters(in: .whitespaces) }
         var patch: JSON = [:]
         if !trimmed(form.name).isEmpty { patch["node"] = ["name": trimmed(form.name)] }
-        patch["uplink"] = form.useWifi ? "wifi" : "ethernet"
+        if form.connectionChosen { patch["uplink"] = form.useWifi ? "wifi" : "ethernet" }
         if form.useWifi {
             var sta: JSON = ["enabled": true, "ssid": form.wifiSsid]
             if !form.wifiPassword.isEmpty { sta["password"] = form.wifiPassword }
@@ -292,7 +295,7 @@ public enum NodeSettingsPatch {
             ip["address"] = trimmed(form.address); ip["netmask"] = trimmed(form.netmask); ip["gateway"] = trimmed(form.gateway)
             ip["dns1"] = trimmed(form.dns).isEmpty ? trimmed(form.gateway) : trimmed(form.dns)
         }
-        patch["ip"] = ip
+        if form.addressingChosen { patch["ip"] = ip }
         if !trimmed(form.brokerUri).isEmpty {
             var mqtt: JSON = ["enabled": true, "uri": trimmed(form.brokerUri)]
             if !trimmed(form.brokerUser).isEmpty { mqtt["username"] = trimmed(form.brokerUser) }

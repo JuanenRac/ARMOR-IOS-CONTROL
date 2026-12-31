@@ -8,6 +8,7 @@ struct HomeView: View {
     @State private var preflight: Preflight?
     @StateObject private var nodeHealth = NodeHealthState()
     @State private var confirmArm = false
+    @State private var preflightFailed = false
     @State private var askDisarm = false
     @State private var pin = ""
     // the arming modes of the server (Away, Home, Night), while the server has them on
@@ -21,6 +22,15 @@ struct HomeView: View {
 
     private var modes: ArmingModesView? { model.state.armingModes.flatMap { $0.enabled ? $0 : nil } }
 
+    private var known: Bool { model.state.statusKnown }
+    private var statusSymbol: String { !known ? "questionmark.circle" : (model.state.snapshot.armed ? "lock.shield.fill" : "lock.open.fill") }
+    private var statusTint: Color { !known ? Theme.muted : (model.state.snapshot.armed ? Theme.ok : Theme.amber) }
+    private var statusTitle: String { !known ? model.tr("Sin datos del sistema") : (model.state.snapshot.armed ? model.tr("Sistema ARMADO") : model.tr("Sistema DESARMADO")) }
+    /// Over a status that is not being read any more: that the server is silent and of when the data are.
+    private var staleLine: String {
+        guard let at = model.state.statusAt else { return model.tr("Servidor sin respuesta") }
+        return model.trf("Servidor sin respuesta: datos de las %s", TimeText.short(at, now: Date()))
+    }
     private var canChange: Bool { model.state.facts.canChange }
     private var canArm: Bool { model.state.facts.can(CapabilityAction.arm) }
     private var canDisarm: Bool { model.state.facts.can(CapabilityAction.disarm) }
@@ -31,11 +41,12 @@ struct HomeView: View {
                 VStack(spacing: 12) {
                     Card {
                         HStack {
-                            Image(systemName: model.state.snapshot.armed ? "lock.shield.fill" : "lock.open.fill").font(.largeTitle)
-                                .foregroundColor(model.state.snapshot.armed ? Theme.ok : Theme.amber)
+                            Image(systemName: statusSymbol).font(.largeTitle)
+                                .foregroundColor(statusTint)
+                                .accessibilityHidden(true)
                                 .panicGesture(offered: model.state.facts.panicGesture && model.state.facts.canChange) { model.panicGesture() }   // hidden: only while the server offers it
                             VStack(alignment: .leading) {
-                                Text(model.state.snapshot.armed ? model.tr("Sistema ARMADO") : model.tr("Sistema DESARMADO")).font(.title3.weight(.bold))
+                                Text(statusTitle).font(.title3.weight(.bold))
                                 Text(model.isAway ? model.tr("Fuera de casa") : model.tr("En casa")).font(.caption).foregroundColor(Theme.muted)
                                 if modes != nil, model.state.snapshot.armed, let mode = model.state.snapshot.armingMode, mode != "disarmed" {
                                     Text(model.trf("Modo: %s", ArmingText.name(mode, model.translator))).font(.caption.weight(.semibold))
@@ -43,8 +54,10 @@ struct HomeView: View {
                             }
                             Spacer()
                         }
-                        if model.state.lastRefreshFailed { Text(model.tr("Servidor sin respuesta")).font(.caption).foregroundColor(Theme.amber) }
-                        if model.state.snapshot.armed {
+                        if model.state.lastRefreshFailed { Text(staleLine).font(.caption).foregroundColor(Theme.amber) }
+                        if !known {
+                            EmptyView()   // nothing is offered over a state nobody has read
+                        } else if model.state.snapshot.armed {
                             if modes != nil {
                                 Button(model.tr("Modo de armado")) { pickMode = true }.buttonStyle(PrimaryButtonStyle(color: Theme.ok)).disabled(!canArm || model.busy)
                             }
@@ -54,7 +67,8 @@ struct HomeView: View {
                         } else {
                             Button(model.tr("Armar")) { Task { await prepareArm() } }.buttonStyle(PrimaryButtonStyle(color: Theme.ok)).disabled(!canArm || model.busy)
                         }
-                        if !canChange { Text(model.tr("Tu usuario solo puede mirar: no puede cambiar nada.")).font(.caption).foregroundColor(Theme.muted) }
+                        if !model.state.factsKnown { Text(model.tr("No se han podido leer tus permisos.")).font(.caption).foregroundColor(Theme.amber) }
+                        else if !canChange { Text(model.tr("Tu usuario solo puede mirar: no puede cambiar nada.")).font(.caption).foregroundColor(Theme.muted) }
                     }
 
                     if modes != nil, let line = ArmingText.panelLine(model.state.snapshot.panelSync, model.translator) {
@@ -78,7 +92,7 @@ struct HomeView: View {
                         Text(model.tr("Estado de los nodos")).font(.headline)
                         ForEach(model.state.snapshot.nodes) { node in
                             HStack {
-                                Circle().fill(color(node)).frame(width: 10, height: 10)
+                                Circle().fill(color(node)).frame(width: 10, height: 10).accessibilityLabel(!node.online ? model.tr("fuera de línea") : (node.stale ? model.tr("sin señal") : model.tr("en línea")))
                                 Text(node.id)
                                 Spacer()
                                 Text(node.alertLevel == "high" ? model.tr("ALTA") : node.alertLevel).font(.caption).foregroundColor(node.alertLevel == "high" ? Theme.danger : Theme.muted)
@@ -97,7 +111,7 @@ struct HomeView: View {
                 Button(model.tr("Armar igualmente"), role: .destructive) { Task { if let mode = modeAfterCheck { modeAfterCheck = nil; await chooseMode(mode, checked: true) } else { await arm() } } }
                 Button(model.tr("Cancelar"), role: .cancel) {}
             } message: {
-                Text((preflight?.issues ?? []).map { Preflight.describe($0, model.translator) }.joined(separator: "\n"))
+                Text(preflightFailed ? model.tr("No se pudo comprobar qué quedaría sin vigilar.") : (preflight?.issues ?? []).map { Preflight.describe($0, model.translator) }.joined(separator: "\n"))
             }
             .confirmationDialog(model.tr("Modo de armado"), isPresented: $pickMode, titleVisibility: .visible) {
                 if let modes {
@@ -163,7 +177,9 @@ struct HomeView: View {
     private func prepareArm() async {
         let found = try? await model.controller.preflight()
         preflight = found
-        if let found, !found.issues.isEmpty { confirmArm = true } else { await arm() }
+        preflightFailed = found == nil
+        // without the check nobody knows what would stay unwatched: that is asked, not taken as "nothing wrong"
+        if found?.issues.isEmpty == true { await arm() } else { confirmArm = true }
     }
 
     /// The words of one button of the picker: what it does (arm or switch to) the mode, and what the mode defends.
@@ -178,7 +194,8 @@ struct HomeView: View {
     private func chooseMode(_ mode: String, checked: Bool = false, confirm: Bool = false, typedPin: String? = nil) async {
         if !checked && !model.state.snapshot.armed {
             let found = try? await model.controller.preflight()
-            if let found, ArmingText.showsCheck(systemArmed: false, check: found) { preflight = found; modeAfterCheck = mode; confirmArm = true; return }
+            preflightFailed = found == nil
+            if found.map({ ArmingText.showsCheck(systemArmed: false, check: $0) }) ?? true { preflight = found; modeAfterCheck = mode; confirmArm = true; return }
         }
         let typed = (typedPin ?? "").isEmpty ? nil : typedPin
         modePin = ""

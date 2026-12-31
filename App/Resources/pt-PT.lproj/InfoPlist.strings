@@ -5,4 +5,4 @@
 "NSCameraUsageDescription" = "Lê o código QR de emparelhamento de um nó ou o código QR de registo de uma instalação.";
 "NSMicrophoneUsageDescription" = "Grava a frase de um comando falado para a enviar ao teu servidor A.R.M.O.R., apenas quando ativas essa opção e tocas no botão.";
 "NSLocationWhenInUseUsageDescription" = "Lê uma vez onde estás para o guardar como a tua casa, apenas quando ativas o lembrete ao sair de casa.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Deteta que o teu telemóvel sai de casa, mesmo com a aplicação fechada, para te lembrar de armar o alarme. A tua localização não é enviada para lado nenhum.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Deteta que o teu telemóvel sai de casa, mesmo com a aplicação fechada, para te lembrar de armar o alarme. A sua localização não sai do telefone; só se ativar a partilha da sua presença é que o seu servidor sabe se está em casa ou fora.";

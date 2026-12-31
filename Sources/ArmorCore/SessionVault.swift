@@ -17,19 +17,27 @@ public enum SecretRead: Equatable, Sendable {
 public protocol SecretStore: AnyObject {
     func read(_ key: String) -> SecretRead
     /// `tiedToUnlock` chooses the accessibility class of the item: only while the phone is unlocked, or after the first unlocking.
-    func write(_ key: String, _ value: String, tiedToUnlock: Bool)
+    /// False when the secret could not be kept; what was there before is then still there.
+    @discardableResult
+    func write(_ key: String, _ value: String, tiedToUnlock: Bool) -> Bool
     func remove(_ key: String)
 }
 
 public final class MemorySecrets: SecretStore {
     public var items: [String: (value: String, tied: Bool)] = [:]
     public var phoneLocked = false
+    /// A test can make every write fail, as a full or locked Keychain would.
+    public var failsToWrite = false
     public init() {}
     public func read(_ key: String) -> SecretRead {
         guard let item = items[key] else { return .absent }
         return item.tied && phoneLocked ? .locked : .value(item.value)
     }
-    public func write(_ key: String, _ value: String, tiedToUnlock: Bool) { items[key] = (value, tiedToUnlock) }
+    public func write(_ key: String, _ value: String, tiedToUnlock: Bool) -> Bool {
+        if failsToWrite { return false }
+        items[key] = (value, tiedToUnlock)
+        return true
+    }
     public func remove(_ key: String) { items[key] = nil }
 }
 
@@ -52,7 +60,7 @@ public final class SessionVault {
         var moved = true
         for key in keptKeys() {
             switch secrets.read(key) {
-            case .value(let text): secrets.write(key, text, tiedToUnlock: on)
+            case .value(let text): if !secrets.write(key, text, tiedToUnlock: on) { moved = false }
             case .locked: moved = false
             case .absent: break
             }
