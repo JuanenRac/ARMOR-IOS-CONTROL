@@ -139,9 +139,9 @@ final class SessionAndScreensTests: XCTestCase {
     }
 
     func testChoosingAnAddressOfTheInstallationKeepsBoth() {
-        let both = SavedInstallation(homeHost: "192.168.0.50", homePort: "8080", awayHost: "casa.example.org", awayPort: "443")
+        let both = SavedInstallation(homeHost: "192.168.0.50", homePort: "8080", awayHost: "https://casa.example.org", awayPort: "443")
         XCTAssertEqual(ServerChoice.installation(for: "http://192.168.0.50:8080", current: both), both)
-        XCTAssertEqual(ServerChoice.installation(for: "https://casa.example.org", current: both), both)
+        XCTAssertEqual(ServerChoice.installation(for: "https://casa.example.org:443", current: both), both)
         XCTAssertEqual(ServerChoice.installation(for: "https://otra.example.org", current: both)?.awayHost, "")
     }
 
