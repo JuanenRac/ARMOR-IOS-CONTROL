@@ -4,6 +4,8 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+## [0.1.9] - Honest screens, notices with the app closed and no password kept
+
 ### Added
 
 - **Recording from the camera screen:** start and stop it, and see on the grid which cameras are recording.
