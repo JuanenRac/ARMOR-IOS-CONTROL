@@ -25,6 +25,19 @@ public struct MachineUpdatePreview: Equatable, Sendable {
     public let expiresInS: Int
 }
 
+/// What a preview with nothing to install means.
+public enum MachineVerdict: Equatable, Sendable { case upToDate, notChecked, notInstalled, ahead, cannotInstall, unknown }
+
+public func machineVerdict(_ preview: MachineUpdatePreview) -> MachineVerdict {
+    let state = preview.state.lowercased()
+    if preview.updateAvailable { return .cannotInstall }
+    if state == "up to date" { return .upToDate }
+    if (state.contains("unknown") && state.contains("github")) || state.contains("not checked") { return .notChecked }
+    if state.hasPrefix("not installed") { return .notInstalled }
+    if state.hasPrefix("ahead") { return .ahead }
+    return .unknown
+}
+
 public struct MachineJobStep: Equatable, Sendable, Identifiable {
     public let id: String, state: String
     public let percent: Double
@@ -103,6 +116,18 @@ public enum MachineUpdateParser {
 
 /// The wording of the update of the machine (the source phrases are Spanish; the translator gives them in the language chosen).
 public enum MachineUpdateText {
+    /// The words of a preview with nothing to install.
+    public static func verdict(_ verdict: MachineVerdict, _ t: Translator) -> String {
+        switch verdict {
+        case .upToDate: return t.tr("Ya está al día.")
+        case .notChecked: return t.tr("No se ha podido consultar GitHub: no se sabe si hay una versión nueva.")
+        case .notInstalled: return t.tr("El programa no está instalado en el equipo.")
+        case .ahead: return t.tr("La versión instalada es más nueva que la publicada.")
+        case .cannotInstall: return t.tr("Hay una versión nueva, pero ahora no se puede instalar desde aquí.")
+        case .unknown: return t.tr("No se puede saber si está al día.")
+        }
+    }
+
     /// Why the update is not on, in words. The switch is the owner's: off at the server (ARMOR_CM5_UPDATE) and on the maintenance helper until they turn it on.
     public static func reason(_ reason: String, _ t: Translator) -> String {
         switch reason {

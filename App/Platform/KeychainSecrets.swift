@@ -33,12 +33,15 @@ final class KeychainSecrets: SecretStore {
         }
     }
 
-    func write(_ key: String, _ value: String, tiedToUnlock: Bool) {
-        remove(key)
-        var item = base(key)
-        item[kSecValueData as String] = Data(value.utf8)
-        item[kSecAttrAccessible as String] = tiedToUnlock ? kSecAttrAccessibleWhenUnlockedThisDeviceOnly : kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
-        SecItemAdd(item as CFDictionary, nil)
+    /// Updates in place (so a failure keeps the earlier value) and adds only what was not there; false when the Keychain refused.
+    @discardableResult
+    func write(_ key: String, _ value: String, tiedToUnlock: Bool) -> Bool {
+        var changes: [String: Any] = [kSecValueData as String: Data(value.utf8)]
+        changes[kSecAttrAccessible as String] = tiedToUnlock ? kSecAttrAccessibleWhenUnlockedThisDeviceOnly : kSecAttrAccessibleAfterFirstUnlockThisDeviceOnly
+        let updated = SecItemUpdate(base(key) as CFDictionary, changes as CFDictionary)
+        if updated != errSecItemNotFound { return updated == errSecSuccess }
+        let item = base(key).merging(changes) { _, new in new }
+        return SecItemAdd(item as CFDictionary, nil) == errSecSuccess
     }
 
     func remove(_ key: String) { SecItemDelete(base(key) as CFDictionary) }

@@ -17,7 +17,7 @@ struct AlarmDetailView: View {
                     if let quiet = alarm.quiet, !AlarmPolicy.isElectronicsFault(alarm.code) { Text(BatteryMark.text(quiet, model.translator)).font(.footnote).foregroundColor(Theme.amber) }
                     line(model.tr("Gravedad"), AlarmText.severityLabel(alarm.severity, model.translator))
                     line(model.tr("Origen"), alarm.sourceId)
-                    line(model.tr("Hora"), alarm.raisedAt)
+                    line(model.tr("Hora"), TimeText.full(alarm.raisedAt))
                     line(model.tr("Estado"), alarm.acknowledged ? model.tr("confirmada") : model.tr("Sin confirmar"))
                     if alarm.falseAlarm == true { line(model.tr("Falsa alarma"), model.tr("sí")) }
                     // what the alarm means and what to check, from the table every client shares; nothing when the code has none

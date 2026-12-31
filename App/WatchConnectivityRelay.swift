@@ -1,7 +1,7 @@
 // ARMOR-IOS-CONTROL - the Apple Watch: WatchConnectivity on the iPhone. It carries the messages of WatchRelay (ArmorCore) to the watch and takes back the confirmation.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
-// Used only while the option of the watch is on (off by default). Messages are live ones: an alert is sent only when the watch can be reached now, never queued, so an old alert does not turn up later.
+// Used only while the option of the watch is on (off by default). Messages are live ones; an alert (and its clear) that cannot be sent now waits only as long as the alert lives, so an old one never turns up later.
 // The same carrier of the Wear OS side is the Data Layer; the contract and the rules are the same (ArmorCore/WatchRelay.swift). Nothing here has run with a real watch.
 import ArmorCore
 import Foundation
@@ -9,6 +9,7 @@ import WatchConnectivity
 
 final class WatchConnectivityRelay: NSObject, WatchTransport, WCSessionDelegate {
     static let shared = WatchConnectivityRelay()
+    private let outbox = WatchOutbox()
 
     /// Whether the option of the watch is on (set by the model; read when a confirmation arrives).
     var isEnabled = false
@@ -31,14 +32,22 @@ final class WatchConnectivityRelay: NSObject, WatchTransport, WCSessionDelegate 
     }
 
     func send(path: String, payload: String) {
-        guard canSend else { return }
+        guard canSend else { if isEnabled && path == WatchRelay.pathToWatch { outbox.keep(payload) }; return }
         WCSession.default.sendMessage(["path": path, "text": payload], replyHandler: nil, errorHandler: nil)
     }
 
-    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) {}
+    /// What waited for the watch, while it is still alive.
+    private func flush() {
+        let waiting = outbox.drain()
+        guard isEnabled, !waiting.isEmpty else { return }
+        send(path: WatchRelay.pathToWatch, payload: WatchRelay.relayMessage(true))
+        for payload in waiting { send(path: WatchRelay.pathToWatch, payload: payload) }
+    }
+
+    func session(_ session: WCSession, activationDidCompleteWith activationState: WCSessionActivationState, error: Error?) { if canSend { flush() } }
 
     func sessionReachabilityDidChange(_ session: WCSession) {
-        if session.isReachable { Task { await onReachable?() } }
+        if session.isReachable { flush(); Task { await onReachable?() } }
     }
 
     func sessionDidBecomeInactive(_ session: WCSession) {}

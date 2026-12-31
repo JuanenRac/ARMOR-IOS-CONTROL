@@ -6,11 +6,12 @@ import ArmorCore
 
 @MainActor
 final class ElectricalState: ObservableObject {
+    @Published var status = ReadStatus()
     @Published var overview: ElectricalOverview?
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
-        if let value = try? await model.controller.api.electrical(origin) { overview = value }
+        if let value = try? await model.controller.api.electrical(origin) { overview = value; status.succeeded() } else { status.failed() }
     }
 
     func watch(model: AppModel) async {
@@ -35,6 +36,7 @@ struct ElectricalView: View {
 
     var body: some View {
         List {
+            if let notice = electrical.status.notice(model.translator) { Section { Text(notice).font(.footnote).foregroundColor(Theme.amber) }.listRowBackground(Theme.surface) }
             NodeFinderPanel(knownIds: electrical.overview?.nodes.map(\.nodeId) ?? [])
             Section { Text(headline).font(.footnote).foregroundColor(Theme.muted) }.listRowBackground(Theme.surface)
             if let data = electrical.overview {

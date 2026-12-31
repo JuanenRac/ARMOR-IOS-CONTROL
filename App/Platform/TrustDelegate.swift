@@ -10,6 +10,7 @@ final class TrustDelegate: NSObject, URLSessionDelegate {
     private let pins: PinStore
     private let lock = NSLock()
     private var mismatchHost: String?
+    private var unpairedHost: String?
     /// Set when a first-use pin is kept, so the screen can say "paired with this server".
     var onPinned: ((String, String) -> Void)?
 
@@ -17,6 +18,9 @@ final class TrustDelegate: NSObject, URLSessionDelegate {
 
     /// True once if a certificate was refused because it did not match the pin.
     func takeMismatch() -> Bool { lock.lock(); defer { lock.unlock() }; let had = mismatchHost != nil; mismatchHost = nil; return had }
+
+    /// True once if a certificate was refused because its authority was never paired with this phone.
+    func takeUnpaired() -> Bool { lock.lock(); defer { lock.unlock() }; let had = unpairedHost != nil; unpairedHost = nil; return had }
 
     func urlSession(_ session: URLSession, didReceive challenge: URLAuthenticationChallenge, completionHandler: @escaping (URLSession.AuthChallengeDisposition, URLCredential?) -> Void) {
         guard challenge.protectionSpace.authenticationMethod == NSURLAuthenticationMethodServerTrust, let trust = challenge.protectionSpace.serverTrust else {
@@ -72,7 +76,7 @@ final class TrustDelegate: NSObject, URLSessionDelegate {
             completionHandler(.cancelAuthenticationChallenge, nil)
         case .unknownAuthority:
             // a private authority nobody paired with: refused; the person pairs from Settings (QR code of Studio) first
-            lock.lock(); mismatchHost = host; lock.unlock()
+            lock.lock(); unpairedHost = host; lock.unlock()
             completionHandler(.cancelAuthenticationChallenge, nil)
         }
     }

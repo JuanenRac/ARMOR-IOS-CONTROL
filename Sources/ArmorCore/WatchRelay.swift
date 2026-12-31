@@ -12,6 +12,34 @@ public protocol WatchTransport: AnyObject {
     func send(path: String, payload: String)
 }
 
+/// The messages that could not reach the watch yet: each waits only as long as the alert lives, and never more than `capacity` of them.
+public final class WatchOutbox: @unchecked Sendable {
+    public static let capacity = 32
+    private let now: () -> Int64
+    private let lock = NSLock()
+    private var waiting: [(payload: String, expiresAt: Int64)] = []
+
+    public init(now: @escaping () -> Int64 = { Int64(Date().timeIntervalSince1970) }) { self.now = now }
+
+    /// Keeps a message; only alerts and their clears wait (the rest says what is true when it is sent and is made again).
+    public func keep(_ payload: String) {
+        guard let data = payload.data(using: .utf8), let object = try? JSONSerialization.jsonObject(with: data) as? [String: Any], let type = object["type"] as? String, type == "alert" || type == "alert_clear" else { return }
+        let ttl = object["ttlSeconds"] as? Int ?? WatchRelay.criticalTtlSeconds
+        lock.lock(); defer { lock.unlock() }
+        waiting.append((payload, now() + Int64(ttl)))
+        while waiting.count > Self.capacity { waiting.removeFirst() }
+    }
+
+    /// Takes everything still alive, oldest first.
+    public func drain() -> [String] {
+        lock.lock(); defer { lock.unlock() }
+        let time = now()
+        let alive = waiting.filter { $0.expiresAt > time }.map(\.payload)
+        waiting = []
+        return alive
+    }
+}
+
 /// The alerts the phone sent and that the watch may confirm: alert id to the alarm it stands for, for a while, and never more than `capacity`.
 public final class SentAlerts {
     public static let capacity = 32
@@ -30,6 +58,16 @@ public final class SentAlerts {
         entries.append(Entry(alertId: alertId, alarmId: alarmId, expiresAt: now() + Int64(ttlSeconds)))
         while entries.count > Self.capacity { entries.removeFirst() }
     }
+
+    /// The alerts of these alarms, taken out: what the watch must stop showing.
+    public func closed(_ alarmIds: Set<String>) -> [String] {
+        lock.lock(); defer { lock.unlock() }
+        let gone = entries.filter { alarmIds.contains($0.alarmId) }.map(\.alertId)
+        entries.removeAll { alarmIds.contains($0.alarmId) }
+        return gone
+    }
+
+    public var isEmpty: Bool { lock.lock(); defer { lock.unlock() }; return entries.isEmpty }
 
     /// The alarm of `alertId` when the phone sent it and it has not expired; one confirmation only (the entry is used up).
     public func take(_ alertId: String) -> String? {
@@ -106,6 +144,12 @@ public enum WatchRelay {
             out.append(character)
         }
         return out
+    }
+
+    /// What takes off the watch the alerts of the alarms that were confirmed (or closed) somewhere else.
+    public static func followed(active: [Alarm], recent: [Alarm]) -> [String] {
+        let done = Set((active.filter { $0.acknowledged } + recent).map(\.id))
+        return sent.closed(done).map(clearMessage)
     }
 
     /// The alert message of a notice, or nil when it has nothing to say (the watch refuses an empty title or text).

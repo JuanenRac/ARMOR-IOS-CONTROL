@@ -117,6 +117,17 @@ public final class TrustedPhone: @unchecked Sendable {
         } catch { return false }
     }
 
+    /// Asks the server to forget this phone and forgets the id only when it did (or did not know it); otherwise the error says why and everything stays.
+    public func remove(_ origin: String) async throws {
+        if let id = settings.id(origin) {
+            do { try await api.trustRemove(origin, id: id) } catch let error as ArmorApiError where error.status == 404 {}
+        }
+        settings.clear(origin)
+    }
+
+    /// The person's switch goes off: no session is renewed with this phone any more.
+    public func switchOff() { settings.enabled = false }
+
     /// The person turned it off, or signed out of this server: the server forgets the phone (when it can be asked) and so does the app. The key is kept for the other servers unless `dropKey`.
     public func end(_ origin: String, dropKey: Bool = false) async {
         if let id = settings.id(origin) { try? await api.trustRemove(origin, id: id) }

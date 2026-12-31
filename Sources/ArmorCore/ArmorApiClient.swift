@@ -319,6 +319,10 @@ public final class ArmorApiClient: ArmorApi, @unchecked Sendable {
     }
 
     public func snapshot(_ origin: String, cameraId: String) async throws { _ = try await send(origin, "/api/v1/cameras/\(Self.part(cameraId))/snapshot", "POST", nil, [201]) }
+    public func recording(_ origin: String, cameraId: String, start: Bool) async throws {
+        let verb = start ? "start" : "stop"
+        _ = try await send(origin, "/api/v1/cameras/\(Self.part(cameraId))/recordings/\(verb)", "POST", nil, [start ? 202 : 200])
+    }
     public func media(_ origin: String) async throws -> MediaCatalogueView { EvidenceParser.catalogue(try await getJson(origin, "/api/v1/media")) }
 
     public func deleteMedia(_ origin: String, item: MediaItemView) async throws { _ = try await send(origin, EvidenceParser.path(item), "DELETE", nil, [204]) }

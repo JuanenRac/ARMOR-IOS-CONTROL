@@ -6,11 +6,12 @@ import ArmorCore
 
 @MainActor
 final class NodeHealthState: ObservableObject {
+    @Published var status = ReadStatus()
     @Published var overview: NodeHealthOverview?
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
-        if let value = try? await model.controller.api.nodeHealth(origin) { overview = value }
+        if let value = try? await model.controller.api.nodeHealth(origin) { overview = value; status.succeeded() } else { status.failed() }
     }
 
     /// The pace is the one of the services screen (Resources/polling.json): the nodes report once a minute, so asking more often gains nothing.
@@ -38,6 +39,7 @@ struct NodeHealthScreen: View {
     var body: some View {
         let t = model.translator
         List {
+            if let notice = health.status.notice(model.translator) { Section { Text(notice).font(.footnote).foregroundColor(Theme.amber) }.listRowBackground(Theme.surface) }
             if let data = health.overview {
                 Section {
                     Text(NodeHealthText.summary(data, t)).font(.footnote).foregroundColor(data.totals.withWarnings > 0 ? Theme.amber : Theme.muted)
@@ -77,7 +79,7 @@ struct NodeHealthScreen: View {
         let unexpected = NodeHealthText.isUnexpected(node.resetReason)
         return Section {
             HStack {
-                Circle().fill(tint(node)).frame(width: 10, height: 10)
+                Circle().fill(tint(node)).frame(width: 10, height: 10).accessibilityLabel(NodeHealthText.status(node.status, t))
                 VStack(alignment: .leading, spacing: 1) {
                     Text(node.nodeId).font(.subheadline.weight(.semibold))
                     Text(NodeHealthText.family(node.family, t) + " · " + node.firmware + (node.board.map { " · \($0)" } ?? "")).font(.caption).foregroundColor(Theme.muted)

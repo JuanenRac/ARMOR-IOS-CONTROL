@@ -6,12 +6,13 @@ import ArmorCore
 
 @MainActor
 final class NetworkState: ObservableObject {
+    @Published var status = ReadStatus()
     @Published var overview: NetworkOverview?
     @Published var scanning = false
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
-        if let value = try? await model.controller.api.network(origin) { overview = value }
+        if let value = try? await model.controller.api.network(origin) { overview = value; status.succeeded() } else { status.failed() }
     }
 
     func watch(model: AppModel) async {
@@ -63,6 +64,7 @@ struct NetworkView: View {
 
     var body: some View {
         List {
+            if let notice = network.status.notice(model.translator) { Section { Text(notice).font(.footnote).foregroundColor(Theme.amber) }.listRowBackground(Theme.surface) }
             Section { Text(headline).font(.footnote).foregroundColor(Theme.muted) }.listRowBackground(Theme.surface)
             if let data = network.overview {
                 if data.isEmpty {
@@ -72,11 +74,13 @@ struct NetworkView: View {
                             Text(model.tr("Cuando un nodo ARMOR-NETWORK vigile la red, aparecerán aquí: si hay internet, los dispositivos y lo que cambia.")).font(.footnote).foregroundColor(Theme.muted)
                         }
                     }.listRowBackground(Theme.surface)
-                } else if let node = data.nodes.first {
-                    internetSection(node, data)
-                    devicesSection(node)
+                } else {
+                    ForEach(data.nodes, id: \.nodeId) { node in
+                        internetSection(node, data)
+                        devicesSection(node)
+                    }
                     if !data.outages.isEmpty { outagesSection(data) }
-                    if !data.events.isEmpty { eventsSection(data, node.devices) }
+                    if !data.events.isEmpty { eventsSection(data, data.nodes.flatMap { $0.devices }) }
                 }
             }
         }

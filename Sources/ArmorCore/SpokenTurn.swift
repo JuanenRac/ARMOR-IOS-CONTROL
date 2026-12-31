@@ -36,8 +36,7 @@ public final class VoiceTokenVault {
     public func save(_ token: String) -> Bool {
         let clean = token.trimmingCharacters(in: .whitespacesAndNewlines)
         guard Self.isValid(clean) else { return false }
-        secrets.write(Self.key, clean, tiedToUnlock: true)
-        return true
+        return secrets.write(Self.key, clean, tiedToUnlock: true)
     }
 
     /// The token, or nil when there is none or the phone is locked (what is kept is then left alone).

@@ -5,11 +5,12 @@ import ArmorCore
 
 @MainActor
 final class ServicesState: ObservableObject {
+    @Published var status = ReadStatus()
     @Published var overview: ServicesOverview?
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
-        if let value = try? await model.controller.api.services(origin) { overview = value }
+        if let value = try? await model.controller.api.services(origin) { overview = value; status.succeeded() } else { status.failed() }
     }
 
     func watch(model: AppModel) async {
@@ -37,6 +38,7 @@ struct ServicesView: View {
     var body: some View {
         let nowMs = Int(Date().timeIntervalSince1970 * 1000)
         List {
+            if let notice = services.status.notice(model.translator) { Section { Text(notice).font(.footnote).foregroundColor(Theme.amber) }.listRowBackground(Theme.surface) }
             if let data = services.overview {
                 Section { Text(ServicesText.summary(data, model.translator)).font(.footnote).foregroundColor(Theme.muted) }.listRowBackground(Theme.surface)
                 if !data.systemd {
@@ -72,7 +74,7 @@ struct ServicesView: View {
         if service.enabled == true { line += model.tr(" · arranca solo") }
         return VStack(alignment: .leading, spacing: 2) {
             HStack {
-                Circle().fill(stateColor(service.state)).frame(width: 10, height: 10)
+                Circle().fill(stateColor(service.state)).frame(width: 10, height: 10).accessibilityLabel(ServicesText.state(service.state, t))
                 Text(service.name).font(.subheadline.weight(.semibold))
                 Spacer()
                 Text(ServicesText.state(service.state, t)).font(.caption).foregroundColor(stateColor(service.state))

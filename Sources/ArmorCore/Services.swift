@@ -19,7 +19,7 @@ public struct ServicesOverview: Equatable, Sendable {
 }
 
 public enum ServicesParser {
-    private static func whole(_ json: JSON, _ key: String) -> Int? { json.double(key).map { Int($0) } }
+    private static func whole(_ json: JSON, _ key: String) -> Int? { json.double(key).map { Int.clamping($0) } }
     private static func text(_ json: JSON, _ key: String) -> String? {
         guard json.has(key) else { return nil }
         let value = json.str(key)

@@ -6,13 +6,14 @@ import ArmorCore
 
 @MainActor
 final class SolarState: ObservableObject {
+    @Published var status = ReadStatus()
     @Published var overview: SolarOverview?
     @Published var refused: [RefusedBattery] = []
     @Published var extras = SolarExtras()
 
     func load(model: AppModel) async {
         guard let origin = model.activeOrigin else { return }
-        if let value = try? await model.controller.api.solar(origin) { overview = value; model.sendSolarToWatch(value) }
+        if let value = try? await model.controller.api.solar(origin) { overview = value; model.sendSolarToWatch(value); status.succeeded() } else { status.failed() }
         if let value = try? await model.controller.api.refusedBatteries(origin) { refused = value }
         if let value = try? await model.controller.api.solarExtras(origin) { extras = value }
     }
@@ -63,6 +64,7 @@ struct SolarView: View {
 
     var body: some View {
         List {
+            if let notice = solar.status.notice(model.translator) { Section { Text(notice).font(.footnote).foregroundColor(Theme.amber) }.listRowBackground(Theme.surface) }
             NodeFinderPanel(knownIds: (solar.overview?.devices.map(\.nodeId) ?? []) + (solar.overview?.waiting.map(\.nodeId) ?? []))
             Section { Text(headline).font(.footnote).foregroundColor(Theme.muted) }.listRowBackground(Theme.surface)
             if !solar.refused.isEmpty {

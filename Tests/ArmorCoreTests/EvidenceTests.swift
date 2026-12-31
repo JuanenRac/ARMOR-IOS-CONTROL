@@ -45,7 +45,7 @@ final class EvidenceTests: XCTestCase {
     }
 
     func testTheDayAndTheSizeAreShownAsAPersonReadsThem() {
-        XCTAssertEqual(EvidenceParser.when("2026-03-05T10:42:17.123Z"), "2026-03-05 10:42")
+        XCTAssertEqual(EvidenceParser.when("2026-03-05T10:42:17.123Z"), TimeText.full("2026-03-05T10:42:17Z"))
         XCTAssertEqual(EvidenceParser.when("not a date"), "not a date")
         XCTAssertEqual(EvidenceParser.when("2026-03-05"), "2026-03-05")
         XCTAssertEqual(EvidenceParser.when(""), "")

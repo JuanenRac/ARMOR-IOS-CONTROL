@@ -384,7 +384,7 @@ public enum ServiceParser {
     private static func text(_ o: JSON, _ key: String) -> String? { o[key] as? String }
     private static func whole(_ o: JSON, _ key: String) -> Int? {
         if let value = o[key] as? Int { return value }
-        if let value = o[key] as? Double { return Int(value) }
+        if let value = o[key] as? Double { return Int.clamping(value) }
         return nil
     }
     private static func strings(_ value: Any?) -> [String] { (value as? [Any])?.compactMap { $0 as? String } ?? [] }

@@ -123,9 +123,13 @@ final class NodeBleTests: XCTestCase {
         var form = NodeSettingsPatch.Form()
         form.name = " Valla norte "
         let wired = NodeSettingsPatch.build(form)
-        XCTAssertEqual(wired.str("uplink"), "ethernet")
+        XCTAssertFalse(wired.has("uplink"), "the connection nobody touched stays as the node has it")
+        XCTAssertFalse(wired.has("ip"), "and so does the addressing")
         XCTAssertEqual(wired.object("node")?.str("name"), "Valla norte")
-        XCTAssertTrue(wired.object("ip")?.bool("dhcp") ?? false)
+        var chosen = NodeSettingsPatch.Form()
+        chosen.useWifi = false; chosen.fixedAddress = false
+        XCTAssertEqual(NodeSettingsPatch.build(chosen).str("uplink"), "ethernet")
+        XCTAssertTrue(NodeSettingsPatch.build(chosen).object("ip")?.bool("dhcp") ?? false)
         XCTAssertFalse(wired.has("sta"))
         XCTAssertFalse(wired.has("mqtt"))
         XCTAssertFalse(wired.has("ble"))

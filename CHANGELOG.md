@@ -4,6 +4,29 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Added
+
+- **Recording from the camera screen:** start and stop it, and see on the grid which cameras are recording.
+
+### Fixed
+
+- **Nothing is claimed that was not read:** the start screen shows neither armed nor disarmed without an answer, permissions and alarms that could not be read are said so, and no order goes out without knowing what you may do.
+- **A silent server is said,** with the time of the data, on the start, solar, electrical, network, node health, services and radar screens.
+- **A camera picture that stopped is marked,** instead of looking live.
+- **The session follows the installation** between its home and away addresses, and "Save and connect again" uses the address typed.
+- **The buttons of a notice, the watch and the reminder on leaving home work with the app closed;** a confirmation that fails says so.
+- **A push of an alarm has its buttons, sound and urgency,** following what you chose.
+- **Arming without being able to check what would stay unwatched asks first.**
+- **Battery and remote-access changes ask for the lock of the phone and the proof of identity** like the other critical orders.
+- **An order with no answer is said as unknown,** not as failed.
+- **The update of the machine** says when it cannot know whether it is up to date, and when the server forgot the job.
+- **Times are shown in the zone of the phone.**
+- **The panel of a node opens through a paired server with its own certificate authority.**
+- **The second-factor key and the recovery codes are covered in the app switcher.**
+- **Every network node is listed,** roles are translated, and a list that could not be read is not shown as empty.
+- **A Keychain that refuses a change is not reported as done,** and the trusted phone stays on when the server did not remove it.
+- **The text that asks for your location says what leaves the phone.**
+
 ## [0.1.8] - The watch hears the answer and notices are kept
 
 ### Added

@@ -18,6 +18,7 @@ final class MachineUpdateScreenState: ObservableObject {
     @Published var jobLog: [String] = []
     @Published var busy = false
     @Published var message: String?
+    private var lostPolls = 0
 
     /// The switch and the programs; a failure leaves the screen with its message.
     func load(model: AppModel) async {
@@ -45,12 +46,20 @@ final class MachineUpdateScreenState: ObservableObject {
         if let id = answer.value { preview = nil; job = MachineJobView(id: id, state: "running", percent: 0, steps: [], error: "", log: [], logTotal: 0); jobLog = [] }
     }
 
-    /// The job under way, while the screen is open. A failure is ignored; the next pass tries again.
+    /// The job under way, while the screen is open. A lost answer is tried again; a server that forgot the job (it restarted) or stays silent is said.
     func poll(model: AppModel) async {
         guard let origin = model.activeOrigin, let current = job, !current.id.isEmpty, current.running else { return }
-        if let value = try? await model.controller.api.machineUpdateJob(origin, id: current.id, since: jobLog.count) {
+        do {
+            let value = try await model.controller.api.machineUpdateJob(origin, id: current.id, since: jobLog.count)
             jobLog = MachineUpdateParser.mergeLog(jobLog, since: jobLog.count, fresh: value.log)
             job = value
+            if lostPolls >= 3 { message = nil }
+            lostPolls = 0
+        } catch let error as ArmorApiError where error.status == 404 {
+            job = MachineJobView(id: current.id, state: "failed", percent: current.percent, steps: current.steps, error: model.tr("El servidor ya no conoce este trabajo."), log: [], logTotal: 0)
+        } catch {
+            lostPolls += 1
+            if lostPolls >= 3 { message = model.tr("Servidor sin respuesta") }
         }
     }
 
@@ -148,7 +157,8 @@ struct MachineUpdateView: View {
             Text(preview.project).font(.headline)
             Text(model.trf("Instalada: %s · Publicada: %s", from, to)).font(.footnote)
             if !preview.updateAvailable || preview.planId.isEmpty {
-                Text(model.tr("Ya está al día.")).foregroundColor(Theme.ok)
+                let verdict = machineVerdict(preview)
+                Text(MachineUpdateText.verdict(verdict, model.translator)).foregroundColor(verdict == .upToDate ? Theme.ok : Theme.amber)
             } else {
                 Text(model.trf("Hay una versión nueva: %s → %s", from, to)).font(.subheadline.weight(.semibold)).foregroundColor(Theme.accent)
                 Text(left > 0 ? model.trf("El plan vale una sola vez y caduca en %s s.", left) : model.tr("El plan ha caducado. Comprueba las versiones otra vez."))
