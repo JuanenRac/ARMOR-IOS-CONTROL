@@ -13,6 +13,7 @@ All notable changes to this project are documented here.
 - **A port pasted with the address is used.**
 - **An unknown battery state, phase or problem is said as unknown,** not as another one.
 - **A long notice title with emojis reaches the watch.**
+- **A radar sensor that stopped answering has its warning** on the node health page and in the alarms.
 
 ### Changed
 

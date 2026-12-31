@@ -1001,6 +1001,7 @@
  "Señal Wi-Fi débil": "Wi-Fi 信号弱",
  "El Bluetooth propio de un sensor está abierto": "传感器自带的蓝牙处于开启状态",
  "Los sensores del radar están tapados": "雷达的传感器被遮挡",
+ "Un sensor del radar ha dejado de responder": "雷达的一个传感器停止响应",
  "Posible bloqueo de la Wi-Fi": "Wi-Fi 可能被干扰",
  "alimentación conectada": "上电",
  "pin de reinicio": "复位引脚",
