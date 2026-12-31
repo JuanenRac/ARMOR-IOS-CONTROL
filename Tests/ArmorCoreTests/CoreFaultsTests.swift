@@ -8,7 +8,7 @@ final class CoreFaultsTests: XCTestCase {
     private let origin = "http://192.168.0.180:8080"
 
     private func event(_ id: Int, at: String = "2026-03-04T10:00:00Z") -> ArmorEvent {
-        ArmorEvent(id: id, at: at, type: "alarm_raised", subject: "cam-front", from: nil, to: nil, targets: nil, mode: nil, severity: "alarm", code: "intrusion")
+        ArmorEvent(id: id, at: at, type: "alarm", subject: "d1", from: nil, to: "raised", targets: nil, mode: nil, severity: "critical", code: "smoke", sourceType: "device")
     }
 
     func testANoticeThatArrivesWhileAnOrderGoesOutIsStillHandedOver() async throws {
