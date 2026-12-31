@@ -26,6 +26,7 @@ All notable changes to this project are documented here.
 - **Every network node is listed,** roles are translated, and a list that could not be read is not shown as empty.
 - **A Keychain that refuses a change is not reported as done,** and the trusted phone stays on when the server did not remove it.
 - **The text that asks for your location says what leaves the phone.**
+- **"Remember me" keeps the user name only.** The password is no longer saved on the phone, and one saved by an earlier version is erased when the app starts.
 
 ## [0.1.8] - The watch hears the answer and notices are kept
 

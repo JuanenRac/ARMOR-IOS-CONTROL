@@ -23,14 +23,43 @@ final class ControllerTests: XCTestCase {
         XCTAssertTrue(controller.state.signedIn)
         XCTAssertEqual(settings.server, .always)
         XCTAssertEqual(vault.loadSession(origin: origin)?.value, "abc")
-        XCTAssertNil(vault.rememberedLogin(origin: origin), "the password is not kept unless asked")
+        XCTAssertNil(vault.rememberedLogin(origin: origin), "nothing is remembered unless asked")
     }
     func testRememberMeKeepsTheLoginAndUntickingForgetsIt() async throws {
         let (controller, _, _, _, vault) = makeController()
         _ = try await controller.signIn(origin: origin, username: "ana", password: "pw", remember: true)
-        XCTAssertEqual(vault.rememberedLogin(origin: origin)?.password, "pw")
+        XCTAssertEqual(vault.rememberedLogin(origin: origin)?.username, "ana")
         _ = try await controller.signIn(origin: origin, username: "ana", password: "pw", remember: false)
         XCTAssertNil(vault.rememberedLogin(origin: origin))
+    }
+    func testRememberMeNeverKeepsThePassword() async throws {
+        let (controller, _, _, _, vault) = makeController()
+        _ = try await controller.signIn(origin: origin, username: "ana", password: "s3cret-typed", remember: true)
+        XCTAssertEqual(vault.rememberedLogin(origin: origin), RememberedLogin(username: "ana"))
+    }
+    func testAPasswordKeptByAnEarlierVersionIsErasedAtStart() {
+        let secrets = MemorySecrets()
+        _ = secrets.write("remembered_login", [origin, "ana", "old-pass"].joined(separator: "\u{1F}"), tiedToUnlock: false)
+        let vault = SessionVault(secrets: secrets, prefs: MemoryStore())
+        XCTAssertEqual(secrets.items["remembered_login"]?.value, [origin, "ana"].joined(separator: "\u{1F}"))
+        XCTAssertEqual(vault.rememberedLogin(origin: origin), RememberedLogin(username: "ana"))
+    }
+    func testAKeptPasswordIsErasedOnceTheLockedPhoneCanBeRead() {
+        let secrets = MemorySecrets()
+        _ = secrets.write("remembered_login", [origin, "ana", "old-pass"].joined(separator: "\u{1F}"), tiedToUnlock: true)
+        secrets.phoneLocked = true
+        let vault = SessionVault(secrets: secrets, prefs: MemoryStore())
+        XCTAssertNil(vault.rememberedLogin(origin: origin))
+        secrets.phoneLocked = false
+        XCTAssertEqual(vault.rememberedLogin(origin: origin), RememberedLogin(username: "ana"))
+        XCTAssertFalse(secrets.items["remembered_login"]?.value.contains("old-pass") ?? true)
+    }
+    func testAKeptPasswordIsRemovedWhenTheShorterEntryCannotBeWritten() {
+        let secrets = MemorySecrets()
+        _ = secrets.write("remembered_login", [origin, "ana", "old-pass"].joined(separator: "\u{1F}"), tiedToUnlock: false)
+        secrets.failsToWrite = true
+        _ = SessionVault(secrets: secrets, prefs: MemoryStore())
+        XCTAssertNil(secrets.items["remembered_login"])
     }
     func testSecondFactorFlow() async throws {
         let api = FakeApi()
@@ -39,7 +68,7 @@ final class ControllerTests: XCTestCase {
         let outcome = try await controller.signIn(origin: origin, username: "ana", password: "pw", remember: false)
         XCTAssertEqual(outcome, .needsCode(challenge: "ch"))
         XCTAssertFalse(controller.state.signedIn)
-        try await controller.completeSignIn(origin: origin, challenge: "ch", code: "123456", username: "ana", password: nil)
+        try await controller.completeSignIn(origin: origin, challenge: "ch", code: "123456", username: "ana", remember: false)
         XCTAssertTrue(controller.state.signedIn)
         XCTAssertTrue(api.calls.contains("totp:ch:123456"))
     }

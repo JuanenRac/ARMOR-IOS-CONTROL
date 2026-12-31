@@ -1,7 +1,7 @@
-// ARMOR-IOS-CONTROL - keeps the session of the server between launches, so the app opens already signed in, and, only if the person ticks "remember me", the user and the password.
+// ARMOR-IOS-CONTROL - keeps the session of the server between launches, so the app opens already signed in, and, only if the person ticks "remember me", the user name.
 // Copyright (C) 2026 JuanenRac (Electro Hobby 3D) <electrohobby3d@gmail.com>. GPL-3.0-or-later.
 //
-// What is kept is the session cookie the server handed out. The password is typed once and forgotten unless the person asks to remember it. Everything secret lives in the Keychain of the phone,
+// What is kept is the session cookie the server handed out. The password is typed once and never kept. Everything secret lives in the Keychain of the phone,
 // which cannot be taken out of it. By default it is readable after the first unlocking of the phone since it started (so that the app can work after a restart); with the optional switch (off by
 // default, with a visible warning) it is readable only while the phone is unlocked.
 import Foundation
@@ -41,15 +41,18 @@ public final class MemorySecrets: SecretStore {
     public func remove(_ key: String) { items[key] = nil }
 }
 
+/// What "remember me" keeps: the user name, never the password.
 public struct RememberedLogin: Equatable, Sendable {
     public let username: String
-    public let password: String
 }
 
 public final class SessionVault {
     private let secrets: SecretStore
     private let prefs: KeyValueStore
-    public init(secrets: SecretStore, prefs: KeyValueStore) { self.secrets = secrets; self.prefs = prefs }
+    public init(secrets: SecretStore, prefs: KeyValueStore) {
+        self.secrets = secrets; self.prefs = prefs
+        dropKeptPassword()
+    }
 
     /// Option of the person, off by default: the secrets are readable only while the phone is unlocked.
     public var tiedToUnlock: Bool { prefs.get("vault_tied") == "1" }
@@ -132,15 +135,25 @@ public final class SessionVault {
         secrets.remove(Self.cookieKey)
     }
 
-    public func rememberLogin(origin: String, username: String, password: String) {
-        secrets.write(Self.loginKey, Self.join([origin, username, password]), tiedToUnlock: tiedToUnlock)
+    public func rememberLogin(origin: String, username: String) {
+        secrets.write(Self.loginKey, Self.join([origin, username]), tiedToUnlock: tiedToUnlock)
     }
 
     public func rememberedLogin(origin: String) -> RememberedLogin? {
+        dropKeptPassword()
         guard case .value(let text) = secrets.read(Self.loginKey) else { return nil }
         let parts = Self.split(text)
-        guard parts.count == 3, parts[0] == origin else { return nil }
-        return RememberedLogin(username: parts[1], password: parts[2])
+        guard parts.count == 2, parts[0] == origin else { return nil }
+        return RememberedLogin(username: parts[1])
+    }
+
+    /// Earlier versions kept the password next to the user name. It is taken out of the Keychain and the name stays; a locked phone is tried again at the next reading. When the Keychain
+    /// refuses the shorter value the whole entry is removed: forgetting the name is better than keeping the password.
+    private func dropKeptPassword() {
+        guard case .value(let text) = secrets.read(Self.loginKey) else { return }
+        let parts = Self.split(text)
+        guard parts.count > 2 else { return }
+        if !secrets.write(Self.loginKey, Self.join(Array(parts.prefix(2))), tiedToUnlock: tiedToUnlock) { secrets.remove(Self.loginKey) }
     }
 
     public func forgetLogin() { secrets.remove(Self.loginKey) }

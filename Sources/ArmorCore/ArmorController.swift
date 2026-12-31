@@ -101,22 +101,22 @@ public final class ArmorController: @unchecked Sendable {
 
     // MARK: sign in
 
-    /// The password goes to the server once. With `remember` the user and the password are kept in the Keychain; without it nothing of them is kept.
+    /// The password goes to the server once and is never kept. With `remember` the user name is kept in the Keychain; without it nothing of them is kept.
     public func signIn(origin: String, username: String, password: String, remember: Bool) async throws -> SignIn {
         let outcome = try await api.signIn(origin, username: username, password: password)
-        if outcome == .done { try await opened(origin, username: username, password: remember ? password : nil) }
+        if outcome == .done { try await opened(origin, username: username, remember: remember) }
         else { var next = ArmorState(); next.origin = origin; newSession(next) }
         return outcome
     }
 
     /// The second step: the challenge of the first and the code of the app (or a recovery code).
-    public func completeSignIn(origin: String, challenge: String, code: String, username: String, password: String?) async throws {
+    public func completeSignIn(origin: String, challenge: String, code: String, username: String, remember: Bool) async throws {
         try await api.completeSignIn(origin, challenge: challenge, code: code)
-        try await opened(origin, username: username, password: password)
+        try await opened(origin, username: username, remember: remember)
     }
 
-    private func opened(_ origin: String, username: String, password: String?) async throws {
-        if let password { vault.rememberLogin(origin: origin, username: username, password: password) } else { vault.forgetLogin() }
+    private func opened(_ origin: String, username: String, remember: Bool) async throws {
+        if remember { vault.rememberLogin(origin: origin, username: username) } else { vault.forgetLogin() }
         if let cookie = api.sessionCookie(origin) { vault.saveSession(cookie, origin: origin) }
         var next = ArmorState()
         next.origin = origin; next.signedIn = true

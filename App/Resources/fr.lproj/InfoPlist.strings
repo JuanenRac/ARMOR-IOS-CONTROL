@@ -5,4 +5,4 @@
 "NSCameraUsageDescription" = "Lit le code QR d'appairage d'un nœud ou le code QR d'installation d'une installation.";
 "NSMicrophoneUsageDescription" = "Enregistre la phrase d'une commande vocale pour l'envoyer à ton serveur A.R.M.O.R., uniquement lorsque tu actives cette option et appuies sur le bouton.";
 "NSLocationWhenInUseUsageDescription" = "Lit une fois où tu es pour l'enregistrer comme ta maison, uniquement quand tu actives le rappel à la sortie de la maison.";
-"NSLocationAlwaysAndWhenInUseUsageDescription" = "Détecte que ton téléphone quitte la maison, même application fermée, pour te rappeler d'armer l'alarme. Votre position ne quitte pas le téléphone ; seulement si vous activez le partage de votre présence, votre serveur sait si vous êtes à la maison ou dehors.";
+"NSLocationAlwaysAndWhenInUseUsageDescription" = "Détecte que ton téléphone quitte la maison, même application fermée, pour te rappeler d'armer l'alarme. Ta position ne quitte pas le téléphone ; seulement si tu actives le partage de ta présence, ton serveur sait si tu es à la maison ou dehors.";
