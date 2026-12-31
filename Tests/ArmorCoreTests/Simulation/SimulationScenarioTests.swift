@@ -54,10 +54,10 @@ final class SimulationScenarioTests: XCTestCase {
         let phone = controller()
         let outcome = try await phone.signIn(origin: origin, username: "ana", password: "pw", remember: false)
         XCTAssertEqual(outcome, .needsCode(challenge: "sim-challenge"))
-        do { try await phone.completeSignIn(origin: origin, challenge: "sim-challenge", code: "000000", username: "ana", password: nil); XCTFail("must be refused") }
+        do { try await phone.completeSignIn(origin: origin, challenge: "sim-challenge", code: "000000", username: "ana", remember: false); XCTFail("must be refused") }
         catch { XCTAssertEqual(status(of: error), 401) }
         XCTAssertFalse(phone.state.signedIn)
-        try await phone.completeSignIn(origin: origin, challenge: "sim-challenge", code: "123456", username: "ana", password: nil)
+        try await phone.completeSignIn(origin: origin, challenge: "sim-challenge", code: "123456", username: "ana", remember: false)
         XCTAssertTrue(phone.state.signedIn)
     }
 

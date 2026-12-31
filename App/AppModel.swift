@@ -52,7 +52,7 @@ final class AppModel: ObservableObject {
     @Published var busy = false
     @Published var toast: Toast?
     @Published var lockStatus: LockStatus
-    @Published var needsCode: (challenge: String, username: String, password: String?)?
+    @Published var needsCode: (challenge: String, username: String, remember: Bool)?
     @Published var voiceAvailable = false
     @Published var tiedToUnlock: Bool
     @Published var pendingElevation: ElevationRequest?
@@ -363,7 +363,7 @@ final class AppModel: ObservableObject {
             let outcome = try await controller.signIn(origin: origin, username: username, password: password, remember: remember)
             switch outcome {
             case .done: enterMain()
-            case .needsCode(let challenge): needsCode = (challenge, username, remember ? password : nil)
+            case .needsCode(let challenge): needsCode = (challenge, username, remember)
             }
         } catch let error as ArmorApiError { show(describe(error), error: true) }
         catch { show(tr("Algo ha fallado. Vuelve a intentarlo."), error: true) }
@@ -373,7 +373,7 @@ final class AppModel: ObservableObject {
         guard let pending = needsCode, let origin = activeOrigin else { return }
         busy = true; defer { busy = false }
         do {
-            try await controller.completeSignIn(origin: origin, challenge: pending.challenge, code: code.trimmingCharacters(in: .whitespaces), username: pending.username, password: pending.password)
+            try await controller.completeSignIn(origin: origin, challenge: pending.challenge, code: code.trimmingCharacters(in: .whitespaces), username: pending.username, remember: pending.remember)
             needsCode = nil
             enterMain()
         } catch let error as ArmorApiError {
