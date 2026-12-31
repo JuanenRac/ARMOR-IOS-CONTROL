@@ -1762,5 +1762,6 @@
  "Cambiar la marca de falsa alarma": "Modifier la marque de fausse alarme",
  "Confirmar todas las alarmas": "Confirmer toutes les alarmes",
  "Abrir el panel de %s": "Ouvrir le panneau de %s",
- "En espera: %s": "En attente : %s"
+ "En espera: %s": "En attente : %s",
+ "Silenciar la sirena de %s": "Couper la sirène de %s"
 }

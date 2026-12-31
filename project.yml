@@ -142,7 +142,7 @@ targets:
       path: Generated/WatchInfo.plist
       properties:
         CFBundleDisplayName: A.R.M.O.R.
-        CFBundleShortVersionString: "0.0.7"
+        CFBundleShortVersionString: "0.0.8"
         CFBundleVersion: "$(CURRENT_PROJECT_VERSION)"
         CFBundleDevelopmentRegion: en
         CFBundleLocalizations: [en, es, de, fr, it, ja, zh-Hans, pt-PT]
@@ -152,7 +152,7 @@ targets:
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: es.electrohobby3d.armor.ios.watchkitapp
-        MARKETING_VERSION: "0.0.7"
+        MARKETING_VERSION: "0.0.8"
         CURRENT_PROJECT_VERSION: "11"
         SWIFT_VERSION: "5.9"
         CODE_SIGNING_ALLOWED: NO

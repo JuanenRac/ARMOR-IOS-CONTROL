@@ -1762,5 +1762,6 @@
  "Cambiar la marca de falsa alarma": "Die Fehlalarm-Markierung ändern",
  "Confirmar todas las alarmas": "Alle Alarme bestätigen",
  "Abrir el panel de %s": "Die Seite von %s öffnen",
- "En espera: %s": "Wartet: %s"
+ "En espera: %s": "Wartet: %s",
+ "Silenciar la sirena de %s": "Die Sirene von %s stummschalten"
 }

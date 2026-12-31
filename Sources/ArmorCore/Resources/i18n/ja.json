@@ -1762,5 +1762,6 @@
  "Cambiar la marca de falsa alarma": "誤報マークの変更",
  "Confirmar todas las alarmas": "すべてのアラームを確認",
  "Abrir el panel de %s": "%s のパネルを開く",
- "En espera: %s": "保留中: %s"
+ "En espera: %s": "保留中: %s",
+ "Silenciar la sirena de %s": "%s のサイレンを止める"
 }

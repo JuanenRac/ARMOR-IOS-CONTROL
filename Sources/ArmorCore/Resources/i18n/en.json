@@ -1762,5 +1762,6 @@
  "Cambiar la marca de falsa alarma": "Change the false-alarm mark",
  "Confirmar todas las alarmas": "Acknowledge all the alarms",
  "Abrir el panel de %s": "Open the panel of %s",
- "En espera: %s": "Waiting: %s"
+ "En espera: %s": "Waiting: %s",
+ "Silenciar la sirena de %s": "Silence the siren of %s"
 }

@@ -1762,5 +1762,6 @@
  "Cambiar la marca de falsa alarma": "更改误报标记",
  "Confirmar todas las alarmas": "确认所有警报",
  "Abrir el panel de %s": "打开 %s 的面板",
- "En espera: %s": "待执行：%s"
+ "En espera: %s": "待执行：%s",
+ "Silenciar la sirena de %s": "关闭 %s 的警报器"
 }
