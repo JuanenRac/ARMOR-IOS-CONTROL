@@ -1749,5 +1749,7 @@
  "Nivel mínimo de aviso": "Livello minimo degli avvisi",
  "Cada alarma tiene un nivel de 1 a 10 (10 es lo más grave). Este móvil solo avisa desde el nivel que elijas; las críticas y el pánico avisan siempre.": "Ogni allarme ha un livello da 1 a 10 (10 è il più grave). Questo telefono avvisa solo dal livello scelto; gli allarmi critici e il panico avvisano sempre.",
  "El del servidor (%s)": "Come il server (%s)",
- "No se pudo guardar el nivel de aviso.": "Impossibile salvare il livello degli avvisi."
+ "No se pudo guardar el nivel de aviso.": "Impossibile salvare il livello degli avvisi.",
+ "Estado desconocido (%s)": "Stato sconosciuto (%s)",
+ "Problema desconocido (%s).": "Problema sconosciuto (%s)."
 }

@@ -117,8 +117,19 @@ public final class LockPolicy: @unchecked Sendable {
     private var leftAt: Double?
     private var promptingFlag = false
 
-    public init(settings: LockSettings, availability: @escaping () -> LockAvailability, clock: @escaping () -> Double = { ProcessInfo.processInfo.systemUptime * 1000 }) {
+    public init(settings: LockSettings, availability: @escaping () -> LockAvailability, clock: @escaping () -> Double = LockPolicy.millisecondsSinceBoot) {
         self.settings = settings; self.availability = availability; self.clock = clock
+    }
+
+    /// Milliseconds since the phone started, counting the time it slept (`systemUptime` does not: a phone asleep for an hour would still be inside the grace time).
+    public static let millisecondsSinceBoot: @Sendable () -> Double = {
+        var now = timespec()
+        #if canImport(Darwin)
+        clock_gettime(CLOCK_MONOTONIC_RAW, &now)
+        #else
+        clock_gettime(CLOCK_BOOTTIME, &now)
+        #endif
+        return Double(now.tv_sec) * 1000 + Double(now.tv_nsec) / 1_000_000
     }
 
     /// True while the phone's own question is on screen: leaving the app for it is not leaving the app.

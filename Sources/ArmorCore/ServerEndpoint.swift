@@ -10,15 +10,24 @@ public struct ServerEndpoint: Equatable, Sendable {
         let source = hostInput.trimmingCharacters(in: .whitespaces)
         let scheme = source.lowercased().hasPrefix("https://") ? "https" : "http"
         let host = hostOf(source)
-        guard let port = Int(portInput.trimmingCharacters(in: .whitespaces)), (1...65535).contains(port) else { return nil }
+        // a port pasted with the address is the one meant: it is not dropped in favour of the other field
+        guard let port = Int((pastedPort(source) ?? portInput).trimmingCharacters(in: .whitespaces)), (1...65535).contains(port) else { return nil }
         return parse("\(scheme)://\(host):\(port)")
     }
 
-    private static func hostOf(_ source: String) -> String {
+    private static func authorityOf(_ source: String) -> String {
         var text = source
         for prefix in ["http://", "https://"] where text.lowercased().hasPrefix(prefix) { text = String(text.dropFirst(prefix.count)); break }
-        text = String(text.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
-        return String(text.split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
+        return String(text.split(separator: "/", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
+    }
+
+    private static func hostOf(_ source: String) -> String {
+        String(authorityOf(source).split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false).first ?? "")
+    }
+
+    private static func pastedPort(_ source: String) -> String? {
+        let parts = authorityOf(source).split(separator: ":", maxSplits: 1, omittingEmptySubsequences: false)
+        return parts.count == 2 && !parts[1].isEmpty ? String(parts[1]) : nil
     }
 
     /// True when what was typed names a place outside the home network without asking for a secure connection: the app refuses to send the password that way.

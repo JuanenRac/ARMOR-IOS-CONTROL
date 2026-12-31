@@ -53,6 +53,8 @@ public final class ArmorController: @unchecked Sendable {
     private let levelLock = NSLock()
     private var levels: (origin: String, asked: Date, effective: Int?)?
     private var panicSending = false
+    /// Notices found by the reading that follows an order: they wait here for the next reading the app asks for.
+    private var heldNotices: [AlarmNotice] = []
     /// The trusted phone of the app (nil in a test or a preview: then nothing is renewed). Set once, before the first sign-in.
     public var trusted: TrustedPhone?
 
@@ -146,6 +148,8 @@ public final class ArmorController: @unchecked Sendable {
         }
         vault.dropSession()
         if forgetLogin { vault.forgetLogin() }
+        seen.reset()
+        _ = takeHeld()
         update { $0 = ArmorState() }
     }
 
@@ -179,7 +183,13 @@ public final class ArmorController: @unchecked Sendable {
 
     /// Reads the status, the alarms and the history; returns the notices of what is new since the last time (the first call only records where the history stands).
     @discardableResult
-    public func refresh() async -> [AlarmNotice] { await refresh(afterRenewal: false) }
+    public func refresh() async -> [AlarmNotice] {
+        let fresh = await refresh(afterRenewal: false)
+        return takeHeld() + fresh
+    }
+
+    private func hold(_ notices: [AlarmNotice]) { lock.lock(); heldNotices += notices; lock.unlock() }
+    private func takeHeld() -> [AlarmNotice] { lock.lock(); defer { lock.unlock() }; let held = heldNotices; heldNotices = []; return held }
 
     private func refresh(afterRenewal: Bool) async -> [AlarmNotice] {
         guard let origin = state.origin, state.signedIn else { return [] }
@@ -193,6 +203,7 @@ public final class ArmorController: @unchecked Sendable {
             let fresh = seen.fresh(history)
             let minLevel = await minimumLevel(origin)
             let notices = AlarmPolicy.notices(fresh, armed: status.armed, translator, minLevel: minLevel)
+            keepRenewedSession(origin)
             update { $0.snapshot = status; $0.active = list.active; $0.recent = list.recent; $0.events = history; $0.panels = panels; $0.armingModes = modes; $0.lastRefreshFailed = false }
             return notices
         } catch let error as ArmorApiError {
@@ -207,6 +218,12 @@ public final class ArmorController: @unchecked Sendable {
             update { $0.lastRefreshFailed = true }
             return []
         }
+    }
+
+    /// The server may change the cookie on any request (session rotation): the one it handed out last is the one to keep.
+    private func keepRenewedSession(_ origin: String) {
+        guard let cookie = api.sessionCookie(origin), cookie != vault.loadSession(origin: origin) else { return }
+        vault.saveSession(cookie, origin: origin)
     }
 
     /// What would leave the perimeter blind or noisy, asked before arming.
@@ -226,7 +243,7 @@ public final class ArmorController: @unchecked Sendable {
             try await api.elevate(origin, password: proof.password, code: proof.code)
             try await action(origin)
         }
-        await refresh()
+        hold(await refresh(afterRenewal: false))
     }
 
     /// Where to open the panel of a node through the server: with a ticket on the origin of its own when the server asks for that, under the API otherwise. From outside the house the server may

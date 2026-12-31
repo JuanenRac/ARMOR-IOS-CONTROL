@@ -90,10 +90,22 @@ public enum WatchRelay {
 
     public static func clearMessage(_ alertId: String) -> String { json(["type": "alert_clear", "protocolVersion": protocolVersion, "alertId": alertId]) }
 
+    /// The start of a text that fits in `max` UTF-16 units, the way the watch counts them (an emoji takes two or more), without cutting a character in half.
+    static func clipped(_ text: String, _ max: Int) -> String {
+        var out = ""
+        var used = 0
+        for character in text {
+            used += character.utf16.count
+            if used > max { break }
+            out.append(character)
+        }
+        return out
+    }
+
     /// The alert message of a notice, or nil when it has nothing to say (the watch refuses an empty title or text).
     public static func alertMessage(_ notice: AlarmNotice) -> String? {
-        let title = String(notice.title.trimmingCharacters(in: .whitespacesAndNewlines).prefix(titleMax))
-        let text = String(notice.text.trimmingCharacters(in: .whitespacesAndNewlines).prefix(textMax))
+        let title = clipped(notice.title.trimmingCharacters(in: .whitespacesAndNewlines), titleMax)
+        let text = clipped(notice.text.trimmingCharacters(in: .whitespacesAndNewlines), textMax)
         if title.isEmpty || text.isEmpty { return nil }
         // a cut in the chain of a battery group is an event of the battery service mode and the strongest one: the watch raises its notification with the strongest vibration and never offers to confirm it
         let cut = notice.code == "solar_chain_cut"

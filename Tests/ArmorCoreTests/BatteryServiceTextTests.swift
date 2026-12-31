@@ -21,11 +21,11 @@ final class BatteryServiceTextTests: XCTestCase {
         XCTAssertEqual(BatteryServiceText.caseHelp("", t), BatteryServiceText.caseHelp("add", t))
     }
 
-    func testEveryPhaseHasItsOwnNameAndAnUnknownOneReadsAsCancelled() {
+    func testEveryPhaseHasItsOwnNameAndAnUnknownOneIsSaidAsUnknown() {
         let t = plain("es")
         XCTAssertEqual(Set(ServicePhases.all.map { BatteryServiceText.phaseName($0, t) }).count, ServicePhases.all.count)
         XCTAssertEqual(BatteryServiceText.phaseName("cancelled", t), "Cancelada")
-        XCTAssertEqual(BatteryServiceText.phaseName("nonsense", t), "Cancelada")
+        XCTAssertEqual(BatteryServiceText.phaseName("nonsense", t), "Estado desconocido (nonsense)")
         XCTAssertEqual(BatteryServiceText.phaseName("closed", t), "Cerrada")
     }
 
@@ -52,11 +52,13 @@ final class BatteryServiceTextTests: XCTestCase {
         XCTAssertEqual(BatteryServiceText.warning("nonsense", t), "Al volver a conectarla, su tensión debe ser parecida a la del grupo.")
         XCTAssertEqual(BatteryServiceText.question("nonsense", t), "Revisa el cable de comunicación.")
         XCTAssertEqual(BatteryServiceText.answerName("nonsense", t), "Revisaré el cable")
-        XCTAssertEqual(BatteryServiceText.statusName("nonsense", t), "Retirada")
+        XCTAssertEqual(BatteryServiceText.statusName("nonsense", t), "Estado desconocido (nonsense)")
+        XCTAssertEqual(BatteryServiceText.statusName("retired", t), "Retirada")
         XCTAssertEqual(BatteryServiceText.statusName("installed", t), "Instalada")
         XCTAssertEqual(BatteryServiceText.eventName("nonsense", t), "Nota")
         XCTAssertEqual(BatteryServiceText.eventName("installed", t), "Instalada")
-        XCTAssertEqual(BatteryServiceText.problem("nonsense", t), "La batería leída es de otra marca que la elegida.")
+        XCTAssertEqual(BatteryServiceText.problem("nonsense", t), "Problema desconocido (nonsense).")
+        XCTAssertEqual(BatteryServiceText.problem("battery_other_brand", t), "La batería leída es de otra marca que la elegida.")
         XCTAssertEqual(BatteryServiceText.problem("slot_other_group", t), "La pegatina del hueco es de otro grupo.")
     }
 

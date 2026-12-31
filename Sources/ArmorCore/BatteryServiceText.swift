@@ -36,7 +36,8 @@ public enum BatteryServiceText {
         case "verifying": return t.tr("Comprobando series")
         case "awaiting_answer": return t.tr("Espera tu respuesta")
         case "closed": return t.tr("Cerrada")
-        default: return t.tr("Cancelada")
+        case "cancelled": return t.tr("Cancelada")
+        default: return t.trf("Estado desconocido (%s)", phase)
         }
     }
 
@@ -114,7 +115,8 @@ public enum BatteryServiceText {
         case "installed": return t.tr("Instalada")
         case "in_service": return t.tr("En mantenimiento")
         case "in_transit": return t.tr("En tránsito")
-        default: return t.tr("Retirada")
+        case "retired": return t.tr("Retirada")
+        default: return t.trf("Estado desconocido (%s)", status)
         }
     }
 
@@ -137,7 +139,8 @@ public enum BatteryServiceText {
         case "slot_other_group": return t.tr("La pegatina del hueco es de otro grupo.")
         case "slot_other_position": return t.tr("La pegatina del hueco es de otra posición.")
         case "battery_other_serial": return t.tr("La batería leída tiene otra serie que la elegida.")
-        default: return t.tr("La batería leída es de otra marca que la elegida.")
+        case "battery_other_brand": return t.tr("La batería leída es de otra marca que la elegida.")
+        default: return t.trf("Problema desconocido (%s).", problem)
         }
     }
 

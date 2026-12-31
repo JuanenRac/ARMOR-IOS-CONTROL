@@ -4,6 +4,16 @@ All notable changes to this project are documented here.
 
 ## [Unreleased]
 
+### Fixed
+
+- **A new notice is not lost while an order is going out;** it is handed over by the next reading.
+- **Another server's history is no longer silenced or replayed** by the number of the last notice of the previous one.
+- **A session the server renews during a reading is kept.**
+- **The app lock counts the time the phone slept.**
+- **A port pasted with the address is used.**
+- **An unknown battery state, phase or problem is said as unknown,** not as another one.
+- **A long notice title with emojis reaches the watch.**
+
 ### Changed
 
 - The test counts and figures of the README match what runs now.
